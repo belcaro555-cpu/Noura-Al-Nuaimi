@@ -9,13 +9,13 @@
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#FAF7F2" />
-    <title>نورة النعيمي | لايف كوتش ومستشارة أسرية ومهارات حياتية</title>
+    <title>د. نورة النعيمي | لايف كوتش ومستشارة أسرية ومهارات حياتية</title>
     <meta
       name="description"
-      content="الموقع الرسمي للكوتش نورة النعيمي — لايف كوتش، مستشارة أسرية ومرشدة مهارات حياتية، ومتحدثة تحفيزية."
+      content="الموقع الرسمي للدكتورة نورة النعيمي — لايف كوتش، مستشارة أسرية ومرشدة مهارات حياتية، ومتحدثة تحفيزية."
     />
     <meta property="og:locale" content="ar_AE" />
-    <meta property="og:title" content="نورة النعيمي | لايف كوتش ومستشارة أسرية ومهارات حياتية" />
+    <meta property="og:title" content="د. نورة النعيمي | لايف كوتش ومستشارة أسرية ومهارات حياتية" />
     <meta
       property="og:description"
       content="مساحة هادئة للوضوح الذاتي، التوازن الأسري، وبناء العادات الواعية عبر جلسات كوتشينج خاصة وورش عمل ملهمة حضورياً وعبر الإنترنت."
@@ -104,6 +104,35 @@
         opacity: 1;
         transform: translateY(0);
       }
+      /* Card-level Translate-Y + Opacity Scroll Reveal */
+      html.reveal-ready .reveal-card:not(.is-visible) {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      html.reveal-ready .reveal-card.is-entering {
+        transition:
+          opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--card-delay, 0ms);
+      }
+      /* Smooth FAQ Accordion Transition */
+      .faq-answer-wrap {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .faq-item[data-open="true"] .faq-answer-wrap {
+        grid-template-rows: 1fr;
+      }
+      .faq-answer-inner {
+        overflow: hidden;
+      }
+      .faq-chevron {
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .faq-item[data-open="true"] .faq-chevron {
+        transform: rotate(180deg);
+      }
       /* Lucide Specialization Icon Micro-Animations */
       .spec-icon-svg {
         transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -159,6 +188,32 @@
       .group:focus-within .spec-anim-target {
         transform: scale(1.12);
       }
+      /* Floating Share Button Icon Swap & Rotation */
+      #floating-share-btn .share-btn-icon-open,
+      #floating-share-btn .share-btn-icon-close {
+        transition:
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.24s ease;
+      }
+      #floating-share-btn .share-btn-icon-open {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+      #floating-share-btn .share-btn-icon-close {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.72);
+      }
+      #floating-share-btn[aria-expanded="true"] {
+        background-color: #A67C52;
+      }
+      #floating-share-btn[aria-expanded="true"] .share-btn-icon-open {
+        opacity: 0;
+        transform: rotate(90deg) scale(0.72);
+      }
+      #floating-share-btn[aria-expanded="true"] .share-btn-icon-close {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           animation-duration: 0.01ms !important;
@@ -166,7 +221,8 @@
           scroll-behavior: auto !important;
         }
         html.reveal-ready .reveal-section:not(.is-visible),
-        html.reveal-ready .reveal-section:not(.is-visible) .reveal-item {
+        html.reveal-ready .reveal-section:not(.is-visible) .reveal-item,
+        html.reveal-ready .reveal-card:not(.is-visible) {
           opacity: 1 !important;
           transform: none !important;
         }
@@ -189,7 +245,7 @@
           <span class="w-10 h-10 rounded-full overflow-hidden border border-bronze/30 bg-white flex items-center justify-center shrink-0">
             <img
               src="./assets/aistudio/logo_c427b18c.jpeg"
-              alt="شعار نورة النعيمي"
+              alt="شعار د. نورة النعيمي"
               decoding="async"
               referrerpolicy="no-referrer"
               data-img-fallback="next"
@@ -198,7 +254,7 @@
             <span class="hidden w-full h-full bg-navy text-sand font-display font-bold text-sm flex items-center justify-center">N</span>
           </span>
           <span class="font-display font-bold text-base sm:text-lg tracking-tight" id="header-brand-text">
-            نورة النعيمي - لايف كوتش
+            د. نورة النعيمي - لايف كوتش
           </span>
         </a>
 
@@ -253,23 +309,35 @@
         <a href="#certificates" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-cream">الشهادات والاعتمادات</a>
       </div>
 
-      <!-- Thin Scroll Progress Bar -->
+      <!-- Interactive Gradient Scroll Progress Bar -->
       <div
         id="scroll-progress-track"
-        aria-hidden="true"
-        class="w-full h-[2.5px] bg-charcoal/[0.06] overflow-hidden"
+        role="progressbar"
+        aria-label="مؤشر تقدم قراءة الصفحة"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        title="اضغط للانتقال السريع في الصفحة"
+        class="group relative w-full h-1 bg-charcoal/[0.08] cursor-pointer overflow-visible"
       >
         <div
           id="scroll-progress-bar"
-          class="h-full w-full origin-right bg-gradient-to-l from-bronze via-sage to-botanical transition-transform duration-75 ease-out"
+          class="h-full w-full origin-right bg-gradient-to-l from-bronze via-sage to-navy shadow-[0_1px_8px_rgba(166,124,82,0.35)] transition-transform duration-100 ease-out"
           style="transform: scaleX(0);"
         ></div>
+        <div
+          id="scroll-progress-badge"
+          aria-hidden="true"
+          class="pointer-events-none opacity-0 transition-opacity duration-300 absolute top-2 left-4 sm:left-8 bg-navy/95 text-sand text-[11px] font-medium px-2.5 py-1 rounded-lg shadow-md border border-white/10 whitespace-nowrap"
+        >
+          <span id="scroll-progress-pct">البداية</span>
+        </div>
       </div>
     </header>
 
     <main id="top">
       <!-- ==================== 2. HERO SECTION ==================== -->
-      <section class="bg-cream/70 border-b border-charcoal/10">
+      <section id="hero-section" class="bg-cream/70 border-b border-charcoal/10 overflow-x-clip">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <!-- Hero Editorial Text -->
@@ -313,7 +381,7 @@
                 </div>
                 <div>
                   <p class="font-display font-bold text-xl sm:text-2xl text-navy">اعتمادات دولية</p>
-                  <p class="text-xs sm:text-sm text-charcoal/70 mt-1">هارفارد · كامبريدج · البورد الألماني</p>
+                  <p class="text-xs sm:text-sm text-charcoal/70 mt-1">البورد الألماني · اتحاد المعلمين العرب · IADS</p>
                 </div>
                 <div class="col-span-2 sm:col-span-1">
                   <p class="font-display font-bold text-xl sm:text-2xl text-navy">مرونة كاملة</p>
@@ -325,27 +393,39 @@
             <!-- Compact Coach Profile Card -->
             <div class="lg:col-span-5">
               <div class="w-full max-w-md mx-auto lg:max-w-none rounded-2xl bg-white p-6 sm:p-7 border border-charcoal/10 shadow-sm space-y-5">
-                <!-- Soft-edged Portrait Medallion seamlessly blended into white surface -->
-                <div class="flex flex-col items-center text-center pt-1">
-                  <div class="relative w-36 h-40 sm:w-40 sm:h-44 rounded-full bg-white p-1.5 border border-bronze/25 overflow-hidden flex items-center justify-center">
-                    <img
-                      src="./assets/aistudio/noura_pic_profile_616a1ba1.png"
-                      alt="نورة النعيمي — لايف كوتش ومستشارة أسرية"
-                      decoding="async"
-                      referrerpolicy="no-referrer"
-                      data-img-fallback="next"
-                      class="w-full h-full object-cover object-top rounded-full"
-                    />
-                    <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-cream via-sand to-sage/20 flex flex-col items-center justify-center p-3">
-                      <svg class="w-10 h-10 text-sage/70 mb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                        <path d="M32 54V18M32 34c-8-2-14-8-14-16 8 0 14 6 14 16zM32 26c8-2 14-8 14-16-8 0-14 6-14 16z" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      <span class="font-display font-bold text-sm text-navy">N</span>
+                <!-- Soft-edged Portrait Medallion with Subtle Scroll Parallax Depth -->
+                <div class="relative flex flex-col items-center text-center pt-1">
+                  <div
+                    id="hero-profile-halo"
+                    aria-hidden="true"
+                    class="pointer-events-none absolute -top-1 w-40 h-44 sm:w-44 sm:h-48 rounded-full bg-gradient-to-br from-bronze/15 via-cream to-sage/20 blur-md will-change-transform"
+                  ></div>
+                  <div
+                    id="hero-profile-medallion"
+                    class="relative z-10 w-36 h-40 sm:w-40 sm:h-44 rounded-full bg-white p-1.5 border border-bronze/25 shadow-[0_10px_28px_rgba(31,45,61,0.08)] flex items-center justify-center will-change-transform"
+                  >
+                    <div class="relative w-full h-full rounded-full overflow-hidden bg-cream">
+                      <img
+                        id="hero-profile-img"
+                        src="./assets/aistudio/noura_pic_profile_616a1ba1.png"
+                        alt="د. نورة النعيمي — لايف كوتش ومستشارة أسرية"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                        data-img-fallback="next"
+                        class="w-full h-full object-cover object-top rounded-full will-change-transform"
+                        style="transform: translate3d(0, 0, 0) scale(1.06);"
+                      />
+                      <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-cream via-sand to-sage/20 flex flex-col items-center justify-center p-3">
+                        <svg class="w-10 h-10 text-sage/70 mb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M32 54V18M32 34c-8-2-14-8-14-16 8 0 14 6 14 16zM32 26c8-2 14-8 14-16-8 0-14 6-14 16z" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span class="font-display font-bold text-sm text-navy">N</span>
+                      </div>
                     </div>
                   </div>
 
                   <h2 class="font-display font-bold text-xl text-charcoal mt-4" id="hero-portrait-name">
-                    نورة النعيمي
+                    د. نورة النعيمي
                   </h2>
                   <p class="text-xs sm:text-sm font-medium text-botanical mt-1">
                     لايف كوتش ومستشارة أسرية · مرشدة مهارات حياتية
@@ -435,7 +515,7 @@
                   «التغيير الحقيقي لا يبدأ بالضغط على النفس، بل بفهمها بصدق، ومنحها المساحة الآمنة لتستعيد توازنها وخياراتها الواعية.»
                 </p>
                 <footer class="mt-3 text-xs font-medium text-bronze">
-                  نورة النعيمي · مستشارة أسرية ولايف كوتش
+                  د. نورة النعيمي · مستشارة أسرية ولايف كوتش
                 </footer>
               </blockquote>
             </div>
@@ -492,6 +572,298 @@
 
           <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Dynamically rendered from coachState.courses -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5B. FREQUENTLY ASKED QUESTIONS (FAQ) ==================== -->
+      <section id="faq" class="py-16 sm:py-20 bg-white/80 border-t border-charcoal/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Sticky Editorial Context & Filter Column -->
+            <div class="lg:col-span-4 space-y-5">
+              <div>
+                <p class="text-xs sm:text-sm font-semibold text-botanical mb-2">إجابات واضحة ومباشرة</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal text-balance leading-snug">
+                  الأسئلة الشائعة حول الجلسات والبرامج
+                </h2>
+                <p class="text-sm sm:text-base text-charcoal/75 mt-3 leading-relaxed">
+                  كل ما تحتاج معرفته بأسلوب «سؤال وجواب» حول آلية حجز الجلسات الخاصة وطبيعة الكورسات وورش العمل التدريبية.
+                </p>
+              </div>
+
+              <!-- Interactive FAQ Topic Filter -->
+              <div
+                role="group"
+                aria-label="تصفية الأسئلة الشائعة"
+                id="faq-filter-bar"
+                class="flex flex-wrap gap-2 pt-1"
+              >
+                <button
+                  type="button"
+                  data-faq-filter="الكل"
+                  class="faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white transition-colors whitespace-nowrap"
+                >
+                  جميع الأسئلة
+                </button>
+                <button
+                  type="button"
+                  data-faq-filter="حجز الجلسات"
+                  class="faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap"
+                >
+                  حجز الجلسات
+                </button>
+                <button
+                  type="button"
+                  data-faq-filter="البرامج التدريبية"
+                  class="faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap"
+                >
+                  البرامج التدريبية
+                </button>
+              </div>
+
+              <div class="rounded-2xl bg-sand/85 border border-charcoal/10 p-5 space-y-3">
+                <p class="font-display font-bold text-sm text-charcoal">هل لديك سؤال خاص قبل الحجز؟</p>
+                <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                  يسعدنا مساعدتك في اختيار الجلسة أو المسار التدريبي الأنسب لاحتياجك الفردي أو المؤسسي.
+                </p>
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <a
+                    href="#booking"
+                    class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                  >
+                    احجز جلستك الآن
+                  </a>
+                  <a
+                    href="https://wa.me/971501388878"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-charcoal/15 bg-white hover:border-botanical hover:text-botanical text-charcoal text-xs font-semibold transition-colors whitespace-nowrap"
+                  >
+                    تواصل عبر واتساب
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Accordion Q&A List -->
+            <div id="faq-list" class="lg:col-span-8 space-y-3.5">
+              <!-- FAQ 1 -->
+              <article
+                class="faq-item rounded-2xl bg-sand/55 border border-charcoal/10 transition-colors hover:border-bronze/45 data-[open=true]:bg-white data-[open=true]:border-bronze/50 data-[open=true]:shadow-sm"
+                data-faq-category="حجز الجلسات"
+                data-open="true"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="true"
+                    aria-controls="faq-panel-1"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded-2xl"
+                  >
+                    <span class="flex items-center gap-3 min-w-0">
+                      <span class="text-xs font-bold text-bronze bg-cream px-2.5 py-1 rounded-md shrink-0">سؤال</span>
+                      <span class="font-display font-bold text-base sm:text-lg text-charcoal leading-snug">
+                        كيف تتم آلية حجز جلسة كوتشينج خاصة مع د. نورة النعيمي؟
+                      </span>
+                    </span>
+                    <svg class="faq-chevron w-5 h-5 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </h3>
+                <div id="faq-panel-1" class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <div class="px-5 sm:px-6 pb-5 pt-1 border-t border-charcoal/10 text-sm sm:text-base text-charcoal/80 leading-relaxed space-y-2.5">
+                      <p>
+                        <strong class="text-botanical font-semibold">الإجابة:</strong>
+                        تتم عملية الحجز بخطوات بسيطة ومباشرة عبر نموذج «حجز الجلسات والاستشارات» أسفل الصفحة؛ حيث تختار نوع الجلسة أو الاستشارة والتاريخ والوقت المناسبين، ليظهر لك فوراً ملخص تأكيد الطلب مع خيار إرساله مباشرة عبر واتساب لتثبيت الموعد.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- FAQ 2 -->
+              <article
+                class="faq-item rounded-2xl bg-sand/55 border border-charcoal/10 transition-colors hover:border-bronze/45 data-[open=true]:bg-white data-[open=true]:border-bronze/50 data-[open=true]:shadow-sm"
+                data-faq-category="حجز الجلسات"
+                data-open="false"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-2"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded-2xl"
+                  >
+                    <span class="flex items-center gap-3 min-w-0">
+                      <span class="text-xs font-bold text-bronze bg-cream px-2.5 py-1 rounded-md shrink-0">سؤال</span>
+                      <span class="font-display font-bold text-base sm:text-lg text-charcoal leading-snug">
+                        هل تتوفر الجلسات حضورياً أم عبر الإنترنت (أونلاين)؟
+                      </span>
+                    </span>
+                    <svg class="faq-chevron w-5 h-5 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </h3>
+                <div id="faq-panel-2" class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <div class="px-5 sm:px-6 pb-5 pt-1 border-t border-charcoal/10 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                      <p>
+                        <strong class="text-botanical font-semibold">الإجابة:</strong>
+                        تتوفر الجلسات والاستشارات بالخيارين معاً — حضورياً وأونلاين — بنفس الجودة والاهتمام التفاعلي، لتختار الوسيلة الأكثر مرونة وراحة لجدولك اليومي ومكان تواجدك.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- FAQ 3 -->
+              <article
+                class="faq-item rounded-2xl bg-sand/55 border border-charcoal/10 transition-colors hover:border-bronze/45 data-[open=true]:bg-white data-[open=true]:border-bronze/50 data-[open=true]:shadow-sm"
+                data-faq-category="حجز الجلسات"
+                data-open="false"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-3"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded-2xl"
+                  >
+                    <span class="flex items-center gap-3 min-w-0">
+                      <span class="text-xs font-bold text-bronze bg-cream px-2.5 py-1 rounded-md shrink-0">سؤال</span>
+                      <span class="font-display font-bold text-base sm:text-lg text-charcoal leading-snug">
+                        ما مدى الخصوصية والسرية في الجلسات الفردية والأسرية؟
+                      </span>
+                    </span>
+                    <svg class="faq-chevron w-5 h-5 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </h3>
+                <div id="faq-panel-3" class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <div class="px-5 sm:px-6 pb-5 pt-1 border-t border-charcoal/10 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                      <p>
+                        <strong class="text-botanical font-semibold">الإجابة:</strong>
+                        تُعقد كافة الجلسات ضمن مساحة آمنة وخالية تماماً من الأحكام، مع التزام صارم بالسرية المهنية والخصوصية الكاملة لجميع ما يُطرح خلال اللقاء.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- FAQ 4 -->
+              <article
+                class="faq-item rounded-2xl bg-sand/55 border border-charcoal/10 transition-colors hover:border-bronze/45 data-[open=true]:bg-white data-[open=true]:border-bronze/50 data-[open=true]:shadow-sm"
+                data-faq-category="البرامج التدريبية"
+                data-open="false"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-4"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded-2xl"
+                  >
+                    <span class="flex items-center gap-3 min-w-0">
+                      <span class="text-xs font-bold text-bronze bg-cream px-2.5 py-1 rounded-md shrink-0">سؤال</span>
+                      <span class="font-display font-bold text-base sm:text-lg text-charcoal leading-snug">
+                        ما الفرق بين جلسات الكوتشينج الفردية والكورسات وورش العمل؟
+                      </span>
+                    </span>
+                    <svg class="faq-chevron w-5 h-5 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </h3>
+                <div id="faq-panel-4" class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <div class="px-5 sm:px-6 pb-5 pt-1 border-t border-charcoal/10 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                      <p>
+                        <strong class="text-botanical font-semibold">الإجابة:</strong>
+                        تركز جلسات الكوتشينج الفردية على وضعك الشخصي أو الأسري وتساعدك على اتخاذ قرارات واضحة، بينما تجمع الكورسات وورش العمل بين المعرفة النفسية والمهارات التطبيقية والتمارين العملية لاكتساب عادات متوازنة وتواصل أكثر وعياً.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- FAQ 5 -->
+              <article
+                class="faq-item rounded-2xl bg-sand/55 border border-charcoal/10 transition-colors hover:border-bronze/45 data-[open=true]:bg-white data-[open=true]:border-bronze/50 data-[open=true]:shadow-sm"
+                data-faq-category="البرامج التدريبية"
+                data-open="false"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-5"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded-2xl"
+                  >
+                    <span class="flex items-center gap-3 min-w-0">
+                      <span class="text-xs font-bold text-bronze bg-cream px-2.5 py-1 rounded-md shrink-0">سؤال</span>
+                      <span class="font-display font-bold text-base sm:text-lg text-charcoal leading-snug">
+                        هل البرامج التدريبية موجّهة للأفراد والأسر فقط أم تشمل الجهات والمؤسسات؟
+                      </span>
+                    </span>
+                    <svg class="faq-chevron w-5 h-5 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </h3>
+                <div id="faq-panel-5" class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <div class="px-5 sm:px-6 pb-5 pt-1 border-t border-charcoal/10 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                      <p>
+                        <strong class="text-botanical font-semibold">الإجابة:</strong>
+                        تُقدَّم البرامج لكلا المسارين؛ مسارات متخصصة للأفراد والأسر في التوازن الحياتي والذكاء العاطفي، إلى جانب برامج وورش مؤسسية متقدمة مثل «صناعة التميز وتمكين الكفاءات» و«السعادة الوظيفية واستدامة الأعمال» لرفع كفاءة فرق العمل والقيادات.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- FAQ 6 -->
+              <article
+                class="faq-item rounded-2xl bg-sand/55 border border-charcoal/10 transition-colors hover:border-bronze/45 data-[open=true]:bg-white data-[open=true]:border-bronze/50 data-[open=true]:shadow-sm"
+                data-faq-category="البرامج التدريبية"
+                data-open="false"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-6"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded-2xl"
+                  >
+                    <span class="flex items-center gap-3 min-w-0">
+                      <span class="text-xs font-bold text-bronze bg-cream px-2.5 py-1 rounded-md shrink-0">سؤال</span>
+                      <span class="font-display font-bold text-base sm:text-lg text-charcoal leading-snug">
+                        كيف أختار البرنامج أو الجلسة الأنسب لاحتياجي الحالي؟
+                      </span>
+                    </span>
+                    <svg class="faq-chevron w-5 h-5 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </h3>
+                <div id="faq-panel-6" class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <div class="px-5 sm:px-6 pb-5 pt-1 border-t border-charcoal/10 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                      <p>
+                        <strong class="text-botanical font-semibold">الإجابة:</strong>
+                        إذا كنت أمام مرحلة انتقالية أو قرار مهم فابدأ بجلسة «وضوح الرؤية واتخاذ القرار»، وإن كنت ترغب في بناء مهارات وعادات مستدامة فيمكنك استعراض المواعيد في التقويم التفاعلي أدناه أو مراسلتنا عبر واتساب لاقتراح المسار الأنسب لك.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -846,7 +1218,7 @@
               <span class="w-11 h-11 rounded-full overflow-hidden border border-bronze/30 bg-white flex items-center justify-center shrink-0">
                 <img
                   src="./assets/aistudio/logo_c427b18c.jpeg"
-                  alt="شعار نورة النعيمي"
+                  alt="شعار د. نورة النعيمي"
                   loading="lazy"
                   decoding="async"
                   referrerpolicy="no-referrer"
@@ -855,7 +1227,7 @@
                 />
                 <span class="hidden w-full h-full bg-navy text-sand font-display font-bold text-sm flex items-center justify-center">N</span>
               </span>
-              <span class="font-display font-bold text-lg text-charcoal" id="footer-brand-name">نورة النعيمي</span>
+              <span class="font-display font-bold text-lg text-charcoal" id="footer-brand-name">د. نورة النعيمي</span>
             </div>
             <p class="text-sm text-charcoal/75 leading-relaxed max-w-md">
               لايف كوتش، مستشارة أسرية ومرشدة مهارات حياتية، ومتحدثة تحفيزية. جلسات فردية، ورش عمل، وبرامج توازن حياتي حضورياً وعبر الإنترنت.
@@ -901,9 +1273,10 @@
         </div>
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-charcoal/65">
-          <p>© 2026 نورة النعيمي — جميع الحقوق محفوظة.</p>
+          <p>© 2026 د. نورة النعيمي — جميع الحقوق محفوظة.</p>
           <div class="flex items-center gap-4">
             <a href="#specializations" class="hover:text-bronze transition-colors">التخصصات</a>
+            <a href="#faq" class="hover:text-bronze transition-colors">الأسئلة الشائعة</a>
             <a href="#calendar" class="hover:text-bronze transition-colors">التقويم</a>
             <a href="#booking" class="hover:text-bronze transition-colors">احجز جلسة</a>
           </div>
@@ -911,29 +1284,37 @@
       </div>
     </footer>
 
-    <!-- Floating Actions Dock (Share Site + WhatsApp) -->
+    <!-- Floating Share Action Dock -->
     <div id="floating-action-dock" class="fixed bottom-5 left-5 z-30 flex flex-col items-start gap-2.5">
       <!-- Floating Site Share Popover -->
       <div
         id="floating-share-menu"
         role="menu"
         aria-label="خيارات مشاركة الموقع"
-        class="hidden w-56 rounded-2xl bg-white border border-charcoal/15 shadow-xl p-2 space-y-1 text-xs"
+        class="hidden w-60 rounded-2xl bg-white/95 backdrop-blur-md border border-charcoal/15 shadow-2xl p-2 space-y-1 text-xs"
       >
-        <p class="px-2.5 py-1.5 text-[11px] font-semibold text-charcoal/60 border-b border-charcoal/10">
-          مشاركة الموقع عبر
-        </p>
+        <div class="flex items-center gap-2 px-2.5 py-2 text-[11px] font-bold text-charcoal/65 border-b border-charcoal/10">
+          <svg class="w-3.5 h-3.5 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+            <polyline points="16 6 12 2 8 6" />
+            <line x1="12" x2="12" y1="2" y2="15" />
+          </svg>
+          <span>مشاركة الموقع عبر</span>
+        </div>
         <a
           id="site-share-wa"
           href="https://wa.me/"
           target="_blank"
           rel="noopener noreferrer"
           role="menuitem"
-          class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
+          class="group flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
         >
-          <svg class="w-4 h-4 text-botanical shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
-          </svg>
+          <span class="w-8 h-8 rounded-xl bg-botanical/10 text-botanical group-hover:bg-botanical group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+              <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+            </svg>
+          </span>
           <span>واتساب</span>
         </a>
         <a
@@ -942,11 +1323,14 @@
           target="_blank"
           rel="noopener noreferrer"
           role="menuitem"
-          class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
+          class="group flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
         >
-          <svg class="w-4 h-4 text-navy shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
-          </svg>
+          <span class="w-8 h-8 rounded-xl bg-navy/10 text-navy group-hover:bg-navy group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          </span>
           <span>تيليجرام</span>
         </a>
         <a
@@ -955,22 +1339,28 @@
           target="_blank"
           rel="noopener noreferrer"
           role="menuitem"
-          class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
+          class="group flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
         >
-          <svg class="w-3.5 h-3.5 text-charcoal shrink-0 mr-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-          </svg>
-          <span>تويتر (X)</span>
+          <span class="w-8 h-8 rounded-xl bg-charcoal/10 text-charcoal group-hover:bg-charcoal group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </span>
+          <span>منصة X (تويتر)</span>
         </a>
         <button
           type="button"
           id="site-share-copy"
           role="menuitem"
-          class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium text-right"
+          class="group w-full flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium text-right"
         >
-          <svg class="w-4 h-4 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
+          <span class="w-8 h-8 rounded-xl bg-bronze/15 text-bronze group-hover:bg-bronze group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+              <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+              <line x1="8" x2="16" y1="12" y2="12" />
+            </svg>
+          </span>
           <span>نسخ رابط الموقع</span>
         </button>
       </div>
@@ -983,29 +1373,20 @@
         aria-expanded="false"
         aria-controls="floating-share-menu"
         title="مشاركة الموقع"
-        class="w-12 h-12 rounded-full bg-navy hover:bg-bronze text-white shadow-lg flex items-center justify-center transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+        class="w-12 h-12 rounded-full bg-navy hover:bg-bronze text-white shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
       >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="18" cy="5" r="3" />
-          <circle cx="6" cy="12" r="3" />
-          <circle cx="18" cy="19" r="3" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
-        </svg>
+        <span class="relative w-5 h-5 flex items-center justify-center" aria-hidden="true">
+          <svg class="share-btn-icon-open absolute inset-0 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+            <polyline points="16 6 12 2 8 6" />
+            <line x1="12" x2="12" y1="2" y2="15" />
+          </svg>
+          <svg class="share-btn-icon-close absolute inset-0 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </span>
       </button>
-
-      <!-- Floating WhatsApp Button -->
-      <a
-        href="https://wa.me/971501388878"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="تواصل عبر واتساب"
-        title="تواصل عبر واتساب"
-        class="w-12 h-12 rounded-full bg-botanical hover:bg-sage text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
-      >
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
-        </svg>
-      </a>
     </div>
 
     <!-- ==================== ADMIN DASHBOARD DRAWER / MODAL (لوحة التحكم) ==================== -->
@@ -1187,8 +1568,15 @@
       id="toast-banner"
       role="status"
       aria-live="polite"
-      class="hidden fixed bottom-5 right-5 z-[60] bg-navy text-white px-4 py-3 rounded-xl shadow-lg border border-white/10 text-xs sm:text-sm font-medium"
-    ></div>
+      class="hidden fixed bottom-5 right-5 z-[60] bg-navy/95 backdrop-blur-md text-sand px-4 py-3 rounded-2xl shadow-xl border border-bronze/30 text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0"
+    >
+      <span class="w-6 h-6 rounded-full bg-bronze/20 text-bronze flex items-center justify-center shrink-0" aria-hidden="true">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </span>
+      <span id="toast-message"></span>
+    </div>
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
@@ -1196,7 +1584,7 @@
         'use strict';
 
         const WHATSAPP_NUMBER = '971501388878';
-        const STORAGE_KEY = 'noura_coach_state_v1';
+        const STORAGE_KEY = 'noura_coach_state_v2';
         const AUTH_LOCAL_KEY = 'noura_coach_lock_v1';
 
         // Bearer session token stored strictly in JS memory (never in localStorage/sessionStorage)
@@ -1337,15 +1725,15 @@
         function createDefaultState() {
           return {
             profile: {
-              name: 'نورة النعيمي',
-              brandTitle: 'نورة النعيمي - لايف كوتش',
+              name: 'د. نورة النعيمي',
+              brandTitle: 'د. نورة النعيمي - لايف كوتش',
               tagline: 'لايف كوتش · مستشار أسري ومرشد مهارات حياتية · متحدثة تحفيزية',
               heroHeadline: 'مساحة آمنة للوضوح، استعادة السكينة الداخلية، وصناعة توازنٍ يليق بحياتك',
               heroSubheadline:
                 'أرافقكِ وأرافقك عبر جلسات كوتشينج فردية وورش عمل تفاعلية لاكتشاف البوصلة الذاتية، ترسيخ الثقة بالنفس، وبناء علاقات أسرية وحياتية أكثر وعيًا وهدوءًا عبر جلسات حضورية وأونلاين.',
               bio: [
                 'أؤمن بأن لكل إنسان طاقته الهادئة وقدرته الفطرية على إعادة ترتيب أولوياته حين يجد مساحة صادقة للإصغاء والتوجيه الواعي. أعمل كمدربة حياة ومستشارة أسرية ومرشدة مهارات حياتية لمساعدة الأفراد والأسر على تجاوز التشتت اليومي وبناء حياة تنسجم مع قيمهم الحقيقية.',
-                'تجمع رحلتي التدريبية بين التأهيل الأكاديمي المعتمد دولياً في الإرشاد الأسري والصحة النفسية وتدريب المدربين، وبين التطبيق العملي في الورش التفاعلية واللقاءات التحفيزية؛ لنحوّل الوعي النظري إلى خطوات وعادات ملموسة في الحياة اليومية.',
+                'تجمع مسيرتي بين الاعتماد الأكاديمي والمهني الدولي في الإرشاد الأسري والصحة النفسية وتدريب المدربين، وبين الخبرة الميدانية في تقديم البرامج التطويرية للجهات والمؤسسات الحكومية؛ حيث حظيت بتكريمات وشهادات تقدير رسمية من جهات مرموقة مثل المكتب الخاص لسمو الشيخ عمر بن زايد آل نهيان، وحكومة الفجيرة (بلدية دبا)، والبورد الألماني للتدريب والاستشارات.',
               ].join('\n\n'),
             },
             skills: [
@@ -1353,7 +1741,7 @@
               'الإرشاد الأسري والحياتي المتوازن',
               'الحوار البنّاء وتجاوز العادات السلبية',
               'التخطيط الشخصي وترتيب الأولويات',
-              'تدريب وتطوير القدرات الذاتية',
+              'تدريب وتطوير القدرات والكفاءات',
               'الإلقاء التحفيزي وإدارة ورش العمل التفاعلية',
             ],
             specializations: [
@@ -1389,66 +1777,57 @@
             certificates: [
               {
                 id: 'cert_1',
-                title: 'مستشار أسري ومرشد مهارات حياتية معتمد',
-                issuer: 'اعتماد تخصصي في الإرشاد الأسري والحياتي',
-                year: '2023',
-                imageUrl: '',
-                description:
-                  'تأهيل شامل في منهجيات الإرشاد الأسري، إدارة الحوار الأسري، وبناء المهارات الحياتية المتوازنة للأفراد والأسر.',
-              },
-              {
-                id: 'cert_2',
-                title: 'مدرب دولي معتمد — البورد الألماني',
-                issuer: 'البورد الألماني للتدريب والاستشارات',
-                year: '2022',
-                imageUrl: '',
-                description:
-                  'اعتماد دولي في تصميم الحقائب التدريبية وتقديم البرامج التطويرية والورش التفاعلية وفق معايير الجودة التدريبية.',
-              },
-              {
-                id: 'cert_3',
-                title: 'مدرب دولي معتمد — جامعة كامبريدج',
-                issuer: 'كامبريدج للتدريب الدولي',
-                year: '2022',
-                imageUrl: '',
-                description:
-                  'شهادة اعتماد متقدمة في أساليب التدريب الحديثة وبناء التفاعل الفعّال مع المتدربين والجمهور.',
-              },
-              {
-                id: 'cert_4',
-                title: 'خبير تدريب معتمد — جامعة هارفارد',
-                issuer: 'برامج التطوير التنفيذي والتدريبي — هارفارد',
-                year: '2023',
-                imageUrl: '',
-                description:
-                  'اعتماد متخصص في قيادة التدريب، تطوير القدرات البشرية، وصياغة تجارب تعلم مؤثرة ومستدامة.',
-              },
-              {
-                id: 'cert_5',
-                title: 'دبلوم الصحة النفسية',
-                issuer: 'الدبلوم المهني في الصحة النفسية والتوازن',
-                year: '2021',
-                imageUrl: '',
-                description:
-                  'دراسة تطبيقية لأسس التوازن النفسي، إدارة الضغوط، ودعم الصلابة النفسية في السياقات الحياتية والاجتماعية.',
-              },
-              {
-                id: 'cert_6',
-                title: 'دبلوم تدريب المدربين (TOT)',
-                issuer: 'اعتماد إعداد وتأهيل المدربين',
+                title: 'الدبلومة المهنية: المستشار الأسري والتربوي',
+                issuer: 'المعهد العربي للدراسات (اتحاد المعلمين العرب) & IADS',
                 year: '2020',
                 imageUrl: '',
                 description:
-                  'إتقان مهارات الإلقاء التحفيزي، تيسير المجموعات، وتصميم الأنشطة التدريبية التفاعلية.',
+                  'تأهيل تخصصي متعمق في منهجيات الإرشاد الأسري والتربوي، تعزيز استقرار الأسرة، وإدارة الحوار الواعي بين أفرادها.',
               },
               {
-                id: 'cert_7',
-                title: 'برامج التواصل الفعال وإدارة الوقت والابتكار',
-                issuer: 'سلسلة اعتمادات مهارية متخصصة',
-                year: '2021',
+                id: 'cert_2',
+                title: 'الماجستير المصغّر في التدريب والتوجيه (Mini Master)',
+                issuer: 'المعهد العربي للدراسات (اتحاد المعلمين العرب) & IADS',
+                year: '2020',
                 imageUrl: '',
                 description:
-                  'دورات تطبيقية مكثفة في فنون التواصل الإنساني، إدارة الوقت والأولويات، والتفكير الإبداعي لحل التحديات.',
+                  'اعتماد متقدم في قيادة رحلات التوجيه الشخصي (Mentoring)، وصياغة تجارب تدريبية ملهمة تصنع أثراً حقيقياً.',
+              },
+              {
+                id: 'cert_3',
+                title: 'دبلوم الصحة النفسية والتوازن الداخلي',
+                issuer: 'الأكاديمية العالمية لعلوم التنمية (IADS) & اتحاد المعلمين العرب',
+                year: '2020',
+                imageUrl: '',
+                description:
+                  'تأهيل تطبيقي في دعم السلامة النفسية، إدارة ضغوط الحياة بوعي، وتعزيز المرونة والصلابة النفسية للأفراد والأسر.',
+              },
+              {
+                id: 'cert_4',
+                title: 'مدرب دولي معتمد — البورد الألماني & Knowledge Hub',
+                issuer: 'البورد الألماني للاستشارات والتدريب · معهد Knowledge Hub',
+                year: '2025',
+                imageUrl: '',
+                description:
+                  'اعتماد وممثل دولي في تصميم الحقائب التدريبية وتيسير البرامج التطويرية والورش التفاعلية وفق معايير الجودة الدولية.',
+              },
+              {
+                id: 'cert_5',
+                title: 'إعداد وتأهيل المدرب الدولي المحترف',
+                issuer: 'مؤسسة رواد الأعمال (ACTVET) & الأكاديمية العالمية لعلوم التنمية',
+                year: '2020',
+                imageUrl: '',
+                description:
+                  'اعتماد مهني متكامل في فنون الإلقاء التحفيزي، قيادة المجموعات التفاعلية، وتصميم البرامج التدريبية عالية الأثر.',
+              },
+              {
+                id: 'cert_6',
+                title: 'التطوير المستمر في الذكاء العاطفي والدعم النفسي',
+                issuer: 'أكاديمية 3MIA · مركز ذات الدولي · الفاروق الدولية',
+                year: '2026',
+                imageUrl: '',
+                description:
+                  'مسار متجدد من المشاركات العلمية والتخصصية في الذكاء العاطفي، القيادة التربوية، الحوار الواعي، وبرامج التوعية النفسية.',
               },
             ],
             courses: [
@@ -1456,16 +1835,16 @@
                 id: 'crs_1',
                 title: 'رحلة التوازن الأسري والحياتي',
                 type: 'كورس',
-                duration: '4 أسابيع · 8 لقاءات',
+                duration: 'برنامج تطبيقي · حضوري وأونلاين',
                 description:
-                  'برنامج تطبيقي متكامل لإعادة ترتيب أولويات الحياة، تخفيف العبء الذهني، وبناء لغة تفاهم دافئة ومستقرة داخل الأسرة.',
+                  'برنامج متكامل لإعادة ترتيب أولويات الحياة، تخفيف العبء الذهني، وبناء لغة تفاهم دافئة ومستقرة داخل الأسرة.',
                 registrationUrl: '#booking',
               },
               {
                 id: 'crs_2',
                 title: 'هندسة العادات وبناء الانضباط الهادئ',
                 type: 'ورشة',
-                duration: 'يوم تدريبي · 3 ساعات',
+                duration: 'ورشة تفاعلية مركّزة',
                 description:
                   'ورشة عملية لاكتشاف العادات المستنزفة واستبدالها بخطوات يومية بسيطة قابلة للاستمرار في إدارة الوقت والذات.',
                 registrationUrl: '#booking',
@@ -1474,7 +1853,7 @@
                 id: 'crs_3',
                 title: 'الذكاء العاطفي وفن الحوار الواعي',
                 type: 'كورس',
-                duration: '3 أسابيع · أونلاين وحضوري',
+                duration: 'برنامج عملي · حضوري وأونلاين',
                 description:
                   'تدريب تفاعلي على قراءة المشاعر، وضع الحدود الصحية بلطف وحزم، وإدارة المواقف الصعبة بثبات ووعي.',
                 registrationUrl: '#booking',
@@ -1483,9 +1862,27 @@
                 id: 'crs_4',
                 title: 'جلسة وضوح الرؤية واتخاذ القرار',
                 type: 'جلسة',
-                duration: '60 دقيقة · فردية',
+                duration: 'جلسة كوتشينج فردية مخصّصة',
                 description:
-                  'جلسة كوتشينج خاصة مخصصة لتفكيك التشتت أمام قرار مصيري أو مرحلة انتقالية وصناعة خطة عمل واضحة.',
+                  'مساحة خاصة لتفكيك التشتت أمام قرار مصيري أو مرحلة انتقالية وصياغة خطة عمل واضحة بخطوات واثقة.',
+                registrationUrl: '#booking',
+              },
+              {
+                id: 'crs_5',
+                title: 'صناعة التميز وتمكين الكفاءات',
+                type: 'برنامج',
+                duration: 'برنامج تطويري للمؤسسات والقيادات',
+                description:
+                  'برنامج احترافي مُقدَّم للجهات والمؤسسات لصناعة ثقافة التميز، رفع جاهزية الكفاءات، وتحفيز الأداء المستدام.',
+                registrationUrl: '#booking',
+              },
+              {
+                id: 'crs_6',
+                title: 'السعادة الوظيفية واستدامة الأعمال',
+                type: 'ورشة',
+                duration: 'ورشة مؤسسية · حضوري وعن بُعد',
+                description:
+                  'ورشة ملهمة تربط بين الرفاه النفسي وجودة الحياة المهنية وبين استدامة العطاء والإنتاجية داخل بيئات العمل.',
                 registrationUrl: '#booking',
               },
             ],
@@ -1724,15 +2121,30 @@
 
         // ---------- Toast Feedback ----------
         let toastTimer = null;
+        let toastHideTimer = null;
         function showToast(message) {
           const el = document.getElementById('toast-banner');
+          const textEl = document.getElementById('toast-message');
           if (!el) return;
-          el.textContent = message;
-          el.classList.remove('hidden');
+          if (textEl) {
+            textEl.textContent = message;
+          } else {
+            el.textContent = message;
+          }
           clearTimeout(toastTimer);
+          clearTimeout(toastHideTimer);
+          el.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            el.classList.remove('translate-y-2', 'opacity-0');
+            el.classList.add('translate-y-0', 'opacity-100');
+          });
           toastTimer = setTimeout(() => {
-            el.classList.add('hidden');
-          }, 2800);
+            el.classList.add('translate-y-2', 'opacity-0');
+            el.classList.remove('translate-y-0', 'opacity-100');
+            toastHideTimer = setTimeout(() => {
+              el.classList.add('hidden');
+            }, 280);
+          }, 2900);
         }
 
         // ---------- Helpers for Event Filter Mapping ----------
@@ -1768,10 +2180,10 @@
         }
 
         function buildCourseShareUrls(course) {
-          const coachName = coachState.profile.name || 'نورة النعيمي';
+          const coachName = coachState.profile.name || 'د. نورة النعيمي';
           const shareTitle = `${course.type}: ${course.title}`;
           const shareMeta = course.duration ? ` (${course.duration})` : '';
-          const shareText = `${shareTitle}${shareMeta} — مع الكوتش ${coachName}`;
+          const shareText = `${shareTitle}${shareMeta} — مع ${coachName}`;
           const pageUrl = getSharePageUrl('#programs');
           const fullMessage = pageUrl ? `${shareText}\n${pageUrl}` : shareText;
 
@@ -1789,8 +2201,8 @@
         function renderShareIconsHtml(course, compact) {
           const urls = buildCourseShareUrls(course);
           const btnClass = compact
-            ? 'inline-flex items-center justify-center w-8 h-8 rounded-lg border border-charcoal/15 bg-sand/60 text-charcoal/80 hover:border-bronze hover:text-bronze transition-colors shrink-0'
-            : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-charcoal/15 bg-white text-xs font-medium text-charcoal/85 hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0';
+            ? 'inline-flex items-center justify-center w-8 h-8 rounded-xl border border-charcoal/10 bg-sand/70 text-charcoal/80 hover:border-bronze/50 hover:bg-cream transition-all duration-200 hover:-translate-y-0.5 shrink-0'
+            : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-charcoal/15 bg-white text-xs font-medium text-charcoal/85 hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0';
 
           return `
             <a
@@ -1801,8 +2213,9 @@
               title="مشاركة عبر واتساب"
               class="${btnClass}"
             >
-              <svg class="w-4 h-4 text-botanical shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+              <svg class="w-4 h-4 text-botanical shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
               </svg>
               ${compact ? '' : '<span>واتساب</span>'}
             </a>
@@ -1814,8 +2227,9 @@
               title="مشاركة عبر تيليجرام"
               class="${btnClass}"
             >
-              <svg class="w-4 h-4 text-navy shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+              <svg class="w-4 h-4 text-navy shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
               </svg>
               ${compact ? '' : '<span>تيليجرام</span>'}
             </a>
@@ -1824,7 +2238,7 @@
               target="_blank"
               rel="noopener noreferrer"
               aria-label="مشاركة ${escapeHtml(course.title)} عبر تويتر"
-              title="مشاركة عبر تويتر"
+              title="مشاركة عبر منصة X"
               class="${btnClass}"
             >
               <svg class="w-3.5 h-3.5 text-charcoal shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1836,9 +2250,9 @@
         }
 
         function updateSiteShareLinks() {
-          const coachName = coachState.profile.name || 'نورة النعيمي';
+          const coachName = coachState.profile.name || 'د. نورة النعيمي';
           const tagline = coachState.profile.tagline || 'لايف كوتش ومستشارة أسرية ومهارات حياتية';
-          const siteText = `الموقع الرسمي للكوتش ${coachName} — ${tagline}`;
+          const siteText = `الموقع الرسمي للدكتورة ${coachName.replace(/^د\.\s*/, '')} — ${tagline}`;
           const siteUrl = getSharePageUrl('#top');
           const fullMsg = siteUrl ? `${siteText}\n${siteUrl}` : siteText;
 
@@ -1977,8 +2391,9 @@
             .map((spec, idx) => {
               const num = String(idx + 1).padStart(2, '0');
               const iconSvg = getSpecializationLucideIcon(spec, idx);
+              const delayMs = (idx % 2) * 110;
               return `
-                <article class="group bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 flex flex-col justify-between transition-all duration-300 hover:border-bronze/55 hover:-translate-y-1 hover:shadow-md">
+                <article class="reveal-card is-entering group bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 flex flex-col justify-between transition-all duration-300 hover:border-bronze/55 hover:-translate-y-1 hover:shadow-md" style="--card-delay: ${delayMs}ms;">
                   <div>
                     <div class="flex items-start justify-between gap-4 mb-4">
                       <div class="flex items-center gap-3.5 min-w-0">
@@ -2008,6 +2423,8 @@
               `;
             })
             .join('');
+
+          observeRevealCards(grid);
         }
 
         function renderPrograms() {
@@ -2021,7 +2438,7 @@
 
           grid.innerHTML = coachState.courses
             .map((course) => {
-              const waHref = buildWhatsAppUrl(`مرحباً كوتش نورة، أرغب بالاستفسار والتسجيل في: ${course.title}`);
+              const waHref = buildWhatsAppUrl(`مرحباً د. نورة، أرغب بالاستفسار والتسجيل في: ${course.title}`);
               const isExternal = course.registrationUrl && course.registrationUrl !== '#booking';
               return `
                 <article class="bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-colors hover:border-bronze/50">
@@ -2253,9 +2670,10 @@
           }
 
           grid.innerHTML = coachState.certificates
-            .map((cert) => {
+            .map((cert, idx) => {
+              const delayMs = (idx % 3) * 95;
               return `
-                <article class="bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-colors hover:border-bronze/50">
+                <article class="reveal-card is-entering bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-all duration-300 hover:border-bronze/55 hover:-translate-y-1 hover:shadow-md" style="--card-delay: ${delayMs}ms;">
                   <div>
                     <div class="flex items-center justify-between gap-3 text-xs text-botanical font-medium mb-3">
                       <span class="truncate">${escapeHtml(cert.issuer)}</span>
@@ -2272,6 +2690,8 @@
               `;
             })
             .join('');
+
+          observeRevealCards(grid);
         }
 
         function renderBookingSelectOptions() {
@@ -2561,7 +2981,7 @@
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">الجهة المانحة</label>
-                    <input id="adm-cert-issuer" type="text" required value="${escapeHtml(editing ? editing.issuer : '')}" placeholder="مثال: جامعة كامبريدج" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
+                    <input id="adm-cert-issuer" type="text" required value="${escapeHtml(editing ? editing.issuer : '')}" placeholder="مثال: البورد الألماني للتدريب والاستشارات" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
                   </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -2634,7 +3054,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">المدة</label>
-                    <input id="adm-crs-duration" type="text" required value="${escapeHtml(editing ? editing.duration : '')}" placeholder="مثال: 3 ساعات · حضوري وأونلاين" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
+                    <input id="adm-crs-duration" type="text" required value="${escapeHtml(editing ? editing.duration : '')}" placeholder="مثال: برنامج تطبيقي · حضوري وأونلاين" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">رابط التسجيل (اختياري، اتركه #booking للحجز الداخلي)</label>
@@ -2851,37 +3271,60 @@
           const shareDock = document.getElementById('floating-action-dock');
           const shareBtn = document.getElementById('floating-share-btn');
           const shareMenu = document.getElementById('floating-share-menu');
+          function setFloatingShareMenuOpen(isOpen) {
+            if (!shareMenu || !shareBtn) return;
+            shareMenu.classList.toggle('hidden', !isOpen);
+            shareBtn.setAttribute('aria-expanded', String(isOpen));
+            const label = isOpen ? 'إغلاق قائمة المشاركة' : 'مشاركة الموقع';
+            shareBtn.setAttribute('aria-label', label);
+            shareBtn.setAttribute('title', label);
+          }
           function closeFloatingShareMenu() {
             if (shareMenu && !shareMenu.classList.contains('hidden')) {
-              shareMenu.classList.add('hidden');
-              shareBtn?.setAttribute('aria-expanded', 'false');
+              setFloatingShareMenuOpen(false);
             }
           }
           shareBtn?.addEventListener('click', (e) => {
             e.stopPropagation();
             updateSiteShareLinks();
-            const isHidden = shareMenu.classList.toggle('hidden');
-            shareBtn.setAttribute('aria-expanded', String(!isHidden));
+            const willOpen = shareMenu ? shareMenu.classList.contains('hidden') : false;
+            setFloatingShareMenuOpen(willOpen);
           });
           document.getElementById('site-share-copy')?.addEventListener('click', async () => {
             const urlToCopy = getSharePageUrl('#top') || window.location.href;
-            try {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
+            let copied = false;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              try {
                 await navigator.clipboard.writeText(urlToCopy);
-              } else {
+                copied = true;
+              } catch {
+                copied = false;
+              }
+            }
+
+            if (!copied) {
+              try {
                 const tmp = document.createElement('textarea');
                 tmp.value = urlToCopy;
                 tmp.setAttribute('readonly', '');
                 tmp.style.position = 'fixed';
+                tmp.style.top = '-9999px';
                 tmp.style.opacity = '0';
                 document.body.appendChild(tmp);
+                tmp.focus();
                 tmp.select();
-                document.execCommand('copy');
+                copied = document.execCommand('copy');
                 document.body.removeChild(tmp);
+              } catch {
+                copied = false;
               }
-              showToast('تم نسخ رابط الموقع بنجاح');
-            } catch {
-              showToast('تعذر نسخ الرابط تلقائياً');
+            }
+
+            if (copied) {
+              showToast('تم نسخ رابط الموقع بنجاح — جاهز للمشاركة');
+            } else {
+              showToast('تعذر نسخ الرابط تلقائياً، يمكنك نسخه من شريط المتصفح');
             }
             closeFloatingShareMenu();
           });
@@ -3014,7 +3457,7 @@
             `;
 
             const waMessage = [
-              `مرحباً كوتش نورة النعيمي، أرغب بتأكيد طلب حجز (${refCode}):`,
+              `مرحباً د. نورة النعيمي، أرغب بتأكيد طلب حجز (${refCode}):`,
               `الاسم: ${name}`,
               `رقم التواصل: ${phone}`,
               `النوع: ${sessionType}`,
@@ -3524,7 +3967,89 @@
           });
         }
 
-        // ---------- Scroll Fade-In Reveal ----------
+        // ---------- Scroll Fade-In Reveal (Sections & Cards) ----------
+        let cardRevealObserver = null;
+        let cardScrollCheckBound = false;
+
+        function revealSingleCard(card) {
+          if (!card || card.classList.contains('is-visible')) return;
+          card.classList.add('is-visible');
+          if (cardRevealObserver) cardRevealObserver.unobserve(card);
+
+          const delayRaw = parseInt(card.style.getPropertyValue('--card-delay') || '0', 10);
+          const delayMs = Number.isFinite(delayRaw) ? delayRaw : 0;
+          window.setTimeout(() => {
+            card.classList.remove('is-entering');
+            card.style.removeProperty('--card-delay');
+          }, 720 + delayMs);
+        }
+
+        function checkVisibleCardsInViewport() {
+          const triggerBottom = window.innerHeight - 16;
+          document.querySelectorAll('.reveal-card:not(.is-visible)').forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top <= triggerBottom) {
+              revealSingleCard(card);
+            }
+          });
+        }
+
+        function observeRevealCards(container) {
+          if (!container) return;
+          const cards = Array.from(container.querySelectorAll('.reveal-card'));
+          if (!cards.length) return;
+
+          const prefersReduced =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (prefersReduced || !('IntersectionObserver' in window)) {
+            cards.forEach((card) => {
+              card.classList.add('is-visible');
+              card.classList.remove('is-entering');
+            });
+            return;
+          }
+
+          document.documentElement.classList.add('reveal-ready');
+
+          if (!cardRevealObserver) {
+            cardRevealObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                    revealSingleCard(entry.target);
+                  }
+                });
+              },
+              {
+                threshold: 0.08,
+                rootMargin: '0px 0px -24px 0px',
+              }
+            );
+          }
+
+          if (!cardScrollCheckBound) {
+            cardScrollCheckBound = true;
+            let cardTicking = false;
+            const onCardScroll = () => {
+              if (cardTicking) return;
+              cardTicking = true;
+              requestAnimationFrame(() => {
+                cardTicking = false;
+                checkVisibleCardsInViewport();
+              });
+            };
+            window.addEventListener('scroll', onCardScroll, { passive: true });
+            window.addEventListener('resize', onCardScroll, { passive: true });
+          }
+
+          cards.forEach((card) => cardRevealObserver.observe(card));
+          requestAnimationFrame(() => {
+            requestAnimationFrame(checkVisibleCardsInViewport);
+          });
+        }
+
         function initScrollReveal() {
           const sections = Array.from(document.querySelectorAll('main > section, body > footer'));
           if (!sections.length) return;
@@ -3540,6 +4065,7 @@
                 : Array.from(container.children);
 
             directBlocks.forEach((block, idx) => {
+              if (block.id === 'specializations-grid' || block.id === 'certificates-grid') return;
               block.classList.add('reveal-item');
               block.style.setProperty('--reveal-delay', `${Math.min(idx, 4) * 95}ms`);
             });
@@ -3614,23 +4140,221 @@
           window.addEventListener('scroll', onScrollFallback, { passive: true });
           window.addEventListener('resize', onScrollFallback, { passive: true });
           window.addEventListener('hashchange', () => {
-            requestAnimationFrame(revealInViewport);
+            requestAnimationFrame(() => {
+              revealInViewport();
+              checkVisibleCardsInViewport();
+            });
           });
         }
 
         // ---------- Top Scroll Progress Bar ----------
         function initScrollProgress() {
+          const track = document.getElementById('scroll-progress-track');
           const bar = document.getElementById('scroll-progress-bar');
-          if (!bar) return;
+          const badge = document.getElementById('scroll-progress-badge');
+          const pctEl = document.getElementById('scroll-progress-pct');
+          if (!bar || !track) return;
+
+          const sectionLabels = [
+            { id: 'booking', label: 'حجز الجلسات' },
+            { id: 'certificates', label: 'الشهادات والاعتمادات' },
+            { id: 'calendar', label: 'التقويم التفاعلي' },
+            { id: 'faq', label: 'الأسئلة الشائعة' },
+            { id: 'programs', label: 'الكورسات والورش' },
+            { id: 'about', label: 'السيرة والمهارات' },
+            { id: 'specializations', label: 'التخصصات' },
+          ];
 
           let rafId = null;
-          const update = () => {
+          let hideTimer = null;
+          let isHovering = false;
+
+          const getActiveSectionLabel = () => {
+            const offset = window.innerHeight * 0.35;
+            for (const item of sectionLabels) {
+              const el = document.getElementById(item.id);
+              if (el && el.getBoundingClientRect().top <= offset) {
+                return item.label;
+              }
+            }
+            return 'البداية';
+          };
+
+          const showBadgeTemporarily = (pct) => {
+            if (!badge) return;
+            if (pct <= 1 && !isHovering) {
+              badge.classList.add('opacity-0');
+              badge.classList.remove('opacity-100');
+              return;
+            }
+            badge.classList.remove('opacity-0');
+            badge.classList.add('opacity-100');
+            if (hideTimer) window.clearTimeout(hideTimer);
+            if (!isHovering) {
+              hideTimer = window.setTimeout(() => {
+                if (!isHovering) {
+                  badge.classList.add('opacity-0');
+                  badge.classList.remove('opacity-100');
+                }
+              }, 1400);
+            }
+          };
+
+          const update = (fromScroll = false) => {
             rafId = null;
             const doc = document.documentElement;
             const scrollTop = window.scrollY || doc.scrollTop || 0;
             const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
             const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+            const pct = Math.round(progress * 100);
+
             bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+            track.setAttribute('aria-valuenow', String(pct));
+
+            if (pctEl) {
+              const label = getActiveSectionLabel();
+              pctEl.textContent = pct >= 98 ? 'نهاية الصفحة' : label;
+            }
+
+            if (fromScroll) {
+              showBadgeTemporarily(pct);
+            }
+          };
+
+          const requestUpdate = (fromScroll = false) => {
+            if (rafId !== null) return;
+            rafId = requestAnimationFrame(() => update(fromScroll));
+          };
+
+          // Interactive RTL click-to-scroll along the progress track
+          track.addEventListener('click', (e) => {
+            const rect = track.getBoundingClientRect();
+            if (!rect.width) return;
+            const ratio = Math.min(1, Math.max(0, (rect.right - e.clientX) / rect.width));
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            window.scrollTo({
+              top: Math.round(ratio * maxScroll),
+              behavior: 'smooth',
+            });
+          });
+
+          track.addEventListener('mouseenter', () => {
+            isHovering = true;
+            if (badge) {
+              badge.classList.remove('opacity-0');
+              badge.classList.add('opacity-100');
+            }
+          });
+
+          track.addEventListener('mouseleave', () => {
+            isHovering = false;
+            if (badge) {
+              badge.classList.add('opacity-0');
+              badge.classList.remove('opacity-100');
+            }
+          });
+
+          update(false);
+          window.addEventListener('scroll', () => requestUpdate(true), { passive: true });
+          window.addEventListener('resize', () => requestUpdate(false), { passive: true });
+          if ('ResizeObserver' in window) {
+            new ResizeObserver(() => requestUpdate(false)).observe(document.documentElement);
+          }
+        }
+
+        // ---------- Interactive FAQ Accordion & Filter ----------
+        function initFaqAccordion() {
+          const faqList = document.getElementById('faq-list');
+          const filterBar = document.getElementById('faq-filter-bar');
+          if (!faqList) return;
+
+          const items = Array.from(faqList.querySelectorAll('.faq-item'));
+
+          const setItemOpen = (item, open) => {
+            item.setAttribute('data-open', open ? 'true' : 'false');
+            const trigger = item.querySelector('.faq-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          };
+
+          faqList.addEventListener('click', (e) => {
+            const trigger = e.target.closest('.faq-trigger');
+            if (!trigger) return;
+            const currentItem = trigger.closest('.faq-item');
+            if (!currentItem) return;
+
+            const isCurrentlyOpen = currentItem.getAttribute('data-open') === 'true';
+            items.forEach((item) => {
+              if (item === currentItem) {
+                setItemOpen(item, !isCurrentlyOpen);
+              } else {
+                setItemOpen(item, false);
+              }
+            });
+          });
+
+          if (filterBar) {
+            const filterBtns = Array.from(filterBar.querySelectorAll('.faq-filter-btn'));
+            filterBar.addEventListener('click', (e) => {
+              const btn = e.target.closest('.faq-filter-btn');
+              if (!btn) return;
+              const selected = btn.getAttribute('data-faq-filter') || 'الكل';
+
+              filterBtns.forEach((b) => {
+                const active = b === btn;
+                b.className = active
+                  ? 'faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white transition-colors whitespace-nowrap'
+                  : 'faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap';
+              });
+
+              let firstVisible = null;
+              items.forEach((item) => {
+                const cat = item.getAttribute('data-faq-category');
+                const matches = selected === 'الكل' || cat === selected;
+                item.classList.toggle('hidden', !matches);
+                if (matches && !firstVisible) firstVisible = item;
+                setItemOpen(item, false);
+              });
+              if (firstVisible) setItemOpen(firstVisible, true);
+            });
+          }
+        }
+
+        // ---------- Subtle Hero Profile Parallax ----------
+        function initHeroParallax() {
+          const hero = document.getElementById('hero-section');
+          const img = document.getElementById('hero-profile-img');
+          const medallion = document.getElementById('hero-profile-medallion');
+          const halo = document.getElementById('hero-profile-halo');
+          if (!hero || !img) return;
+
+          const prefersReduced =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReduced) {
+            img.style.transform = 'none';
+            if (medallion) medallion.style.transform = 'none';
+            if (halo) halo.style.transform = 'none';
+            return;
+          }
+
+          let rafId = null;
+          const update = () => {
+            rafId = null;
+            const rect = hero.getBoundingClientRect();
+            const heroHeight = Math.max(1, rect.height);
+            // Normalized scroll progress across the hero section (0 at top -> 1 as hero exits)
+            const scrolled = Math.min(1, Math.max(0, -rect.top / heroHeight));
+
+            const imgShiftY = (scrolled * 14).toFixed(2);
+            const medallionShiftY = (scrolled * -7).toFixed(2);
+            const haloShiftY = (scrolled * 11).toFixed(2);
+
+            img.style.transform = `translate3d(0, ${imgShiftY}px, 0) scale(1.06)`;
+            if (medallion) {
+              medallion.style.transform = `translate3d(0, ${medallionShiftY}px, 0)`;
+            }
+            if (halo) {
+              halo.style.transform = `translate3d(0, ${haloShiftY}px, 0) scale(${(1 + scrolled * 0.04).toFixed(3)})`;
+            }
           };
 
           const requestUpdate = () => {
@@ -3641,9 +4365,6 @@
           update();
           window.addEventListener('scroll', requestUpdate, { passive: true });
           window.addEventListener('resize', requestUpdate, { passive: true });
-          if ('ResizeObserver' in window) {
-            new ResizeObserver(requestUpdate).observe(document.documentElement);
-          }
         }
 
         // ---------- Initialize Application ----------
@@ -3653,8 +4374,10 @@
 
           renderAllPublic();
           bindEvents();
+          initFaqAccordion();
           initScrollReveal();
           initScrollProgress();
+          initHeroParallax();
           fetchServerContent();
         });
       })();
