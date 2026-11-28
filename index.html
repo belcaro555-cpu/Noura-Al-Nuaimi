@@ -73,11 +73,102 @@
       .text-balance {
         text-wrap: balance;
       }
+      .reveal-section {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+          opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-section .reveal-item {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+          opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+      html.reveal-ready .reveal-section:not(.is-visible) {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      html.reveal-ready .reveal-section:not(.is-visible) .reveal-item {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      .reveal-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-section.is-visible .reveal-item {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* Lucide Specialization Icon Micro-Animations */
+      .spec-icon-svg {
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .spec-icon-svg .spec-needle,
+      .spec-icon-svg .spec-star-main,
+      .spec-icon-svg .spec-star-sub,
+      .spec-icon-svg .spec-heart {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      }
+      @keyframes specTilt {
+        0% { transform: rotate(0deg) scale(1); }
+        35% { transform: rotate(-9deg) scale(1.08); }
+        70% { transform: rotate(6deg) scale(1.06); }
+        100% { transform: rotate(0deg) scale(1.04); }
+      }
+      @keyframes specHeartPulse {
+        0%, 100% { transform: scale(1); }
+        40% { transform: scale(1.24); }
+        70% { transform: scale(0.96); }
+      }
+      @keyframes specSparkleTwinkle {
+        0%, 100% { transform: scale(1) rotate(0deg); }
+        50% { transform: scale(1.16) rotate(12deg); }
+      }
+      .group:hover .spec-anim-tilt,
+      .group:focus-within .spec-anim-tilt {
+        animation: specTilt 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .group:hover .spec-anim-compass .spec-needle,
+      .group:focus-within .spec-anim-compass .spec-needle {
+        transform: rotate(42deg) scale(1.06);
+      }
+      .group:hover .spec-anim-sparkle .spec-star-main,
+      .group:focus-within .spec-anim-sparkle .spec-star-main {
+        animation: specSparkleTwinkle 0.65s ease-in-out forwards;
+      }
+      .group:hover .spec-anim-sparkle .spec-star-sub,
+      .group:focus-within .spec-anim-sparkle .spec-star-sub {
+        transform: scale(1.25);
+      }
+      .group:hover .spec-anim-pulse .spec-heart,
+      .group:focus-within .spec-anim-pulse .spec-heart {
+        animation: specHeartPulse 0.7s ease-in-out;
+      }
+      .group:hover .spec-anim-sun,
+      .group:focus-within .spec-anim-sun {
+        transform: rotate(45deg) scale(1.06);
+      }
+      .group:hover .spec-anim-target,
+      .group:focus-within .spec-anim-target {
+        transform: scale(1.12);
+      }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           animation-duration: 0.01ms !important;
           transition-duration: 0.01ms !important;
           scroll-behavior: auto !important;
+        }
+        html.reveal-ready .reveal-section:not(.is-visible),
+        html.reveal-ready .reveal-section:not(.is-visible) .reveal-item {
+          opacity: 1 !important;
+          transform: none !important;
         }
       }
     </style>
@@ -160,6 +251,19 @@
         <a href="#programs" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-cream">الكورسات والورش</a>
         <a href="#calendar" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-cream">التقويم التفاعلي</a>
         <a href="#certificates" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-cream">الشهادات والاعتمادات</a>
+      </div>
+
+      <!-- Thin Scroll Progress Bar -->
+      <div
+        id="scroll-progress-track"
+        aria-hidden="true"
+        class="w-full h-[2.5px] bg-charcoal/[0.06] overflow-hidden"
+      >
+        <div
+          id="scroll-progress-bar"
+          class="h-full w-full origin-right bg-gradient-to-l from-bronze via-sage to-botanical transition-transform duration-75 ease-out"
+          style="transform: scaleX(0);"
+        ></div>
       </div>
     </header>
 
@@ -532,7 +636,7 @@
               الشهادات والاعتمادات الدولية
             </h2>
             <p class="text-charcoal/75 text-base mt-3 leading-relaxed">
-              مسيرة متواصلة من التعلّم التخصصي والاعتمادات التدريبية الدولية في الإرشاد الأسري، الصحة النفسية، وتدريب المدربين. اضغط على أي شهادة لمعاينة تفاصيلها.
+              مسيرة متواصلة من التعلّم التخصصي والاعتمادات التدريبية الدولية في الإرشاد الأسري، الصحة النفسية، وتدريب المدربين.
             </p>
           </div>
 
@@ -585,7 +689,7 @@
                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
                   </svg>
-                  <span>تواصل مباشر عبر واتساب (+971501388878)</span>
+                  <span>تواصل مباشر عبر واتساب</span>
                 </a>
               </div>
             </div>
@@ -765,9 +869,9 @@
               البريد الإلكتروني:
               <a href="mailto:noura19999@gmail.com" class="text-bronze hover:underline font-medium">noura19999@gmail.com</a>
             </p>
-            <p class="text-charcoal/80 tabular-nums">
+            <p class="text-charcoal/80">
               واتساب:
-              <a href="https://wa.me/971501388878" target="_blank" rel="noopener noreferrer" dir="ltr" class="text-bronze hover:underline font-medium inline-block">+971 50 138 8878</a>
+              <a href="https://wa.me/971501388878" target="_blank" rel="noopener noreferrer" class="text-bronze hover:underline font-medium inline-block">تواصل مباشر عبر واتساب</a>
             </p>
           </div>
 
@@ -796,19 +900,6 @@
           </div>
         </div>
 
-        <!-- Bottom-of-Page Social Share Strip per Course & Workshop -->
-        <div class="py-8 border-b border-charcoal/10">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h4 class="font-display font-bold text-base text-charcoal">مشاركة الكورسات وورش العمل</h4>
-              <p class="text-xs text-charcoal/65 mt-0.5">شارك أي برنامج أو ورشة عمل مباشرة عبر واتساب أو تيليجرام أو تويتر.</p>
-            </div>
-          </div>
-          <div id="footer-share-programs" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            <!-- Dynamically rendered from coachState.courses -->
-          </div>
-        </div>
-
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-charcoal/65">
           <p>© 2026 نورة النعيمي — جميع الحقوق محفوظة.</p>
           <div class="flex items-center gap-4">
@@ -820,53 +911,101 @@
       </div>
     </footer>
 
-    <!-- Floating WhatsApp Button -->
-    <a
-      href="https://wa.me/971501388878"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="تواصل عبر واتساب"
-      title="تواصل عبر واتساب"
-      class="fixed bottom-5 left-5 z-30 w-12 h-12 rounded-full bg-botanical hover:bg-sage text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
-    >
-      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
-      </svg>
-    </a>
-
-    <!-- ==================== CERTIFICATE LIGHTBOX MODAL ==================== -->
-    <div
-      id="cert-lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="lightbox-title"
-      class="hidden fixed inset-0 z-50 bg-navy/80 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center"
-    >
-      <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden border border-charcoal/15 shadow-2xl">
-        <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-charcoal/10 bg-sand">
-          <div>
-            <p id="lightbox-issuer-year" class="text-xs font-medium text-botanical"></p>
-            <h3 id="lightbox-title" class="font-display font-bold text-lg text-charcoal mt-0.5"></h3>
-          </div>
-          <button
-            type="button"
-            id="lightbox-close"
-            aria-label="إغلاق المعاينة"
-            class="w-9 h-9 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze flex items-center justify-center transition-colors shrink-0"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <div class="p-6 space-y-4">
-          <div id="lightbox-preview-box" class="rounded-xl overflow-hidden border border-charcoal/10 bg-cream min-h-[260px] flex items-center justify-center">
-            <!-- Dynamically rendered image or styled certificate plaque -->
-          </div>
-          <p id="lightbox-description" class="text-sm text-charcoal/80 leading-relaxed"></p>
-        </div>
+    <!-- Floating Actions Dock (Share Site + WhatsApp) -->
+    <div id="floating-action-dock" class="fixed bottom-5 left-5 z-30 flex flex-col items-start gap-2.5">
+      <!-- Floating Site Share Popover -->
+      <div
+        id="floating-share-menu"
+        role="menu"
+        aria-label="خيارات مشاركة الموقع"
+        class="hidden w-56 rounded-2xl bg-white border border-charcoal/15 shadow-xl p-2 space-y-1 text-xs"
+      >
+        <p class="px-2.5 py-1.5 text-[11px] font-semibold text-charcoal/60 border-b border-charcoal/10">
+          مشاركة الموقع عبر
+        </p>
+        <a
+          id="site-share-wa"
+          href="https://wa.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+          role="menuitem"
+          class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
+        >
+          <svg class="w-4 h-4 text-botanical shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+          </svg>
+          <span>واتساب</span>
+        </a>
+        <a
+          id="site-share-tg"
+          href="https://t.me/share/url"
+          target="_blank"
+          rel="noopener noreferrer"
+          role="menuitem"
+          class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
+        >
+          <svg class="w-4 h-4 text-navy shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+          </svg>
+          <span>تيليجرام</span>
+        </a>
+        <a
+          id="site-share-x"
+          href="https://twitter.com/intent/tweet"
+          target="_blank"
+          rel="noopener noreferrer"
+          role="menuitem"
+          class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
+        >
+          <svg class="w-3.5 h-3.5 text-charcoal shrink-0 mr-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+          <span>تويتر (X)</span>
+        </a>
+        <button
+          type="button"
+          id="site-share-copy"
+          role="menuitem"
+          class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium text-right"
+        >
+          <svg class="w-4 h-4 text-bronze shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>نسخ رابط الموقع</span>
+        </button>
       </div>
+
+      <!-- Floating Share Site Trigger -->
+      <button
+        type="button"
+        id="floating-share-btn"
+        aria-label="مشاركة الموقع"
+        aria-expanded="false"
+        aria-controls="floating-share-menu"
+        title="مشاركة الموقع"
+        class="w-12 h-12 rounded-full bg-navy hover:bg-bronze text-white shadow-lg flex items-center justify-center transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
+        </svg>
+      </button>
+
+      <!-- Floating WhatsApp Button -->
+      <a
+        href="https://wa.me/971501388878"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="تواصل عبر واتساب"
+        title="تواصل عبر واتساب"
+        class="w-12 h-12 rounded-full bg-botanical hover:bg-sage text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+        </svg>
+      </a>
     </div>
 
     <!-- ==================== ADMIN DASHBOARD DRAWER / MODAL (لوحة التحكم) ==================== -->
@@ -1116,8 +1255,7 @@
 
         function updateBodyScrollLock() {
           const adminOpen = !document.getElementById('admin-modal')?.classList.contains('hidden');
-          const lightboxOpen = !document.getElementById('cert-lightbox')?.classList.contains('hidden');
-          document.body.style.overflow = adminOpen || lightboxOpen ? 'hidden' : '';
+          document.body.style.overflow = adminOpen ? 'hidden' : '';
         }
 
         function readLocalState() {
@@ -1697,6 +1835,36 @@
           `;
         }
 
+        function updateSiteShareLinks() {
+          const coachName = coachState.profile.name || 'نورة النعيمي';
+          const tagline = coachState.profile.tagline || 'لايف كوتش ومستشارة أسرية ومهارات حياتية';
+          const siteText = `الموقع الرسمي للكوتش ${coachName} — ${tagline}`;
+          const siteUrl = getSharePageUrl('#top');
+          const fullMsg = siteUrl ? `${siteText}\n${siteUrl}` : siteText;
+
+          const waEl = document.getElementById('site-share-wa');
+          const tgEl = document.getElementById('site-share-tg');
+          const xEl = document.getElementById('site-share-x');
+
+          if (waEl) waEl.setAttribute('href', `https://wa.me/?text=${encodeURIComponent(fullMsg)}`);
+          if (tgEl) {
+            tgEl.setAttribute(
+              'href',
+              siteUrl
+                ? `https://t.me/share/url?url=${encodeURIComponent(siteUrl)}&text=${encodeURIComponent(siteText)}`
+                : `https://t.me/share/url?text=${encodeURIComponent(siteText)}`
+            );
+          }
+          if (xEl) {
+            xEl.setAttribute(
+              'href',
+              siteUrl
+                ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(siteText)}&url=${encodeURIComponent(siteUrl)}`
+                : `https://twitter.com/intent/tweet?text=${encodeURIComponent(siteText)}`
+            );
+          }
+        }
+
         // ---------- Render Public Page Sections ----------
         function renderProfileAndHero() {
           const p = coachState.profile;
@@ -1735,6 +1903,65 @@
               )
               .join('');
           }
+
+          updateSiteShareLinks();
+        }
+
+        function getSpecializationLucideIcon(spec, idx) {
+          const text = `${spec?.title || ''} ${spec?.focus || ''}`;
+          const icons = {
+            heartHandshake: `
+              <svg class="w-6 h-6 spec-icon-svg spec-anim-tilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+                <path d="m18 15-2-2" />
+                <path d="m15 18-2-2" />
+              </svg>`,
+            compass: `
+              <svg class="w-6 h-6 spec-icon-svg spec-anim-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polygon class="spec-needle" points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>`,
+            sparkles: `
+              <svg class="w-6 h-6 spec-icon-svg spec-anim-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path class="spec-star-main" d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                <path class="spec-star-sub" d="M5 3v4" />
+                <path class="spec-star-sub" d="M19 17v4" />
+                <path class="spec-star-sub" d="M3 5h4" />
+                <path class="spec-star-sub" d="M17 19h4" />
+              </svg>`,
+            messageHeart: `
+              <svg class="w-6 h-6 spec-icon-svg spec-anim-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                <path class="spec-heart" d="M15.8 9.2a2.5 2.5 0 0 0-3.5 0l-.3.4-.35-.3a2.42 2.42 0 1 0-3.2 3.6l3.6 3.5 3.6-3.5c1.2-1.2 1.1-2.7.2-3.7" />
+              </svg>`,
+            sun: `
+              <svg class="w-6 h-6 spec-icon-svg spec-anim-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>`,
+            target: `
+              <svg class="w-6 h-6 spec-icon-svg spec-anim-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>`,
+          };
+
+          if (/أسر|توازن|ترب|علاق/.test(text)) return icons.heartHandshake;
+          if (/رؤي|قرار|بوصل|هدف/.test(text)) return icons.compass;
+          if (/عاد|ذات|وقت|انضباط|مرون/.test(text)) return icons.sparkles;
+          if (/عاطف|تواصل|مشاعر|حوار|حدود/.test(text)) return icons.messageHeart;
+
+          const order = [icons.heartHandshake, icons.compass, icons.sparkles, icons.messageHeart, icons.sun, icons.target];
+          return order[idx % order.length];
         }
 
         function renderSpecializations() {
@@ -1749,23 +1976,32 @@
           grid.innerHTML = coachState.specializations
             .map((spec, idx) => {
               const num = String(idx + 1).padStart(2, '0');
+              const iconSvg = getSpecializationLucideIcon(spec, idx);
               return `
-                <article class="bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 flex flex-col justify-between transition-colors hover:border-bronze/50">
+                <article class="group bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 flex flex-col justify-between transition-all duration-300 hover:border-bronze/55 hover:-translate-y-1 hover:shadow-md">
                   <div>
-                    <div class="flex items-center justify-between gap-4 mb-3">
-                      <span class="text-xs font-bold text-bronze tabular-nums">${num}. محور كوتشينج</span>
-                      <span class="text-xs text-botanical font-medium">${escapeHtml(spec.focus)}</span>
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                      <div class="flex items-center gap-3.5 min-w-0">
+                        <span class="w-12 h-12 rounded-xl bg-cream/90 border border-bronze/25 text-bronze flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-bronze group-hover:text-white group-hover:border-bronze group-hover:scale-105 group-hover:shadow-sm">
+                          ${iconSvg}
+                        </span>
+                        <div class="min-w-0">
+                          <span class="block text-xs font-bold text-bronze tabular-nums">${num}. محور كوتشينج</span>
+                          <span class="block text-xs text-botanical font-medium mt-0.5 leading-snug">${escapeHtml(spec.focus)}</span>
+                        </div>
+                      </div>
                     </div>
-                    <h3 class="font-display font-bold text-xl text-charcoal mb-2.5">${escapeHtml(spec.title)}</h3>
+                    <h3 class="font-display font-bold text-xl text-charcoal mb-2.5 group-hover:text-navy transition-colors">${escapeHtml(spec.title)}</h3>
                     <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">${escapeHtml(spec.description)}</p>
                   </div>
                   <div class="mt-6 pt-4 border-t border-charcoal/10 flex items-center justify-between">
                     <button
                       type="button"
                       data-book-subject="${escapeHtml(spec.title)}"
-                      class="prefill-booking-btn text-xs sm:text-sm font-semibold text-bronze hover:text-bronze-hover transition-colors whitespace-nowrap"
+                      class="prefill-booking-btn inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-bronze hover:text-bronze-hover transition-colors whitespace-nowrap"
                     >
-                      احجز جلسة في هذا المحور ←
+                      <span>احجز جلسة في هذا المحور</span>
+                      <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:-translate-x-1">←</span>
                     </button>
                   </div>
                 </article>
@@ -1780,7 +2016,6 @@
 
           if (!coachState.courses.length) {
             grid.innerHTML = `<p class="text-sm text-charcoal/70 col-span-3">لا توجد كورسات أو ورش مضافة حالياً.</p>`;
-            renderFooterShareBar();
             return;
           }
 
@@ -1829,34 +2064,6 @@
                 </article>
               `;
             })
-            .join('');
-
-          renderFooterShareBar();
-        }
-
-        function renderFooterShareBar() {
-          const container = document.getElementById('footer-share-programs');
-          if (!container) return;
-
-          if (!coachState.courses.length) {
-            container.innerHTML = `<p class="text-xs text-charcoal/65 col-span-2">لا توجد كورسات أو ورش متاحة للمشاركة حالياً.</p>`;
-            return;
-          }
-
-          container.innerHTML = coachState.courses
-            .map(
-              (course) => `
-                <div class="bg-white rounded-xl border border-charcoal/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <p class="text-xs text-botanical font-medium">${escapeHtml(course.type)}</p>
-                    <p class="font-display font-bold text-sm text-charcoal truncate">${escapeHtml(course.title)}</p>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    ${renderShareIconsHtml(course, false)}
-                  </div>
-                </div>
-              `
-            )
             .join('');
         }
 
@@ -2057,18 +2264,9 @@
                     <h3 class="font-display font-bold text-lg text-charcoal mb-2 leading-snug">
                       ${escapeHtml(cert.title)}
                     </h3>
-                    <p class="text-sm text-charcoal/75 leading-relaxed line-clamp-3">
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
                       ${escapeHtml(cert.description)}
                     </p>
-                  </div>
-                  <div class="mt-5 pt-4 border-t border-charcoal/10 flex items-center justify-between">
-                    <button
-                      type="button"
-                      data-open-cert="${escapeHtml(cert.id)}"
-                      class="open-cert-btn text-xs sm:text-sm font-semibold text-bronze hover:text-bronze-hover transition-colors whitespace-nowrap"
-                    >
-                      معاينة الشهادة ←
-                    </button>
                   </div>
                 </article>
               `;
@@ -2104,71 +2302,6 @@
           renderCalendar();
           renderCertificates();
           renderBookingSelectOptions();
-        }
-
-        // ---------- Certificate Lightbox ----------
-        function openCertLightbox(certId) {
-          const cert = coachState.certificates.find((c) => c.id === certId);
-          if (!cert) return;
-
-          const modal = document.getElementById('cert-lightbox');
-          const issuerYear = document.getElementById('lightbox-issuer-year');
-          const title = document.getElementById('lightbox-title');
-          const previewBox = document.getElementById('lightbox-preview-box');
-          const desc = document.getElementById('lightbox-description');
-
-          if (!modal || !previewBox) return;
-
-          issuerYear.textContent = `${cert.issuer} · ${cert.year}`;
-          title.textContent = cert.title;
-          desc.textContent = cert.description || '';
-
-          if (cert.imageUrl) {
-            previewBox.innerHTML = `
-              <div class="relative w-full min-h-[260px] flex items-center justify-center bg-cream">
-                <img
-                  src="${escapeHtml(cert.imageUrl)}"
-                  alt="${escapeHtml(cert.title)}"
-                  loading="lazy"
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                  data-img-fallback="next"
-                  class="max-h-[420px] w-full object-contain"
-                />
-                <div class="hidden p-8 text-center">
-                  <p class="font-display font-bold text-lg text-navy">${escapeHtml(cert.title)}</p>
-                  <p class="text-xs text-charcoal/70 mt-2">${escapeHtml(cert.issuer)} · ${escapeHtml(cert.year)}</p>
-                </div>
-              </div>
-            `;
-          } else {
-            previewBox.innerHTML = `
-              <div class="w-full p-8 sm:p-10 bg-gradient-to-br from-sand via-cream to-sage/10 text-center space-y-4">
-                <div class="w-12 h-12 mx-auto rounded-full border border-bronze/40 bg-white flex items-center justify-center text-bronze">
-                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                </div>
-                <p class="text-xs font-semibold text-botanical tracking-wide">وثيقة اعتماد مهني</p>
-                <h4 class="font-display font-bold text-xl sm:text-2xl text-navy text-balance">${escapeHtml(cert.title)}</h4>
-                <p class="text-sm text-charcoal/80">${escapeHtml(cert.issuer)}</p>
-                <div class="pt-3 border-t border-charcoal/10 flex items-center justify-center gap-6 text-xs text-charcoal/70">
-                  <span>المعتمدة: ${escapeHtml(coachState.profile.name)}</span>
-                  <span aria-hidden="true">·</span>
-                  <span class="tabular-nums">سنة الاعتماد: ${escapeHtml(cert.year)}</span>
-                </div>
-              </div>
-            `;
-          }
-
-          modal.classList.remove('hidden');
-          updateBodyScrollLock();
-        }
-
-        function closeCertLightbox() {
-          const modal = document.getElementById('cert-lightbox');
-          if (modal) modal.classList.add('hidden');
-          updateBodyScrollLock();
         }
 
         // ---------- Admin Dashboard Logic (Server-Authenticated + Static Host Fallback) ----------
@@ -2693,12 +2826,6 @@
             if (e.target.id === 'admin-modal') closeAdminModal();
           });
 
-          // Lightbox Close
-          document.getElementById('lightbox-close')?.addEventListener('click', closeCertLightbox);
-          document.getElementById('cert-lightbox')?.addEventListener('click', (e) => {
-            if (e.target.id === 'cert-lightbox') closeCertLightbox();
-          });
-
           // Global capture-phase image error fallback (CSP-safe, no inline onerror)
           function applyImgFallback(img) {
             const mode = img.getAttribute('data-img-fallback');
@@ -2720,10 +2847,54 @@
             if (img.complete && img.naturalWidth === 0) applyImgFallback(img);
           });
 
-          // ESC key closes modals and mobile drawer
+          // Floating Site Share Menu Toggle & Copy Link
+          const shareDock = document.getElementById('floating-action-dock');
+          const shareBtn = document.getElementById('floating-share-btn');
+          const shareMenu = document.getElementById('floating-share-menu');
+          function closeFloatingShareMenu() {
+            if (shareMenu && !shareMenu.classList.contains('hidden')) {
+              shareMenu.classList.add('hidden');
+              shareBtn?.setAttribute('aria-expanded', 'false');
+            }
+          }
+          shareBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateSiteShareLinks();
+            const isHidden = shareMenu.classList.toggle('hidden');
+            shareBtn.setAttribute('aria-expanded', String(!isHidden));
+          });
+          document.getElementById('site-share-copy')?.addEventListener('click', async () => {
+            const urlToCopy = getSharePageUrl('#top') || window.location.href;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(urlToCopy);
+              } else {
+                const tmp = document.createElement('textarea');
+                tmp.value = urlToCopy;
+                tmp.setAttribute('readonly', '');
+                tmp.style.position = 'fixed';
+                tmp.style.opacity = '0';
+                document.body.appendChild(tmp);
+                tmp.select();
+                document.execCommand('copy');
+                document.body.removeChild(tmp);
+              }
+              showToast('تم نسخ رابط الموقع بنجاح');
+            } catch {
+              showToast('تعذر نسخ الرابط تلقائياً');
+            }
+            closeFloatingShareMenu();
+          });
+          document.addEventListener('click', (e) => {
+            if (shareDock && !shareDock.contains(e.target)) {
+              closeFloatingShareMenu();
+            }
+          });
+
+          // ESC key closes modals, share menu, and mobile drawer
           document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-              closeCertLightbox();
+              closeFloatingShareMenu();
               if (uiState.adminOpen) closeAdminModal();
               if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
                 mobileMenu.classList.add('hidden');
@@ -2766,7 +2937,7 @@
             renderCalendar();
           });
 
-          // Public Delegated Clicks (Calendar Days, Events, Prefill Booking, Certificate Lightbox)
+          // Public Delegated Clicks (Calendar Days, Events, Prefill Booking)
           document.addEventListener('click', (e) => {
             const dayBtn = e.target.closest('.cal-day-btn');
             if (dayBtn) {
@@ -2800,12 +2971,6 @@
               const subject = bookBtn.getAttribute('data-book-subject') || '';
               const date = bookBtn.getAttribute('data-book-date') || '';
               prefillBooking(subject, date);
-              return;
-            }
-
-            const certBtn = e.target.closest('.open-cert-btn');
-            if (certBtn) {
-              openCertLightbox(certBtn.getAttribute('data-open-cert'));
             }
           });
 
@@ -3359,6 +3524,128 @@
           });
         }
 
+        // ---------- Scroll Fade-In Reveal ----------
+        function initScrollReveal() {
+          const sections = Array.from(document.querySelectorAll('main > section, body > footer'));
+          if (!sections.length) return;
+
+          sections.forEach((sec) => {
+            sec.classList.add('reveal-section');
+            const container = sec.firstElementChild;
+            if (!container) return;
+
+            const directBlocks =
+              container.children.length === 1 && container.firstElementChild?.classList.contains('grid')
+                ? Array.from(container.firstElementChild.children)
+                : Array.from(container.children);
+
+            directBlocks.forEach((block, idx) => {
+              block.classList.add('reveal-item');
+              block.style.setProperty('--reveal-delay', `${Math.min(idx, 4) * 95}ms`);
+            });
+          });
+
+          const prefersReduced =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (prefersReduced || !('IntersectionObserver' in window)) {
+            sections.forEach((sec) => sec.classList.add('is-visible'));
+            return;
+          }
+
+          document.documentElement.classList.add('reveal-ready');
+
+          const revealSection = (sec, observer) => {
+            if (!sec || sec.classList.contains('is-visible')) return;
+            sec.classList.add('is-visible');
+            if (observer) observer.unobserve(sec);
+          };
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                  revealSection(entry.target, observer);
+                }
+              });
+            },
+            {
+              threshold: 0.04,
+              rootMargin: '0px 0px -36px 0px',
+            }
+          );
+
+          const revealInViewport = () => {
+            const triggerBottom = window.innerHeight - 20;
+            let remaining = 0;
+            sections.forEach((sec) => {
+              if (sec.classList.contains('is-visible')) return;
+              const rect = sec.getBoundingClientRect();
+              if (rect.top <= triggerBottom) {
+                revealSection(sec, observer);
+              } else {
+                remaining += 1;
+              }
+            });
+            return remaining;
+          };
+
+          sections.forEach((sec) => observer.observe(sec));
+
+          requestAnimationFrame(() => {
+            revealInViewport();
+          });
+
+          let scrollTicking = false;
+          const onScrollFallback = () => {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            requestAnimationFrame(() => {
+              scrollTicking = false;
+              const remaining = revealInViewport();
+              if (remaining === 0) {
+                window.removeEventListener('scroll', onScrollFallback);
+                window.removeEventListener('resize', onScrollFallback);
+              }
+            });
+          };
+
+          window.addEventListener('scroll', onScrollFallback, { passive: true });
+          window.addEventListener('resize', onScrollFallback, { passive: true });
+          window.addEventListener('hashchange', () => {
+            requestAnimationFrame(revealInViewport);
+          });
+        }
+
+        // ---------- Top Scroll Progress Bar ----------
+        function initScrollProgress() {
+          const bar = document.getElementById('scroll-progress-bar');
+          if (!bar) return;
+
+          let rafId = null;
+          const update = () => {
+            rafId = null;
+            const doc = document.documentElement;
+            const scrollTop = window.scrollY || doc.scrollTop || 0;
+            const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+            const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+            bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+          };
+
+          const requestUpdate = () => {
+            if (rafId !== null) return;
+            rafId = requestAnimationFrame(update);
+          };
+
+          update();
+          window.addEventListener('scroll', requestUpdate, { passive: true });
+          window.addEventListener('resize', requestUpdate, { passive: true });
+          if ('ResizeObserver' in window) {
+            new ResizeObserver(requestUpdate).observe(document.documentElement);
+          }
+        }
+
         // ---------- Initialize Application ----------
         document.addEventListener('DOMContentLoaded', () => {
           const bookingDateInput = document.getElementById('booking-date');
@@ -3366,6 +3653,8 @@
 
           renderAllPublic();
           bindEvents();
+          initScrollReveal();
+          initScrollProgress();
           fetchServerContent();
         });
       })();
