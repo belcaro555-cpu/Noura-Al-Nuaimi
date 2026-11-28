@@ -796,6 +796,19 @@
           </div>
         </div>
 
+        <!-- Bottom-of-Page Social Share Strip per Course & Workshop -->
+        <div class="py-8 border-b border-charcoal/10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h4 class="font-display font-bold text-base text-charcoal">مشاركة الكورسات وورش العمل</h4>
+              <p class="text-xs text-charcoal/65 mt-0.5">شارك أي برنامج أو ورشة عمل مباشرة عبر واتساب أو تيليجرام أو تويتر.</p>
+            </div>
+          </div>
+          <div id="footer-share-programs" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Dynamically rendered from coachState.courses -->
+          </div>
+        </div>
+
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-charcoal/65">
           <p>© 2026 نورة النعيمي — جميع الحقوق محفوظة.</p>
           <div class="flex items-center gap-4">
@@ -1603,6 +1616,87 @@
           return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
         }
 
+        function getSharePageUrl(anchor) {
+          const hash = anchor && /^#[A-Za-z0-9_-]{1,80}$/.test(anchor) ? anchor : '#programs';
+          try {
+            const base = window.location.href.split('#')[0];
+            if (/^https?:\/\//i.test(base)) {
+              return base + hash;
+            }
+          } catch {
+            // Ignore location access errors
+          }
+          return '';
+        }
+
+        function buildCourseShareUrls(course) {
+          const coachName = coachState.profile.name || 'نورة النعيمي';
+          const shareTitle = `${course.type}: ${course.title}`;
+          const shareMeta = course.duration ? ` (${course.duration})` : '';
+          const shareText = `${shareTitle}${shareMeta} — مع الكوتش ${coachName}`;
+          const pageUrl = getSharePageUrl('#programs');
+          const fullMessage = pageUrl ? `${shareText}\n${pageUrl}` : shareText;
+
+          return {
+            whatsapp: `https://wa.me/?text=${encodeURIComponent(fullMessage)}`,
+            telegram: pageUrl
+              ? `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(shareText)}`
+              : `https://t.me/share/url?text=${encodeURIComponent(shareText)}`,
+            twitter: pageUrl
+              ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`
+              : `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`,
+          };
+        }
+
+        function renderShareIconsHtml(course, compact) {
+          const urls = buildCourseShareUrls(course);
+          const btnClass = compact
+            ? 'inline-flex items-center justify-center w-8 h-8 rounded-lg border border-charcoal/15 bg-sand/60 text-charcoal/80 hover:border-bronze hover:text-bronze transition-colors shrink-0'
+            : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-charcoal/15 bg-white text-xs font-medium text-charcoal/85 hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0';
+
+          return `
+            <a
+              href="${escapeHtml(urls.whatsapp)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="مشاركة ${escapeHtml(course.title)} عبر واتساب"
+              title="مشاركة عبر واتساب"
+              class="${btnClass}"
+            >
+              <svg class="w-4 h-4 text-botanical shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+              </svg>
+              ${compact ? '' : '<span>واتساب</span>'}
+            </a>
+            <a
+              href="${escapeHtml(urls.telegram)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="مشاركة ${escapeHtml(course.title)} عبر تيليجرام"
+              title="مشاركة عبر تيليجرام"
+              class="${btnClass}"
+            >
+              <svg class="w-4 h-4 text-navy shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+              </svg>
+              ${compact ? '' : '<span>تيليجرام</span>'}
+            </a>
+            <a
+              href="${escapeHtml(urls.twitter)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="مشاركة ${escapeHtml(course.title)} عبر تويتر"
+              title="مشاركة عبر تويتر"
+              class="${btnClass}"
+            >
+              <svg class="w-3.5 h-3.5 text-charcoal shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              ${compact ? '' : '<span>تويتر</span>'}
+            </a>
+          `;
+        }
+
         // ---------- Render Public Page Sections ----------
         function renderProfileAndHero() {
           const p = coachState.profile;
@@ -1686,6 +1780,7 @@
 
           if (!coachState.courses.length) {
             grid.innerHTML = `<p class="text-sm text-charcoal/70 col-span-3">لا توجد كورسات أو ورش مضافة حالياً.</p>`;
+            renderFooterShareBar();
             return;
           }
 
@@ -1724,9 +1819,44 @@
                       استفسار واتساب
                     </a>
                   </div>
+
+                  <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between gap-2">
+                    <span class="text-xs text-charcoal/60">مشاركة:</span>
+                    <div class="flex items-center gap-1.5">
+                      ${renderShareIconsHtml(course, true)}
+                    </div>
+                  </div>
                 </article>
               `;
             })
+            .join('');
+
+          renderFooterShareBar();
+        }
+
+        function renderFooterShareBar() {
+          const container = document.getElementById('footer-share-programs');
+          if (!container) return;
+
+          if (!coachState.courses.length) {
+            container.innerHTML = `<p class="text-xs text-charcoal/65 col-span-2">لا توجد كورسات أو ورش متاحة للمشاركة حالياً.</p>`;
+            return;
+          }
+
+          container.innerHTML = coachState.courses
+            .map(
+              (course) => `
+                <div class="bg-white rounded-xl border border-charcoal/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-xs text-botanical font-medium">${escapeHtml(course.type)}</p>
+                    <p class="font-display font-bold text-sm text-charcoal truncate">${escapeHtml(course.title)}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${renderShareIconsHtml(course, false)}
+                  </div>
+                </div>
+              `
+            )
             .join('');
         }
 
