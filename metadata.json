@@ -1,0 +1,6 @@
+{
+  "name": "نورة النعيمي | لايف كوتش ومستشارة أسرية ومهارات حياتية",
+  "description": "الموقع الرسمي للكوتش نورة النعيمي — لايف كوتش، مستشارة أسرية ومرشدة مهارات حياتية، ومتحدثة تحفيزية في أبوظبي والعين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

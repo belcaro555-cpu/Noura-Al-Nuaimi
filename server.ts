@@ -1,0 +1,694 @@
+import 'dotenv/config';
+import express, { type Request, type Response, type NextFunction } from 'express';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const PORT = Number(process.env.PORT) || 3000;
+const DATA_DIR = path.resolve(process.cwd(), '.data');
+const CONTENT_FILE = path.join(DATA_DIR, 'coach-content.json');
+const AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
+
+// Ephemeral fallback signing key when SESSION_SECRET is not provided in env
+const SIGNING_SECRET = process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
+const TOKEN_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
+const revokedTokenIds = new Set<string>();
+
+// In-memory brute-force rate limiter for login attempts
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCKOUT_WINDOW_MS = 15 * 60 * 1000;
+const loginFailures = new Map<string, { count: number; lockedUntil: number }>();
+
+interface Specialization {
+  id: string;
+  title: string;
+  description: string;
+  focus: string;
+}
+
+interface Certificate {
+  id: string;
+  title: string;
+  issuer: string;
+  year: string;
+  imageUrl: string;
+  description: string;
+}
+
+interface Course {
+  id: string;
+  title: string;
+  type: string;
+  duration: string;
+  description: string;
+  registrationUrl: string;
+}
+
+interface CalendarEvent {
+  id: string;
+  title: string;
+  type: string;
+  date: string;
+  time: string;
+  mode: string;
+  notes: string;
+}
+
+interface CoachState {
+  profile: {
+    name: string;
+    brandTitle: string;
+    tagline: string;
+    heroHeadline: string;
+    heroSubheadline: string;
+    bio: string;
+  };
+  skills: string[];
+  specializations: Specialization[];
+  certificates: Certificate[];
+  courses: Course[];
+  events: CalendarEvent[];
+}
+
+interface StoredAuthRecord {
+  salt: string;
+  hash: string;
+  createdAt: string;
+}
+
+function sanitizeText(value: unknown, maxLen = 600): string {
+  if (typeof value !== 'string') return '';
+  return value
+    .replace(/[\u0000-\u001F\u007F]/g, (ch) => (ch === '\n' ? '\n' : ' '))
+    .replace(/[<>]/g, '')
+    .trim()
+    .slice(0, maxLen);
+}
+
+function sanitizeUrl(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('#')
+  ) {
+    return trimmed.slice(0, 500);
+  }
+  return '';
+}
+
+function createDefaultState(): CoachState {
+  return {
+    profile: {
+      name: 'نورة النعيمي',
+      brandTitle: 'نورة النعيمي - لايف كوتش',
+      tagline: 'لايف كوتش · مستشار أسري ومرشد مهارات حياتية · متحدثة تحفيزية',
+      heroHeadline: 'مساحة آمنة للوضوح، استعادة السكينة الداخلية، وصناعة توازنٍ يليق بحياتك',
+      heroSubheadline:
+        'أرافقكِ وأرافقك عبر جلسات كوتشينج فردية وورش عمل تفاعلية لاكتشاف البوصلة الذاتية، ترسيخ الثقة بالنفس، وبناء علاقات أسرية وحياتية أكثر وعيًا وهدوءًا في أبوظبي والعين وعبر الإنترنت.',
+      bio: [
+        'أؤمن بأن لكل إنسان طاقته الهادئة وقدرته الفطرية على إعادة ترتيب أولوياته حين يجد مساحة صادقة للإصغاء والتوجيه الواعي. من أبوظبي والعين، أعمل كمدربة حياة ومستشارة أسرية ومرشدة مهارات حياتية لمساعدة الأفراد والأسر على تجاوز التشتت اليومي وبناء حياة تنسجم مع قيمهم الحقيقية.',
+        'تجمع رحلتي التدريبية بين التأهيل الأكاديمي المعتمد دولياً في الإرشاد الأسري والصحة النفسية وتدريب المدربين، وبين التطبيق العملي في الورش التفاعلية واللقاءات التحفيزية؛ لنحوّل الوعي النظري إلى خطوات وعادات ملموسة في الحياة اليومية.',
+      ].join('\n\n'),
+    },
+    skills: [
+      'الاستماع العميق والحضور الإنساني',
+      'الإرشاد الأسري والحياتي المتوازن',
+      'الحوار البنّاء وتجاوز العادات السلبية',
+      'التخطيط الشخصي وترتيب الأولويات',
+      'تدريب وتطوير القدرات الذاتية',
+      'الإلقاء التحفيزي وإدارة ورش العمل التفاعلية',
+    ],
+    specializations: [
+      {
+        id: 'spec_1',
+        title: 'التوازن الحياتي والأسري',
+        description:
+          'بناء انسجام عملي بين الأدوار الأسرية والمسؤوليات اليومية والعناية بالذات، مع تطوير لغة حوار هادئة وداعمة داخل الأسرة.',
+        focus: 'العلاقات · الاستقرار الأسري · الوعي التربوي',
+      },
+      {
+        id: 'spec_2',
+        title: 'وضوح الرؤية واتخاذ القرار',
+        description:
+          'تجاوز الحيرة والتردد عبر جلسات استكشاف منهجية تساعدك على تحديد ما تريده بصدق وصياغة قراراتك بثقة واتزان.',
+        focus: 'البوصلة الشخصية · الوضوح · الثقة بالقرار',
+      },
+      {
+        id: 'spec_3',
+        title: 'إدارة الذات وبناء العادات',
+        description:
+          'استبدال العادات المستنزفة للوقت والطاقة بروتين يومي مرن ومستدام يعزز الانضباط الهادئ والإنتاجية دون إرهاق.',
+        focus: 'إدارة الوقت · العادات الواعية · المرونة النفسية',
+      },
+      {
+        id: 'spec_4',
+        title: 'الذكاء العاطفي والتواصل الفعال',
+        description:
+          'فهم المشاعر وإدارتها بوعي، ووضع حدود صحية محترمة، والتعبير عن الذات بوضوح وهدوء في مختلف المواقف الحياتية.',
+        focus: 'الوعي العاطفي · الحدود الصحية · فن التواصل',
+      },
+    ],
+    certificates: [
+      {
+        id: 'cert_1',
+        title: 'مستشار أسري ومرشد مهارات حياتية معتمد',
+        issuer: 'اعتماد تخصصي في الإرشاد الأسري والحياتي',
+        year: '2023',
+        imageUrl: '',
+        description:
+          'تأهيل شامل في منهجيات الإرشاد الأسري، إدارة الحوار الأسري، وبناء المهارات الحياتية المتوازنة للأفراد والأسر.',
+      },
+      {
+        id: 'cert_2',
+        title: 'مدرب دولي معتمد — البورد الألماني',
+        issuer: 'البورد الألماني للتدريب والاستشارات',
+        year: '2022',
+        imageUrl: '',
+        description:
+          'اعتماد دولي في تصميم الحقائب التدريبية وتقديم البرامج التطويرية والورش التفاعلية وفق معايير الجودة التدريبية.',
+      },
+      {
+        id: 'cert_3',
+        title: 'مدرب دولي معتمد — جامعة كامبريدج',
+        issuer: 'كامبريدج للتدريب الدولي',
+        year: '2022',
+        imageUrl: '',
+        description:
+          'شهادة اعتماد متقدمة في أساليب التدريب الحديثة وبناء التفاعل الفعّال مع المتدربين والجمهور.',
+      },
+      {
+        id: 'cert_4',
+        title: 'خبير تدريب معتمد — جامعة هارفارد',
+        issuer: 'برامج التطوير التنفيذي والتدريبي — هارفارد',
+        year: '2023',
+        imageUrl: '',
+        description:
+          'اعتماد متخصص في قيادة التدريب، تطوير القدرات البشرية، وصياغة تجارب تعلم مؤثرة ومستدامة.',
+      },
+      {
+        id: 'cert_5',
+        title: 'دبلوم الصحة النفسية',
+        issuer: 'الدبلوم المهني في الصحة النفسية والتوازن',
+        year: '2021',
+        imageUrl: '',
+        description:
+          'دراسة تطبيقية لأسس التوازن النفسي، إدارة الضغوط، ودعم الصلابة النفسية في السياقات الحياتية والاجتماعية.',
+      },
+      {
+        id: 'cert_6',
+        title: 'دبلوم تدريب المدربين (TOT)',
+        issuer: 'اعتماد إعداد وتأهيل المدربين',
+        year: '2020',
+        imageUrl: '',
+        description:
+          'إتقان مهارات الإلقاء التحفيزي، تيسير المجموعات، وتصميم الأنشطة التدريبية التفاعلية.',
+      },
+      {
+        id: 'cert_7',
+        title: 'برامج التواصل الفعال وإدارة الوقت والابتكار',
+        issuer: 'سلسلة اعتمادات مهارية متخصصة',
+        year: '2021',
+        imageUrl: '',
+        description:
+          'دورات تطبيقية مكثفة في فنون التواصل الإنساني، إدارة الوقت والأولويات، والتفكير الإبداعي لحل التحديات.',
+      },
+    ],
+    courses: [
+      {
+        id: 'crs_1',
+        title: 'رحلة التوازن الأسري والحياتي',
+        type: 'كورس',
+        duration: '4 أسابيع · 8 لقاءات',
+        description:
+          'برنامج تطبيقي متكامل لإعادة ترتيب أولويات الحياة، تخفيف العبء الذهني، وبناء لغة تفاهم دافئة ومستقرة داخل الأسرة.',
+        registrationUrl: '#booking',
+      },
+      {
+        id: 'crs_2',
+        title: 'هندسة العادات وبناء الانضباط الهادئ',
+        type: 'ورشة',
+        duration: 'يوم تدريبي · 3 ساعات',
+        description:
+          'ورشة عملية لاكتشاف العادات المستنزفة واستبدالها بخطوات يومية بسيطة قابلة للاستمرار في إدارة الوقت والذات.',
+        registrationUrl: '#booking',
+      },
+      {
+        id: 'crs_3',
+        title: 'الذكاء العاطفي وفن الحوار الواعي',
+        type: 'كورس',
+        duration: '3 أسابيع · أونلاين وحضوري',
+        description:
+          'تدريب تفاعلي على قراءة المشاعر، وضع الحدود الصحية بلطف وحزم، وإدارة المواقف الصعبة بثبات ووعي.',
+        registrationUrl: '#booking',
+      },
+      {
+        id: 'crs_4',
+        title: 'جلسة وضوح الرؤية واتخاذ القرار',
+        type: 'جلسة',
+        duration: '60 دقيقة · فردية',
+        description:
+          'جلسة كوتشينج خاصة مخصصة لتفكيك التشتت أمام قرار مصيري أو مرحلة انتقالية وصناعة خطة عمل واضحة.',
+        registrationUrl: '#booking',
+      },
+    ],
+    events: [
+      {
+        id: 'evt_1',
+        title: 'ورشة: استعادة السكينة وإدارة الأولويات',
+        type: 'ورشة',
+        date: '2026-11-30',
+        time: '5:30 مساءً - 8:00 مساءً',
+        mode: 'حضوري في العين وأبوظبي',
+        notes: 'ورشة تفاعلية تتضمن تمارين كتابية لترتيب دائرة الحياة وصناعة خطة شهرية هادئة.',
+      },
+      {
+        id: 'evt_2',
+        title: 'كورس: لغة الحوار الأسري والذكاء العاطفي',
+        type: 'كورس',
+        date: '2026-12-05',
+        time: '6:00 مساءً - 8:00 مساءً',
+        mode: 'أونلاين',
+        notes: 'اللقاء الافتتاحي للدفعة الجديدة عبر بث تفاعلي مباشر مع تطبيقات أسبوعية.',
+      },
+      {
+        id: 'evt_3',
+        title: 'إيفنت: أمسية السكينة والوضوح الذاتي',
+        type: 'إيفنت',
+        date: '2026-12-12',
+        time: '7:00 مساءً - 9:00 مساءً',
+        mode: 'حضوري في العين وأبوظبي',
+        notes: 'لقاء ملهم مفتوح للحوار حول تجاوز الضغوط اليومية وبناء السلام الداخلي.',
+      },
+      {
+        id: 'evt_4',
+        title: 'جلسة جماعية: تخطيط العام الجديد بوعي واتزان',
+        type: 'جلسة جماعية',
+        date: '2026-12-19',
+        time: '11:00 صباحاً - 1:00 ظهراً',
+        mode: 'أونلاين',
+        notes: 'مراجعة هادئة لإنجازات العام وصياغة أهداف متوازنة للعام المقبل بعيداً عن المثالية المرهقة.',
+      },
+      {
+        id: 'evt_5',
+        title: 'ورشة: كسر العادات السلبية وبناء الروتين المرن',
+        type: 'ورشة',
+        date: '2026-12-26',
+        time: '5:00 مساءً - 7:30 مساءً',
+        mode: 'حضوري في العين وأبوظبي',
+        notes: 'تطبيق عملي على تقنيات تغيير العادات وبناء الالتزام الذاتي.',
+      },
+    ],
+  };
+}
+
+function normalizeState(raw: unknown): CoachState {
+  const fallback = createDefaultState();
+  if (!raw || typeof raw !== 'object') return fallback;
+  const input = raw as Record<string, unknown>;
+  const prof = (input.profile && typeof input.profile === 'object'
+    ? input.profile
+    : {}) as Record<string, unknown>;
+
+  return {
+    profile: {
+      name: sanitizeText(prof.name, 100) || fallback.profile.name,
+      brandTitle: sanitizeText(prof.brandTitle, 120) || fallback.profile.brandTitle,
+      tagline: sanitizeText(prof.tagline, 200) || fallback.profile.tagline,
+      heroHeadline: sanitizeText(prof.heroHeadline, 250) || fallback.profile.heroHeadline,
+      heroSubheadline: sanitizeText(prof.heroSubheadline, 500) || fallback.profile.heroSubheadline,
+      bio: sanitizeText(prof.bio, 2500) || fallback.profile.bio,
+    },
+    skills: Array.isArray(input.skills)
+      ? input.skills.map((s) => sanitizeText(s, 140)).filter(Boolean)
+      : fallback.skills,
+    specializations: Array.isArray(input.specializations)
+      ? input.specializations
+          .map((item) => {
+            const sp = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+            const title = sanitizeText(sp.title, 120);
+            const description = sanitizeText(sp.description, 450);
+            if (!title || !description) return null;
+            return {
+              id: sanitizeText(sp.id, 40) || `spec_${crypto.randomBytes(4).toString('hex')}`,
+              title,
+              description,
+              focus: sanitizeText(sp.focus, 140),
+            };
+          })
+          .filter((x): x is Specialization => x !== null)
+      : fallback.specializations,
+    certificates: Array.isArray(input.certificates)
+      ? input.certificates
+          .map((item) => {
+            const c = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+            const title = sanitizeText(c.title, 160);
+            const issuer = sanitizeText(c.issuer, 160);
+            if (!title || !issuer) return null;
+            return {
+              id: sanitizeText(c.id, 40) || `cert_${crypto.randomBytes(4).toString('hex')}`,
+              title,
+              issuer,
+              year: sanitizeText(c.year, 20) || '2024',
+              imageUrl: sanitizeUrl(c.imageUrl),
+              description: sanitizeText(c.description, 450),
+            };
+          })
+          .filter((x): x is Certificate => x !== null)
+      : fallback.certificates,
+    courses: Array.isArray(input.courses)
+      ? input.courses
+          .map((item) => {
+            const cr = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+            const title = sanitizeText(cr.title, 160);
+            const description = sanitizeText(cr.description, 450);
+            if (!title || !description) return null;
+            return {
+              id: sanitizeText(cr.id, 40) || `crs_${crypto.randomBytes(4).toString('hex')}`,
+              title,
+              type: sanitizeText(cr.type, 40) || 'كورس',
+              duration: sanitizeText(cr.duration, 100),
+              description,
+              registrationUrl: sanitizeUrl(cr.registrationUrl) || '#booking',
+            };
+          })
+          .filter((x): x is Course => x !== null)
+      : fallback.courses,
+    events: Array.isArray(input.events)
+      ? input.events
+          .map((item) => {
+            const ev = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+            const title = sanitizeText(ev.title, 160);
+            if (!title) return null;
+            const dateStr = typeof ev.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ev.date)
+              ? ev.date
+              : '2026-12-05';
+            return {
+              id: sanitizeText(ev.id, 40) || `evt_${crypto.randomBytes(4).toString('hex')}`,
+              title,
+              type: sanitizeText(ev.type, 40) || 'ورشة',
+              date: dateStr,
+              time: sanitizeText(ev.time, 80),
+              mode: sanitizeText(ev.mode, 80) || 'أونلاين',
+              notes: sanitizeText(ev.notes, 450),
+            };
+          })
+          .filter((x): x is CalendarEvent => x !== null)
+      : fallback.events,
+  };
+}
+
+function ensureDataDir(): void {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+  }
+}
+
+function readContentFromDisk(): CoachState {
+  try {
+    if (!fs.existsSync(CONTENT_FILE)) {
+      return createDefaultState();
+    }
+    const raw = fs.readFileSync(CONTENT_FILE, 'utf8');
+    return normalizeState(JSON.parse(raw));
+  } catch {
+    return createDefaultState();
+  }
+}
+
+function writeContentToDisk(state: CoachState): void {
+  ensureDataDir();
+  const tmpFile = `${CONTENT_FILE}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(state, null, 2), { encoding: 'utf8', mode: 0o600 });
+  fs.renameSync(tmpFile, CONTENT_FILE);
+}
+
+function readAuthRecord(): StoredAuthRecord | null {
+  try {
+    if (!fs.existsSync(AUTH_FILE)) return null;
+    const raw = fs.readFileSync(AUTH_FILE, 'utf8');
+    const parsed = JSON.parse(raw) as Partial<StoredAuthRecord>;
+    if (typeof parsed.salt === 'string' && typeof parsed.hash === 'string') {
+      return {
+        salt: parsed.salt,
+        hash: parsed.hash,
+        createdAt: typeof parsed.createdAt === 'string' ? parsed.createdAt : new Date().toISOString(),
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function getEnvAdminPassword(): string {
+  return (process.env.ADMIN_PASSWORD || '').trim();
+}
+
+function isAdminConfigured(): boolean {
+  return Boolean(getEnvAdminPassword() || readAuthRecord());
+}
+
+function hashPassword(password: string, saltHex?: string): { salt: string; hash: string } {
+  const salt = saltHex || crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return { salt, hash: derived };
+}
+
+function timingSafeStringEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) {
+    // Compare against dummy buffer to keep constant-time shape
+    crypto.timingSafeEqual(bufA, Buffer.alloc(bufA.length));
+    return false;
+  }
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function verifyAdminPassword(candidate: string): boolean {
+  const envPass = getEnvAdminPassword();
+  if (envPass) {
+    return timingSafeStringEqual(candidate, envPass);
+  }
+  const record = readAuthRecord();
+  if (!record) return false;
+  const computed = hashPassword(candidate, record.salt);
+  return timingSafeStringEqual(computed.hash, record.hash);
+}
+
+function issueSignedToken(): string {
+  const payload = {
+    jti: crypto.randomBytes(12).toString('hex'),
+    role: 'admin',
+    exp: Date.now() + TOKEN_TTL_MS,
+  };
+  const encodedPayload = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = crypto
+    .createHmac('sha256', SIGNING_SECRET)
+    .update(encodedPayload)
+    .digest('base64url');
+  return `${encodedPayload}.${sig}`;
+}
+
+function verifySignedToken(token: string): { jti: string; exp: number } | null {
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [encodedPayload, sig] = parts;
+  if (!encodedPayload || !sig) return null;
+
+  const expectedSig = crypto
+    .createHmac('sha256', SIGNING_SECRET)
+    .update(encodedPayload)
+    .digest('base64url');
+
+  if (!timingSafeStringEqual(sig, expectedSig)) return null;
+
+  try {
+    const payload = JSON.parse(Buffer.from(encodedPayload, 'base64url').toString('utf8')) as {
+      jti?: string;
+      role?: string;
+      exp?: number;
+    };
+    if (
+      payload.role !== 'admin' ||
+      typeof payload.jti !== 'string' ||
+      typeof payload.exp !== 'number' ||
+      payload.exp <= Date.now() ||
+      revokedTokenIds.has(payload.jti)
+    ) {
+      return null;
+    }
+    return { jti: payload.jti, exp: payload.exp };
+  } catch {
+    return null;
+  }
+}
+
+function extractBearerToken(req: Request): string | null {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
+  return authHeader.slice(7).trim() || null;
+}
+
+function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
+  const token = extractBearerToken(req);
+  if (!token || !verifySignedToken(token)) {
+    res.status(401).json({ error: 'غير مصرح. يرجى تسجيل الدخول أولاً.' });
+    return;
+  }
+  next();
+}
+
+function getClientIp(req: Request): string {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0].trim();
+  }
+  return req.socket.remoteAddress || 'unknown';
+}
+
+async function startServer(): Promise<void> {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(express.json({ limit: '512kb' }));
+
+  // Public read-only content endpoint
+  app.get('/api/content', (_req, res) => {
+    const content = readContentFromDisk();
+    res.json(content);
+  });
+
+  // Admin status check (never exposes secrets)
+  app.get('/api/admin/status', (req, res) => {
+    const token = extractBearerToken(req);
+    const authenticated = Boolean(token && verifySignedToken(token));
+    res.json({
+      configured: isAdminConfigured(),
+      authenticated,
+    });
+  });
+
+  // One-time first-run password setup (only available when no env password and no saved hash exist)
+  app.post('/api/admin/setup', (req, res) => {
+    if (isAdminConfigured()) {
+      res.status(403).json({ error: 'تم إعداد كلمة مرور الإدارة مسبقاً.' });
+      return;
+    }
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    if (password.length < 8 || password.length > 128) {
+      res.status(400).json({ error: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.' });
+      return;
+    }
+
+    ensureDataDir();
+    const { salt, hash } = hashPassword(password);
+    const record: StoredAuthRecord = {
+      salt,
+      hash,
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
+      // Atomic exclusive create (`wx`) prevents race conditions on one-time setup
+      fs.writeFileSync(AUTH_FILE, JSON.stringify(record, null, 2), {
+        encoding: 'utf8',
+        mode: 0o600,
+        flag: 'wx',
+      });
+    } catch {
+      res.status(403).json({ error: 'تم إعداد كلمة مرور الإدارة مسبقاً.' });
+      return;
+    }
+
+    const token = issueSignedToken();
+    res.status(201).json({ token });
+  });
+
+  // Admin login with brute-force rate limiting
+  app.post('/api/admin/login', (req, res) => {
+    if (!isAdminConfigured()) {
+      res.status(400).json({ error: 'يرجى إعداد كلمة مرور الإدارة أولاً.' });
+      return;
+    }
+
+    const ip = getClientIp(req);
+    const now = Date.now();
+    const record = loginFailures.get(ip);
+    if (record && record.lockedUntil > now) {
+      res.status(429).json({
+        error: 'تم تجاوز الحد المسموح لمحاولات الدخول. يرجى الانتظار 15 دقيقة.',
+      });
+      return;
+    }
+
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    if (!password || !verifyAdminPassword(password)) {
+      const nextCount = (record && record.lockedUntil <= now ? 0 : record?.count || 0) + 1;
+      loginFailures.set(ip, {
+        count: nextCount,
+        lockedUntil: nextCount >= MAX_LOGIN_ATTEMPTS ? now + LOCKOUT_WINDOW_MS : 0,
+      });
+      res.status(401).json({ error: 'كلمة المرور غير صحيحة.' });
+      return;
+    }
+
+    loginFailures.delete(ip);
+    const token = issueSignedToken();
+    res.json({ token });
+  });
+
+  // Admin logout (revokes active token in memory)
+  app.post('/api/admin/logout', (req, res) => {
+    const token = extractBearerToken(req);
+    if (token) {
+      const verified = verifySignedToken(token);
+      if (verified) {
+        revokedTokenIds.add(verified.jti);
+      }
+    }
+    res.json({ ok: true });
+  });
+
+  // Authenticated content update
+  app.put('/api/content', requireAdminAuth, (req, res) => {
+    const normalized = normalizeState(req.body);
+    writeContentToDisk(normalized);
+    res.json(normalized);
+  });
+
+  // Authenticated reset to default dataset
+  app.post('/api/content/reset', requireAdminAuth, (_req, res) => {
+    const defaults = createDefaultState();
+    writeContentToDisk(defaults);
+    res.json(defaults);
+  });
+
+  // Mount Vite in dev or serve built assets in production
+  if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distDir = path.resolve(process.cwd(), 'dist');
+    app.use(express.static(distDir));
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
