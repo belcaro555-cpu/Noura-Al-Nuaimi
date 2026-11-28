@@ -88,14 +88,23 @@ function sanitizeText(value: unknown, maxLen = 600): string {
 function sanitizeUrl(value: unknown): string {
   if (typeof value !== 'string') return '';
   const trimmed = value.trim();
-  if (!trimmed) return '';
-  if (
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('/') ||
-    trimmed.startsWith('#')
-  ) {
+  if (!trimmed || /[\u0000-\u0020\u007F]/.test(trimmed)) return '';
+  if (trimmed.startsWith('//') || trimmed.startsWith('\\\\')) return '';
+  if (trimmed.startsWith('#')) {
+    return /^#[A-Za-z0-9_-]{1,80}$/.test(trimmed) ? trimmed : '';
+  }
+  if ((trimmed.startsWith('./') || /^\/[^\/\\]/.test(trimmed)) && !trimmed.includes('\\')) {
     return trimmed.slice(0, 500);
+  }
+  if (/^(https?:|mailto:|tel:)/i.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      if (['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol)) {
+        return trimmed.slice(0, 500);
+      }
+    } catch {
+      return '';
+    }
   }
   return '';
 }
@@ -108,9 +117,9 @@ function createDefaultState(): CoachState {
       tagline: 'لايف كوتش · مستشار أسري ومرشد مهارات حياتية · متحدثة تحفيزية',
       heroHeadline: 'مساحة آمنة للوضوح، استعادة السكينة الداخلية، وصناعة توازنٍ يليق بحياتك',
       heroSubheadline:
-        'أرافقكِ وأرافقك عبر جلسات كوتشينج فردية وورش عمل تفاعلية لاكتشاف البوصلة الذاتية، ترسيخ الثقة بالنفس، وبناء علاقات أسرية وحياتية أكثر وعيًا وهدوءًا في أبوظبي والعين وعبر الإنترنت.',
+        'أرافقكِ وأرافقك عبر جلسات كوتشينج فردية وورش عمل تفاعلية لاكتشاف البوصلة الذاتية، ترسيخ الثقة بالنفس، وبناء علاقات أسرية وحياتية أكثر وعيًا وهدوءًا عبر جلسات حضورية وأونلاين.',
       bio: [
-        'أؤمن بأن لكل إنسان طاقته الهادئة وقدرته الفطرية على إعادة ترتيب أولوياته حين يجد مساحة صادقة للإصغاء والتوجيه الواعي. من أبوظبي والعين، أعمل كمدربة حياة ومستشارة أسرية ومرشدة مهارات حياتية لمساعدة الأفراد والأسر على تجاوز التشتت اليومي وبناء حياة تنسجم مع قيمهم الحقيقية.',
+        'أؤمن بأن لكل إنسان طاقته الهادئة وقدرته الفطرية على إعادة ترتيب أولوياته حين يجد مساحة صادقة للإصغاء والتوجيه الواعي. أعمل كمدربة حياة ومستشارة أسرية ومرشدة مهارات حياتية لمساعدة الأفراد والأسر على تجاوز التشتت اليومي وبناء حياة تنسجم مع قيمهم الحقيقية.',
         'تجمع رحلتي التدريبية بين التأهيل الأكاديمي المعتمد دولياً في الإرشاد الأسري والصحة النفسية وتدريب المدربين، وبين التطبيق العملي في الورش التفاعلية واللقاءات التحفيزية؛ لنحوّل الوعي النظري إلى خطوات وعادات ملموسة في الحياة اليومية.',
       ].join('\n\n'),
     },
@@ -262,7 +271,7 @@ function createDefaultState(): CoachState {
         type: 'ورشة',
         date: '2026-11-30',
         time: '5:30 مساءً - 8:00 مساءً',
-        mode: 'حضوري في العين وأبوظبي',
+        mode: 'حضوري',
         notes: 'ورشة تفاعلية تتضمن تمارين كتابية لترتيب دائرة الحياة وصناعة خطة شهرية هادئة.',
       },
       {
@@ -280,7 +289,7 @@ function createDefaultState(): CoachState {
         type: 'إيفنت',
         date: '2026-12-12',
         time: '7:00 مساءً - 9:00 مساءً',
-        mode: 'حضوري في العين وأبوظبي',
+        mode: 'حضوري',
         notes: 'لقاء ملهم مفتوح للحوار حول تجاوز الضغوط اليومية وبناء السلام الداخلي.',
       },
       {
@@ -298,7 +307,7 @@ function createDefaultState(): CoachState {
         type: 'ورشة',
         date: '2026-12-26',
         time: '5:00 مساءً - 7:30 مساءً',
-        mode: 'حضوري في العين وأبوظبي',
+        mode: 'حضوري',
         notes: 'تطبيق عملي على تقنيات تغيير العادات وبناء الالتزام الذاتي.',
       },
     ],
@@ -554,6 +563,11 @@ function getClientIp(req: Request): string {
 async function startServer(): Promise<void> {
   const app = express();
   app.disable('x-powered-by');
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
   app.use(express.json({ limit: '512kb' }));
 
   // Public read-only content endpoint
