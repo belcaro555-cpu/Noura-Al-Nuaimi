@@ -228,13 +228,6 @@ function createDefaultState(): CoachState {
         url: 'https://www.instagram.com/noura_198024',
         visible: true,
       },
-      {
-        id: 'soc_2',
-        platform: 'instagram',
-        label: '@noura198024',
-        url: 'https://www.instagram.com/noura198024',
-        visible: true,
-      },
     ],
     skills: [
       'الاستماع العميق والحضور الإنساني',
@@ -479,22 +472,31 @@ function normalizeState(raw: unknown): CoachState {
       showEmailPublic: typeof cnt.showEmailPublic === 'boolean' ? cnt.showEmailPublic : fallback.contact.showEmailPublic,
     },
     socialLinks: Array.isArray(input.socialLinks)
-      ? input.socialLinks
-          .map((item) => {
-            const soc = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
-            const rawPlatform = sanitizeText(soc.platform, 30).toLowerCase();
-            const platform = ALLOWED_PLATFORMS.has(rawPlatform) ? rawPlatform : 'website';
-            const url = normalizeSocialUrl(platform, soc.url);
-            if (!url) return null;
-            return {
-              id: sanitizeText(soc.id, 40) || `soc_${crypto.randomBytes(4).toString('hex')}`,
-              platform,
-              label: sanitizeText(soc.label, 80) || url,
-              url,
-              visible: typeof soc.visible === 'boolean' ? soc.visible : true,
-            };
-          })
-          .filter((x): x is SocialLink => x !== null)
+      ? (() => {
+          const seen = new Set<string>();
+          return input.socialLinks
+            .map((item) => {
+              const soc = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+              const rawPlatform = sanitizeText(soc.platform, 30).toLowerCase();
+              const platform = ALLOWED_PLATFORMS.has(rawPlatform) ? rawPlatform : 'website';
+              const url = normalizeSocialUrl(platform, soc.url);
+              if (!url) return null;
+              if (platform === 'instagram' && /^https?:\/\/(www\.)?instagram\.com\/noura198024\/?$/i.test(url)) {
+                return null;
+              }
+              const dedupeKey = `${platform}:${url.replace(/\/+$/, '').toLowerCase()}`;
+              if (seen.has(dedupeKey)) return null;
+              seen.add(dedupeKey);
+              return {
+                id: sanitizeText(soc.id, 40) || `soc_${crypto.randomBytes(4).toString('hex')}`,
+                platform,
+                label: sanitizeText(soc.label, 80) || url,
+                url,
+                visible: typeof soc.visible === 'boolean' ? soc.visible : true,
+              };
+            })
+            .filter((x): x is SocialLink => x !== null);
+        })()
       : fallback.socialLinks,
     skills: Array.isArray(input.skills)
       ? input.skills.map((s) => sanitizeText(s, 140)).filter(Boolean)

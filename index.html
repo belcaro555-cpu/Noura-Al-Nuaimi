@@ -21,14 +21,18 @@
       name="description"
       content="الموقع الرسمي للدكتورة نورة النعيمي — لايف كوتش، مستشارة أسرية ومرشدة مهارات حياتية، ومتحدثة تحفيزية."
     />
+    <meta property="og:site_name" content="د. نورة النعيمي" />
     <meta property="og:locale" content="ar_AE" />
     <meta property="og:title" content="د. نورة النعيمي | لايف كوتش ومستشارة أسرية ومهارات حياتية" />
     <meta
       property="og:description"
-      content="مساحة هادئة للوضوح الذاتي، التوازن الأسري، وبناء العادات الواعية عبر جلسات كوتشينج خاصة وورش عمل ملهمة حضورياً وعبر الإنترنت."
+      content="الموقع الرسمي للدكتورة نورة النعيمي — جلسات كوتشينج فردية، إرشاد أسري، وورش عمل معتمدة حضورياً وعبر الإنترنت."
     />
+    <meta property="og:image" content="/assets/aistudio/logo_7527b24b.jpeg" />
+    <meta property="og:image:alt" content="الشعار الرسمي للدكتورة نورة النعيمي" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/assets/aistudio/logo_7527b24b.jpeg" />
 
     <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,21 +52,21 @@
       id="site-header"
       class="sticky top-0 z-40 bg-sand/95 backdrop-blur-md border-b border-charcoal/10"
     >
-      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
-        <!-- Zone 1 (RTL Right): Brand Wordmark -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+        <!-- Zone 1 (RTL Right): Official Brand Wordmark (Clean, Un-truncated) -->
         <a
           href="#top"
           id="header-brand-link"
-          class="min-w-0 flex-1 lg:flex-initial flex items-center gap-2 sm:gap-2.5 text-charcoal hover:text-bronze transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded"
+          class="min-w-0 flex items-center gap-2.5 sm:gap-3 text-charcoal hover:text-bronze transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded-lg"
         >
-          <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-bronze/35 bg-[#F7F7F7] flex items-center justify-center shrink-0">
+          <span class="w-10 h-10 rounded-full overflow-hidden border border-bronze/40 bg-[#F7F7F7] flex items-center justify-center shrink-0">
             <picture class="w-full h-full flex items-center justify-center">
               <source srcset="./assets/aistudio/logo_7527b24b.webp" type="image/webp" />
               <img
                 src="./assets/aistudio/logo_7527b24b.jpeg"
                 alt="شعار د. نورة النعيمي"
-                width="44"
-                height="44"
+                width="40"
+                height="40"
                 decoding="async"
                 referrerpolicy="no-referrer"
                 data-img-fallback="next"
@@ -71,7 +75,10 @@
             </picture>
             <span class="hidden w-full h-full bg-navy text-sand font-display font-bold text-sm flex items-center justify-center">N</span>
           </span>
-          <span class="font-display font-bold text-sm sm:text-lg tracking-tight truncate" id="header-brand-text">
+          <span class="sm:hidden font-display font-bold text-base tracking-tight text-charcoal" id="header-brand-mobile">
+            د. نورة النعيمي
+          </span>
+          <span class="hidden sm:inline font-display font-bold text-lg tracking-tight text-charcoal" id="header-brand-text">
             د. نورة النعيمي - لايف كوتش
           </span>
         </a>
@@ -95,8 +102,8 @@
           </a>
         </nav>
 
-        <!-- Zone 3 (RTL Left): Evening Mode + Reading Comfort Toggle + Primary Public CTA -->
-        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Zone 3 (RTL Left): Clean Primary Action + Desktop Preferences / Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
             id="evening-mode-toggle"
@@ -104,7 +111,7 @@
             aria-pressed="false"
             aria-label="تفعيل الوضع المسائي الهادئ"
             title="الوضع المسائي الهادئ"
-            class="inline-flex items-center justify-center w-10 h-10 sm:h-9 rounded-lg border border-charcoal/15 bg-white text-charcoal/80 hover:border-bronze hover:text-bronze transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+            class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-charcoal/15 bg-white text-charcoal/80 hover:border-bronze hover:text-bronze transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
           >
             <svg class="evening-icon-moon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
@@ -123,21 +130,21 @@
             aria-checked="false"
             aria-label="تفعيل نمط القراءة المريح"
             title="نمط القراءة المريح"
-            class="inline-flex items-center justify-center gap-2 min-w-[40px] h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border border-charcoal/15 bg-white text-charcoal/80 hover:border-sage hover:text-botanical text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+            class="hidden lg:inline-flex items-center justify-center gap-2 h-9 px-3 rounded-lg border border-charcoal/15 bg-white text-charcoal/80 hover:border-sage hover:text-botanical text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
           >
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
-            <span class="hidden sm:inline">قراءة مريحة</span>
-            <span aria-hidden="true" class="hidden md:inline-flex items-center w-7 h-4 rounded-full bg-charcoal/20 p-0.5 reading-switch-track">
+            <span>قراءة مريحة</span>
+            <span aria-hidden="true" class="inline-flex items-center w-7 h-4 rounded-full bg-charcoal/20 p-0.5 reading-switch-track">
               <span class="w-3 h-3 rounded-full bg-white shadow-sm reading-switch-thumb"></span>
             </span>
           </button>
 
           <a
             href="#booking"
-            class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+            class="inline-flex items-center justify-center min-h-[40px] sm:min-h-[38px] px-3.5 sm:px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
           >
             احجز جلسة
           </a>
@@ -147,7 +154,7 @@
             id="mobile-menu-toggle"
             aria-label="فتح القائمة"
             aria-expanded="false"
-            class="lg:hidden inline-flex items-center justify-center w-11 h-10 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze transition-colors shrink-0"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze transition-colors shrink-0"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -165,20 +172,7 @@
         <a href="#calendar" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">التقويم التفاعلي</a>
         <a href="#certificates" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">الشهادات والاعتمادات</a>
         <a href="#booking" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-semibold text-bronze hover:bg-cream">حجز جلسة أو برنامج</a>
-        <div class="pt-2 mt-2 border-t border-charcoal/10 space-y-2">
-          <button
-            type="button"
-            id="pwa-install-drawer-btn"
-            data-pwa-install="true"
-            class="hidden w-full min-h-[46px] flex items-center justify-center gap-2 px-3.5 rounded-xl bg-bronze hover:bg-bronze-hover text-white text-sm font-semibold transition-colors"
-          >
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" x2="12" y1="15" y2="3" />
-            </svg>
-            <span>تثبيت التطبيق على الهاتف</span>
-          </button>
+        <div class="pt-2.5 mt-2 border-t border-charcoal/10 space-y-2">
           <button
             type="button"
             id="mobile-evening-mode-toggle"
@@ -222,7 +216,7 @@
         </div>
       </div>
 
-      <!-- Interactive Gradient Scroll Progress Bar -->
+      <!-- Subtle Reading Hairline Progress Indicator -->
       <div
         id="scroll-progress-track"
         role="progressbar"
@@ -231,17 +225,17 @@
         aria-valuemax="100"
         aria-valuenow="0"
         title="اضغط للانتقال السريع في الصفحة"
-        class="group relative w-full h-1 bg-charcoal/[0.08] cursor-pointer overflow-visible"
+        class="group relative w-full h-[2.5px] bg-charcoal/[0.06] cursor-pointer overflow-visible"
       >
         <div
           id="scroll-progress-bar"
-          class="h-full w-full origin-right bg-gradient-to-l from-bronze via-sage to-navy shadow-[0_1px_8px_rgba(166,124,82,0.35)] transition-transform duration-100 ease-out"
+          class="h-full w-full origin-right bg-gradient-to-l from-bronze via-sage to-navy transition-transform duration-100 ease-out"
           style="transform: scaleX(0);"
         ></div>
         <div
           id="scroll-progress-badge"
           aria-hidden="true"
-          class="pointer-events-none opacity-0 transition-opacity duration-300 absolute top-2 left-4 sm:left-8 bg-navy/95 text-sand text-[11px] font-medium px-2.5 py-1 rounded-lg shadow-md border border-white/10 whitespace-nowrap"
+          class="hidden sm:block pointer-events-none opacity-0 transition-opacity duration-300 absolute top-2 left-4 sm:left-8 bg-navy/95 text-sand text-[11px] font-medium px-2.5 py-1 rounded-lg shadow-sm border border-white/10 whitespace-nowrap"
         >
           <span id="scroll-progress-pct">البداية</span>
         </div>
@@ -250,95 +244,16 @@
 
     <main id="top">
       <!-- ==================== 2. HERO SECTION ==================== -->
-      <section id="hero-section" class="bg-cream/70 border-b border-charcoal/10 overflow-x-clip">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-20">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <!-- Hero Editorial Text -->
-            <div class="lg:col-span-7 flex flex-col justify-center">
-              <!-- Compact Mobile First-Screen Identity Strip (Phones/Tablets only, Desktop keeps right card) -->
-              <div class="lg:hidden flex items-center gap-3.5 pb-4 mb-4 border-b border-bronze/20">
-                <div class="w-14 h-14 rounded-full bg-white p-0.5 border border-bronze/35 overflow-hidden shrink-0 flex items-center justify-center shadow-sm">
-                  <picture class="w-full h-full flex items-center justify-center">
-                    <source srcset="./assets/aistudio/noura_pic_profile_616a1ba1.webp" type="image/webp" />
-                    <img
-                      src="./assets/aistudio/noura_pic_profile_616a1ba1.png"
-                      alt="د. نورة النعيمي"
-                      width="56"
-                      height="56"
-                      decoding="async"
-                      referrerpolicy="no-referrer"
-                      data-img-fallback="next"
-                      class="w-full h-full object-cover object-top scale-[1.08] rounded-full"
-                    />
-                  </picture>
-                  <span class="hidden w-full h-full rounded-full bg-navy text-sand font-display font-bold text-xs flex items-center justify-center">N</span>
-                </div>
-                <div class="min-w-0">
-                  <p id="hero-mobile-portrait-name" class="font-display font-bold text-base text-charcoal truncate">
-                    د. نورة النعيمي
-                  </p>
-                  <p class="text-xs font-medium text-botanical mt-0.5 truncate">
-                    لايف كوتش · مستشار أسري ومدرب دولي معتمد
-                  </p>
-                </div>
-              </div>
-
-              <p id="hero-tagline" class="text-xs sm:text-sm font-semibold text-botanical tracking-wide mb-3 sm:mb-4">
-                لايف كوتش · مستشار أسري ومرشد مهارات حياتية · متحدثة تحفيزية
-              </p>
-
-              <h1
-                id="hero-headline"
-                class="font-display font-bold text-charcoal text-balance leading-[1.24] mb-4 sm:mb-5"
-                style="font-size: clamp(1.65rem, 3.8vw, 3.4rem);"
-              >
-                مساحة آمنة للوضوح، استعادة السكينة الداخلية، وصناعة توازنٍ يليق بحياتك
-              </h1>
-
-              <p id="hero-subheadline" class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl mb-6 sm:mb-8">
-                أرافقكِ وأرافقك عبر جلسات كوتشينج فردية وورش عمل تفاعلية لاكتشاف البوصلة الذاتية، ترسيخ الثقة بالنفس، وبناء علاقات أسرية وحياتية أكثر وعيًا وهدوءًا عبر جلسات حضورية وأونلاين.
-              </p>
-
-              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-8 sm:mb-10">
-                <a
-                  href="#booking"
-                  class="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
-                >
-                  احجز جلسة كوتشينج
-                </a>
-                <a
-                  href="#calendar"
-                  class="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-lg border border-charcoal/20 bg-white hover:border-sage hover:text-botanical text-charcoal font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
-                >
-                  استكشف البرامج والتقويم
-                </a>
-              </div>
-
-              <!-- Editorial Proof Strip (Unboxed clean grid) -->
-              <div class="pt-6 border-t border-charcoal/10 grid grid-cols-2 sm:grid-cols-3 gap-6">
-                <div>
-                  <p class="font-display font-bold text-xl sm:text-2xl text-navy tabular-nums">أكثر من ١٠ أعوام</p>
-                  <p class="text-xs sm:text-sm text-charcoal/70 mt-1">خبرة في الإرشاد الأسري وتطوير المهارات</p>
-                </div>
-                <div>
-                  <p class="font-display font-bold text-xl sm:text-2xl text-navy">اعتمادات دولية</p>
-                  <p class="text-xs sm:text-sm text-charcoal/70 mt-1">البورد الألماني · اتحاد المعلمين العرب · IADS</p>
-                </div>
-                <div class="col-span-2 sm:col-span-1">
-                  <p class="font-display font-bold text-xl sm:text-2xl text-navy">مرونة كاملة</p>
-                  <p class="text-xs sm:text-sm text-charcoal/70 mt-1">جلسات حضورية واستشارات أونلاين</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Compact Coach Profile Card -->
-            <div class="lg:col-span-5">
-              <div class="w-full max-w-md mx-auto lg:max-w-none rounded-2xl bg-white p-6 sm:p-7 border border-charcoal/10 shadow-sm space-y-5">
-                <!-- Soft-edged Portrait Medallion seamlessly blended into white surface -->
-                <div class="flex flex-col items-center text-center pt-1">
+      <section id="hero-section" class="bg-cream/65 border-b border-charcoal/10 overflow-x-clip">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-18">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-stretch">
+            <!-- Official Coach Identity Card (Unified Single Card: Horizontal Executive Lockup on Mobile, Editorial Portrait Card on Desktop) -->
+            <div class="lg:col-span-5 order-1 lg:order-2 flex">
+              <div class="w-full rounded-2xl bg-white p-4 sm:p-6 lg:p-7 border border-charcoal/10 shadow-sm flex flex-col justify-between">
+                <div class="flex flex-row lg:flex-col items-center lg:text-center gap-4 lg:gap-0">
                   <div
                     id="hero-profile-medallion"
-                    class="relative w-36 h-40 sm:w-40 sm:h-44 rounded-full bg-white p-0.5 border border-bronze/30 overflow-hidden flex items-center justify-center transition-shadow duration-300 ease-out hover:shadow-[0_14px_34px_-6px_rgba(166,124,82,0.28),0_6px_16px_-4px_rgba(31,45,61,0.08)]"
+                    class="relative w-20 h-22 sm:w-24 sm:h-28 lg:w-40 lg:h-44 rounded-full bg-white p-0.5 border border-bronze/35 overflow-hidden flex items-center justify-center shrink-0 transition-shadow duration-300 ease-out hover:shadow-[0_14px_34px_-6px_rgba(166,124,82,0.28),0_6px_16px_-4px_rgba(31,45,61,0.08)]"
                   >
                     <picture class="w-full h-full flex items-center justify-center">
                       <source srcset="./assets/aistudio/noura_pic_profile_616a1ba1.webp" type="image/webp" />
@@ -363,16 +278,21 @@
                     </div>
                   </div>
 
-                  <h2 class="font-display font-bold text-xl text-charcoal mt-4" id="hero-portrait-name">
-                    د. نورة النعيمي
-                  </h2>
-                  <p class="text-xs sm:text-sm font-medium text-botanical mt-1">
-                    لايف كوتش ومستشارة أسرية · مرشدة مهارات حياتية
-                  </p>
+                  <div class="min-w-0 text-right lg:text-center lg:mt-4">
+                    <h2 class="font-display font-bold text-lg sm:text-xl lg:text-2xl text-charcoal leading-snug" id="hero-portrait-name">
+                      د. نورة النعيمي
+                    </h2>
+                    <p class="text-xs sm:text-sm font-semibold text-botanical mt-1 leading-snug">
+                      لايف كوتش ومستشارة أسرية · مدرب دولي معتمد
+                    </p>
+                    <p class="text-xs text-charcoal/65 mt-1">
+                      الإمارات العربية المتحدة · جلسات حضورية وأونلاين
+                    </p>
+                  </div>
                 </div>
 
-                <!-- Concise Coaching Summary Highlights -->
-                <div class="pt-4 border-t border-charcoal/10 space-y-3 text-xs sm:text-sm">
+                <!-- Concise Coaching Summary Highlights (Desktop Balance) -->
+                <div class="hidden lg:block pt-5 mt-5 border-t border-charcoal/10 space-y-3 text-sm">
                   <div class="flex items-start justify-between gap-4 pb-2.5 border-b border-charcoal/10">
                     <span class="text-charcoal/60 shrink-0">مجال المرافقة</span>
                     <span class="font-medium text-charcoal text-left">التوازن الأسري والمهارات الحياتية</span>
@@ -387,33 +307,70 @@
                   </div>
                 </div>
 
-                <div class="pt-3 border-t border-charcoal/10 flex items-center justify-between gap-3">
+                <div class="hidden lg:flex pt-4 mt-4 border-t border-charcoal/10 items-center justify-between gap-3">
                   <a
                     href="#about"
-                    class="text-xs sm:text-sm font-semibold text-botanical hover:text-sage transition-colors whitespace-nowrap"
+                    class="text-sm font-semibold text-botanical hover:text-sage transition-colors whitespace-nowrap"
                   >
                     السيرة والمهارات
                   </a>
                   <a
                     href="#booking"
-                    class="text-xs sm:text-sm font-semibold text-bronze hover:text-bronze-hover transition-colors whitespace-nowrap"
+                    class="text-sm font-semibold text-bronze hover:text-bronze-hover transition-colors whitespace-nowrap"
                   >
                     حجز استشارة ←
                   </a>
                 </div>
-                <button
-                  type="button"
-                  id="pwa-install-hero-btn"
-                  data-pwa-install="true"
-                  class="hidden w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-bronze/35 bg-sand hover:bg-cream text-bronze hover:text-bronze-hover text-xs sm:text-sm font-semibold transition-colors"
+              </div>
+            </div>
+
+            <!-- Hero Editorial Proposition -->
+            <div class="lg:col-span-7 order-2 lg:order-1 flex flex-col justify-center">
+              <p id="hero-tagline" class="text-xs sm:text-sm font-semibold text-botanical tracking-wide mb-2.5 sm:mb-4">
+                لايف كوتش · مستشار أسري ومرشد مهارات حياتية · متحدثة تحفيزية
+              </p>
+
+              <h1
+                id="hero-headline"
+                class="font-display font-bold text-charcoal text-balance leading-[1.26] mb-3.5 sm:mb-5"
+                style="font-size: clamp(1.55rem, 3.6vw, 3.25rem);"
+              >
+                مساحة آمنة للوضوح، استعادة السكينة الداخلية، وصناعة توازنٍ يليق بحياتك
+              </h1>
+
+              <p id="hero-subheadline" class="text-sm sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl mb-6 sm:mb-8">
+                أرافقكِ وأرافقك عبر جلسات كوتشينج فردية وورش عمل تفاعلية لاكتشاف البوصلة الذاتية، ترسيخ الثقة بالنفس، وبناء علاقات أسرية وحياتية أكثر وعيًا وهدوءًا عبر جلسات حضورية وأونلاين.
+              </p>
+
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-7 sm:mb-10">
+                <a
+                  href="#booking"
+                  class="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
                 >
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" x2="12" y1="15" y2="3" />
-                  </svg>
-                  <span>تثبيت الموقع كتطبيق على هاتفك</span>
-                </button>
+                  احجز جلسة كوتشينج
+                </a>
+                <a
+                  href="#calendar"
+                  class="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-lg border border-charcoal/20 bg-white hover:border-sage hover:text-botanical text-charcoal font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+                >
+                  استكشف البرامج والتقويم
+                </a>
+              </div>
+
+              <!-- Editorial Proof Strip (Unboxed clean grid) -->
+              <div class="pt-5 sm:pt-6 border-t border-charcoal/10 grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-6">
+                <div>
+                  <p class="font-display font-bold text-lg sm:text-2xl text-navy tabular-nums">أكثر من ١٠ أعوام</p>
+                  <p class="text-xs sm:text-sm text-charcoal/70 mt-1">خبرة في الإرشاد الأسري وتطوير المهارات</p>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-lg sm:text-2xl text-navy">اعتمادات دولية</p>
+                  <p class="text-xs sm:text-sm text-charcoal/70 mt-1">البورد الألماني · اتحاد المعلمين العرب · IADS</p>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                  <p class="font-display font-bold text-lg sm:text-2xl text-navy">مرونة كاملة</p>
+                  <p class="text-xs sm:text-sm text-charcoal/70 mt-1">جلسات حضورية واستشارات أونلاين</p>
+                </div>
               </div>
             </div>
           </div>
@@ -2083,13 +2040,6 @@
                 url: 'https://www.instagram.com/noura_198024',
                 visible: true,
               },
-              {
-                id: 'soc_2',
-                platform: 'instagram',
-                label: '@noura198024',
-                url: 'https://www.instagram.com/noura198024',
-                visible: true,
-              },
             ],
             skills: [
               'الاستماع العميق والحضور الإنساني',
@@ -2336,21 +2286,30 @@
                   : fallback.contact.showEmailPublic,
             },
             socialLinks: Array.isArray(parsed?.socialLinks)
-              ? parsed.socialLinks
-                  .map((item) => {
-                    const rawPlatform = sanitizeText(item?.platform, 30).toLowerCase();
-                    const platform = ALLOWED_PLATFORMS.has(rawPlatform) ? rawPlatform : 'website';
-                    const url = normalizeSocialUrl(platform, item?.url);
-                    if (!url) return null;
-                    return {
-                      id: sanitizeText(item?.id || generateId('soc'), 40),
-                      platform,
-                      label: sanitizeText(item?.label, 80) || url,
-                      url,
-                      visible: typeof item?.visible === 'boolean' ? item.visible : true,
-                    };
-                  })
-                  .filter(Boolean)
+              ? (() => {
+                  const seen = new Set();
+                  return parsed.socialLinks
+                    .map((item) => {
+                      const rawPlatform = sanitizeText(item?.platform, 30).toLowerCase();
+                      const platform = ALLOWED_PLATFORMS.has(rawPlatform) ? rawPlatform : 'website';
+                      const url = normalizeSocialUrl(platform, item?.url);
+                      if (!url) return null;
+                      if (platform === 'instagram' && /^https?:\/\/(www\.)?instagram\.com\/noura198024\/?$/i.test(url)) {
+                        return null;
+                      }
+                      const dedupeKey = `${platform}:${url.replace(/\/+$/, '').toLowerCase()}`;
+                      if (seen.has(dedupeKey)) return null;
+                      seen.add(dedupeKey);
+                      return {
+                        id: sanitizeText(item?.id || generateId('soc'), 40),
+                        platform,
+                        label: sanitizeText(item?.label, 80) || url,
+                        url,
+                        visible: typeof item?.visible === 'boolean' ? item.visible : true,
+                      };
+                    })
+                    .filter(Boolean);
+                })()
               : fallback.socialLinks,
             skills: Array.isArray(parsed?.skills)
               ? parsed.skills.map((s) => sanitizeText(s, 140)).filter(Boolean)
@@ -2774,21 +2733,21 @@
         function renderProfileAndHero() {
           const p = coachState.profile;
           const headerBrand = document.getElementById('header-brand-text');
+          const headerBrandMobile = document.getElementById('header-brand-mobile');
           const heroTagline = document.getElementById('hero-tagline');
           const heroHeadline = document.getElementById('hero-headline');
           const heroSub = document.getElementById('hero-subheadline');
           const heroPortraitName = document.getElementById('hero-portrait-name');
-          const heroMobilePortraitName = document.getElementById('hero-mobile-portrait-name');
           const footerBrand = document.getElementById('footer-brand-name');
           const bioContainer = document.getElementById('coach-bio-container');
           const skillsList = document.getElementById('skills-list');
 
           if (headerBrand) headerBrand.textContent = p.brandTitle;
+          if (headerBrandMobile) headerBrandMobile.textContent = p.name;
           if (heroTagline) heroTagline.textContent = p.tagline;
           if (heroHeadline) heroHeadline.textContent = p.heroHeadline;
           if (heroSub) heroSub.textContent = p.heroSubheadline;
           if (heroPortraitName) heroPortraitName.textContent = p.name;
-          if (heroMobilePortraitName) heroMobilePortraitName.textContent = p.name;
           if (footerBrand) footerBrand.textContent = p.name;
 
           if (bioContainer) {
