@@ -12,12 +12,13 @@ const AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 // Ephemeral fallback signing key when SESSION_SECRET is not provided in env
 const SIGNING_SECRET = process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
 const TOKEN_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
-const revokedTokenIds = new Set<string>();
+const revokedTokenIds = new Map<string, number>();
 
 // In-memory brute-force rate limiter for login attempts
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCKOUT_WINDOW_MS = 15 * 60 * 1000;
-const loginFailures = new Map<string, { count: number; lockedUntil: number }>();
+const MAX_TRACKED_IPS = 2000;
+const loginFailures = new Map<string, { count: number; lockedUntil: number; updatedAt: number }>();
 
 interface Specialization {
   id: string;
@@ -533,7 +534,7 @@ function normalizeState(raw: unknown): CoachState {
           .filter((x): x is Certificate => x !== null)
       : fallback.certificates,
     courses: (() => {
-      const normalizedCourses = Array.isArray(input.courses)
+      return Array.isArray(input.courses)
         ? input.courses
             .map((item) => {
               const cr = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
@@ -551,17 +552,20 @@ function normalizeState(raw: unknown): CoachState {
             })
             .filter((x): x is Course => x !== null)
         : fallback.courses;
-      return normalizedCourses;
     })(),
     events: (() => {
-      const normalizedCourseIds = new Set(
-        (Array.isArray(input.courses) ? input.courses : fallback.courses)
-          .map((item) => {
-            const cr = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
-            return sanitizeText(cr.id, 40);
-          })
-          .filter(Boolean)
-      );
+      const validCourses = Array.isArray(input.courses)
+        ? input.courses
+            .map((item) => {
+              const cr = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+              const title = sanitizeText(cr.title, 160);
+              const description = sanitizeText(cr.description, 450);
+              const id = sanitizeText(cr.id, 40);
+              return title && description && id ? id : '';
+            })
+            .filter(Boolean)
+        : fallback.courses.map((c) => c.id);
+      const normalizedCourseIds = new Set(validCourses);
       return Array.isArray(input.events)
         ? input.events
             .map((item) => {
@@ -609,7 +613,7 @@ function readContentFromDisk(): CoachState {
 
 function writeContentToDisk(state: CoachState): void {
   ensureDataDir();
-  const tmpFile = `${CONTENT_FILE}.tmp`;
+  const tmpFile = `${CONTENT_FILE}.${crypto.randomBytes(6).toString('hex')}.tmp`;
   fs.writeFileSync(tmpFile, JSON.stringify(state, null, 2), { encoding: 'utf8', mode: 0o600 });
   fs.renameSync(tmpFile, CONTENT_FILE);
 }
@@ -647,14 +651,9 @@ function hashPassword(password: string, saltHex?: string): { salt: string; hash:
 }
 
 function timingSafeStringEqual(a: string, b: string): boolean {
-  const bufA = Buffer.from(a, 'utf8');
-  const bufB = Buffer.from(b, 'utf8');
-  if (bufA.length !== bufB.length) {
-    // Compare against dummy buffer to keep constant-time shape
-    crypto.timingSafeEqual(bufA, Buffer.alloc(bufA.length));
-    return false;
-  }
-  return crypto.timingSafeEqual(bufA, bufB);
+  const digestA = crypto.createHmac('sha256', SIGNING_SECRET).update(a, 'utf8').digest();
+  const digestB = crypto.createHmac('sha256', SIGNING_SECRET).update(b, 'utf8').digest();
+  return crypto.timingSafeEqual(digestA, digestB);
 }
 
 function verifyAdminPassword(candidate: string): boolean {
@@ -682,6 +681,14 @@ function issueSignedToken(): string {
   return `${encodedPayload}.${sig}`;
 }
 
+function pruneRevokedTokens(now: number): void {
+  for (const [jti, exp] of revokedTokenIds.entries()) {
+    if (exp <= now) {
+      revokedTokenIds.delete(jti);
+    }
+  }
+}
+
 function verifySignedToken(token: string): { jti: string; exp: number } | null {
   const parts = token.split('.');
   if (parts.length !== 2) return null;
@@ -701,11 +708,13 @@ function verifySignedToken(token: string): { jti: string; exp: number } | null {
       role?: string;
       exp?: number;
     };
+    const now = Date.now();
+    pruneRevokedTokens(now);
     if (
       payload.role !== 'admin' ||
       typeof payload.jti !== 'string' ||
       typeof payload.exp !== 'number' ||
-      payload.exp <= Date.now() ||
+      payload.exp <= now ||
       revokedTokenIds.has(payload.jti)
     ) {
       return null;
@@ -732,19 +741,32 @@ function requireAdminAuth(req: Request, res: Response, next: NextFunction): void
 }
 
 function getClientIp(req: Request): string {
-  const fwd = req.headers['x-forwarded-for'];
-  if (typeof fwd === 'string' && fwd.trim()) {
-    return fwd.split(',')[0].trim();
+  return req.ip || req.socket.remoteAddress || 'unknown';
+}
+
+function pruneLoginFailures(now: number): void {
+  for (const [key, entry] of loginFailures.entries()) {
+    const expiredLock = entry.lockedUntil > 0 && entry.lockedUntil <= now;
+    const staleAttempt = entry.lockedUntil === 0 && now - entry.updatedAt > LOCKOUT_WINDOW_MS;
+    if (expiredLock || staleAttempt) {
+      loginFailures.delete(key);
+    }
   }
-  return req.socket.remoteAddress || 'unknown';
+  while (loginFailures.size >= MAX_TRACKED_IPS) {
+    const oldestKey = loginFailures.keys().next().value;
+    if (!oldestKey) break;
+    loginFailures.delete(oldestKey);
+  }
 }
 
 async function startServer(): Promise<void> {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     next();
   });
   app.use(express.json({ limit: '512kb' }));
@@ -772,7 +794,7 @@ async function startServer(): Promise<void> {
       return;
     }
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
-    if (password.length < 8 || password.length > 128) {
+    if (password.trim().length < 8 || password.length > 128) {
       res.status(400).json({ error: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.' });
       return;
     }
@@ -810,6 +832,7 @@ async function startServer(): Promise<void> {
 
     const ip = getClientIp(req);
     const now = Date.now();
+    pruneLoginFailures(now);
     const record = loginFailures.get(ip);
     if (record && record.lockedUntil > now) {
       res.status(429).json({
@@ -824,6 +847,7 @@ async function startServer(): Promise<void> {
       loginFailures.set(ip, {
         count: nextCount,
         lockedUntil: nextCount >= MAX_LOGIN_ATTEMPTS ? now + LOCKOUT_WINDOW_MS : 0,
+        updatedAt: now,
       });
       res.status(401).json({ error: 'كلمة المرور غير صحيحة.' });
       return;
@@ -834,13 +858,13 @@ async function startServer(): Promise<void> {
     res.json({ token });
   });
 
-  // Admin logout (revokes active token in memory)
+  // Admin logout (revokes active token in memory until expiry)
   app.post('/api/admin/logout', (req, res) => {
     const token = extractBearerToken(req);
     if (token) {
       const verified = verifySignedToken(token);
       if (verified) {
-        revokedTokenIds.add(verified.jti);
+        revokedTokenIds.set(verified.jti, verified.exp);
       }
     }
     res.json({ ok: true });
@@ -848,6 +872,10 @@ async function startServer(): Promise<void> {
 
   // Authenticated content update
   app.put('/api/content', requireAdminAuth, (req, res) => {
+    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+      res.status(400).json({ error: 'صيغة البيانات المرسلة غير صالحة.' });
+      return;
+    }
     const normalized = normalizeState(req.body);
     writeContentToDisk(normalized);
     res.json(normalized);
@@ -858,6 +886,11 @@ async function startServer(): Promise<void> {
     const defaults = createDefaultState();
     writeContentToDisk(defaults);
     res.json(defaults);
+  });
+
+  // Ensure unknown API endpoints return JSON 404 rather than HTML fallback
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'المسار غير موجود.' });
   });
 
   // Mount Vite in dev or serve built assets in production

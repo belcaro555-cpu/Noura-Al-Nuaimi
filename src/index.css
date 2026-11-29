@@ -278,3 +278,132 @@ main > section[id],
     transform: scale(0.98);
   }
 }
+
+/* Subtle Botanical-Gold Divider Echoing the NOURA Crest */
+.botanical-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.botanical-divider::before,
+.botanical-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(166, 124, 82, 0.35), transparent);
+}
+
+/* Optional Warm Evening Mode (الوضع المسائي الهادئ) */
+html.evening-mode body {
+  background-color: #0F1722;
+  color: #EFE8DD;
+}
+html.evening-mode #site-header,
+html.evening-mode #mobile-menu,
+html.evening-mode #mobile-thumb-nav {
+  background-color: rgba(16, 24, 36, 0.94);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html.evening-mode section.bg-sand,
+html.evening-mode footer.bg-sand {
+  background-color: #111A27;
+}
+html.evening-mode section[class*="bg-cream"] {
+  background-color: #152030;
+}
+html.evening-mode section[class*="bg-white"] {
+  background-color: #131D2B;
+}
+html.evening-mode #booking {
+  background-color: #0B121C;
+}
+html.evening-mode .bg-white,
+html.evening-mode .bg-white\/95,
+html.evening-mode .bg-white\/80,
+html.evening-mode .faq-item[data-open="true"] {
+  background-color: #1B2738;
+}
+html.evening-mode .faq-item[data-open="true"] {
+  border-color: rgba(210, 163, 115, 0.45);
+}
+html.evening-mode .bg-sand,
+html.evening-mode .bg-sand\/40,
+html.evening-mode .bg-sand\/50,
+html.evening-mode .bg-sand\/55,
+html.evening-mode .bg-sand\/70,
+html.evening-mode .bg-sand\/85,
+html.evening-mode .faq-item {
+  background-color: #162131;
+}
+html.evening-mode .bg-cream,
+html.evening-mode .bg-cream\/65,
+html.evening-mode .bg-cream\/70,
+html.evening-mode .bg-cream\/75,
+html.evening-mode .bg-cream\/80,
+html.evening-mode .bg-cream\/85,
+html.evening-mode .bg-cream\/90 {
+  background-color: #202E42;
+}
+html.evening-mode .hover\:bg-cream:hover,
+html.evening-mode .hover\:bg-sand:hover {
+  background-color: #243349;
+}
+html.evening-mode [class*="border-charcoal"] {
+  border-color: rgba(255, 255, 255, 0.11);
+}
+html.evening-mode .text-charcoal {
+  color: #F2ECE3;
+}
+html.evening-mode .text-charcoal\/85,
+html.evening-mode .text-charcoal\/80 {
+  color: rgba(242, 236, 227, 0.86);
+}
+html.evening-mode .text-charcoal\/75,
+html.evening-mode .text-charcoal\/70 {
+  color: rgba(242, 236, 227, 0.76);
+}
+html.evening-mode .text-charcoal\/65,
+html.evening-mode .text-charcoal\/60 {
+  color: rgba(242, 236, 227, 0.65);
+}
+html.evening-mode .text-navy {
+  color: #E7D4BC;
+}
+html.evening-mode .bg-navy {
+  background-color: #263A54;
+}
+html.evening-mode .text-botanical {
+  color: #9BB894;
+}
+html.evening-mode .text-bronze {
+  color: #D2A373;
+}
+html.evening-mode #hero-profile-medallion {
+  background-color: #1B2738;
+  border-color: rgba(210, 163, 115, 0.4);
+}
+html.evening-mode input:not([type="checkbox"]):not([type="radio"]),
+html.evening-mode select,
+html.evening-mode textarea,
+html.evening-mode input:not([type="checkbox"]):not([type="radio"]):focus,
+html.evening-mode select:focus,
+html.evening-mode textarea:focus {
+  background-color: #131D2B;
+  color: #F2ECE3;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+html.evening-mode input::placeholder,
+html.evening-mode textarea::placeholder {
+  color: rgba(242, 236, 227, 0.45);
+}
+html.evening-mode [data-reading-toggle="true"][aria-checked="true"],
+html.evening-mode [data-evening-toggle="true"][aria-pressed="true"] {
+  border-color: rgba(210, 163, 115, 0.55);
+  background-color: rgba(210, 163, 115, 0.16);
+  color: #E7D4BC;
+}
+

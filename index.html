@@ -55,18 +55,18 @@
           id="header-brand-link"
           class="min-w-0 flex-1 lg:flex-initial flex items-center gap-2 sm:gap-2.5 text-charcoal hover:text-bronze transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded"
         >
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-bronze/30 bg-[#F7F7F7] flex items-center justify-center shrink-0">
+          <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-bronze/35 bg-[#F7F7F7] flex items-center justify-center shrink-0">
             <picture class="w-full h-full flex items-center justify-center">
               <source srcset="./assets/aistudio/logo_7527b24b.webp" type="image/webp" />
               <img
                 src="./assets/aistudio/logo_7527b24b.jpeg"
                 alt="شعار د. نورة النعيمي"
-                width="40"
-                height="40"
+                width="44"
+                height="44"
                 decoding="async"
                 referrerpolicy="no-referrer"
                 data-img-fallback="next"
-                class="w-full h-full object-cover scale-[1.14]"
+                class="w-full h-full object-cover scale-[1.03]"
               />
             </picture>
             <span class="hidden w-full h-full bg-navy text-sand font-display font-bold text-sm flex items-center justify-center">N</span>
@@ -95,8 +95,26 @@
           </a>
         </nav>
 
-        <!-- Zone 3 (RTL Left): Reading Comfort Toggle + Primary Public CTA -->
-        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Zone 3 (RTL Left): Evening Mode + Reading Comfort Toggle + Primary Public CTA -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            id="evening-mode-toggle"
+            data-evening-toggle="true"
+            aria-pressed="false"
+            aria-label="تفعيل الوضع المسائي الهادئ"
+            title="الوضع المسائي الهادئ"
+            class="inline-flex items-center justify-center w-10 h-10 sm:h-9 rounded-lg border border-charcoal/15 bg-white text-charcoal/80 hover:border-bronze hover:text-bronze transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+          >
+            <svg class="evening-icon-moon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="evening-icon-sun hidden w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
           <button
             type="button"
             id="reading-comfort-toggle"
@@ -105,7 +123,7 @@
             aria-checked="false"
             aria-label="تفعيل نمط القراءة المريح"
             title="نمط القراءة المريح"
-            class="inline-flex items-center justify-center gap-2 min-w-[42px] h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border border-charcoal/15 bg-white text-charcoal/80 hover:border-sage hover:text-botanical text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+            class="inline-flex items-center justify-center gap-2 min-w-[40px] h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border border-charcoal/15 bg-white text-charcoal/80 hover:border-sage hover:text-botanical text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
           >
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
@@ -163,6 +181,26 @@
           </button>
           <button
             type="button"
+            id="mobile-evening-mode-toggle"
+            data-evening-toggle="true"
+            aria-pressed="false"
+            aria-label="تفعيل الوضع المسائي الهادئ"
+            class="w-full min-h-[46px] flex items-center justify-between gap-3 px-3.5 rounded-xl border border-charcoal/15 bg-white text-sm font-medium text-charcoal transition-colors"
+          >
+            <span class="flex items-center gap-2">
+              <svg class="evening-icon-moon w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <svg class="evening-icon-sun hidden w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <span>الوضع المسائي الهادئ</span>
+            </span>
+            <span class="evening-status-label text-xs font-semibold text-charcoal/60">إيقاف</span>
+          </button>
+          <button
+            type="button"
             id="mobile-reading-comfort-toggle"
             data-reading-toggle="true"
             role="switch"
@@ -217,6 +255,34 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <!-- Hero Editorial Text -->
             <div class="lg:col-span-7 flex flex-col justify-center">
+              <!-- Compact Mobile First-Screen Identity Strip (Phones/Tablets only, Desktop keeps right card) -->
+              <div class="lg:hidden flex items-center gap-3.5 pb-4 mb-4 border-b border-bronze/20">
+                <div class="w-14 h-14 rounded-full bg-white p-0.5 border border-bronze/35 overflow-hidden shrink-0 flex items-center justify-center shadow-sm">
+                  <picture class="w-full h-full flex items-center justify-center">
+                    <source srcset="./assets/aistudio/noura_pic_profile_616a1ba1.webp" type="image/webp" />
+                    <img
+                      src="./assets/aistudio/noura_pic_profile_616a1ba1.png"
+                      alt="د. نورة النعيمي"
+                      width="56"
+                      height="56"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      data-img-fallback="next"
+                      class="w-full h-full object-cover object-top scale-[1.08] rounded-full"
+                    />
+                  </picture>
+                  <span class="hidden w-full h-full rounded-full bg-navy text-sand font-display font-bold text-xs flex items-center justify-center">N</span>
+                </div>
+                <div class="min-w-0">
+                  <p id="hero-mobile-portrait-name" class="font-display font-bold text-base text-charcoal truncate">
+                    د. نورة النعيمي
+                  </p>
+                  <p class="text-xs font-medium text-botanical mt-0.5 truncate">
+                    لايف كوتش · مستشار أسري ومدرب دولي معتمد
+                  </p>
+                </div>
+              </div>
+
               <p id="hero-tagline" class="text-xs sm:text-sm font-semibold text-botanical tracking-wide mb-3 sm:mb-4">
                 لايف كوتش · مستشار أسري ومرشد مهارات حياتية · متحدثة تحفيزية
               </p>
@@ -438,7 +504,7 @@
       <!-- ==================== 5. COURSES & WORKSHOPS SHOWCASE ==================== -->
       <section id="programs" class="py-12 sm:py-16 lg:py-20 bg-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9 sm:mb-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7 sm:mb-12">
             <div class="max-w-2xl">
               <p class="text-xs sm:text-sm font-semibold text-bronze mb-2">التدريب والتطوير الشخصي</p>
               <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-charcoal text-balance">
@@ -447,6 +513,16 @@
               <p class="text-charcoal/75 text-base mt-3 leading-relaxed">
                 برامج تطبيقية صُممت بعناية لتمنحك أدوات عملية للتعامل مع ضغوط الحياة، ترسيخ الذكاء العاطفي، وتطوير التواصل الأسري.
               </p>
+            </div>
+            <div class="flex md:hidden items-center justify-between gap-3">
+              <span id="programs-swipe-hint" class="text-xs text-charcoal/65 font-medium">اسحب أفقياً لتصفح البرامج ←</span>
+              <button
+                type="button"
+                id="programs-layout-toggle"
+                class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-navy hover:border-bronze transition-colors whitespace-nowrap"
+              >
+                عرض الكل كقائمة
+              </button>
             </div>
             <div class="hidden md:block w-52 aspect-[4/3] rounded-xl overflow-hidden border border-charcoal/10 bg-white p-1.5 shrink-0">
               <picture class="w-full h-full block">
@@ -466,11 +542,22 @@
             </div>
           </div>
 
-          <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div
+            id="programs-grid"
+            class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:snap-none md:pb-0 md:mx-0 md:px-0"
+          >
             <!-- Dynamically rendered from coachState.courses -->
           </div>
         </div>
       </section>
+
+      <div class="bg-sand py-1" aria-hidden="true">
+        <div class="botanical-divider">
+          <svg class="w-3.5 h-3.5 text-bronze/75 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+          </svg>
+        </div>
+      </div>
 
       <!-- ==================== 5B. FREQUENTLY ASKED QUESTIONS (FAQ) ==================== -->
       <section id="faq" class="py-12 sm:py-16 lg:py-20 bg-white/80 border-t border-charcoal/10">
@@ -905,25 +992,73 @@
       <!-- ==================== 7. CREDENTIALS & CERTIFICATES ==================== -->
       <section id="certificates" class="py-12 sm:py-16 lg:py-20 bg-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl mb-9 sm:mb-12">
-            <p class="text-xs sm:text-sm font-semibold text-bronze mb-2">التأهيل الأكاديمي والمهني</p>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-charcoal text-balance">
-              الشهادات والاعتمادات الدولية
-            </h2>
-            <p class="text-charcoal/75 text-base mt-3 leading-relaxed">
-              مسيرة متواصلة من التعلّم التخصصي والاعتمادات التدريبية الدولية في الإرشاد الأسري، الصحة النفسية، وتدريب المدربين.
-            </p>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7 sm:mb-12">
+            <div class="max-w-2xl">
+              <p class="text-xs sm:text-sm font-semibold text-bronze mb-2">التأهيل الأكاديمي والمهني</p>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-charcoal text-balance">
+                الشهادات والاعتمادات الدولية
+              </h2>
+              <p class="text-charcoal/75 text-base mt-3 leading-relaxed">
+                مسيرة متواصلة من التعلّم التخصصي والاعتمادات التدريبية الدولية في الإرشاد الأسري، الصحة النفسية، وتدريب المدربين.
+              </p>
+            </div>
+            <div class="flex md:hidden items-center justify-between gap-3">
+              <span id="certificates-swipe-hint" class="text-xs text-charcoal/65 font-medium">اسحب أفقياً لاستعراض الاعتمادات ←</span>
+              <button
+                type="button"
+                id="certificates-layout-toggle"
+                class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-navy hover:border-bronze transition-colors whitespace-nowrap"
+              >
+                عرض الكل كقائمة
+              </button>
+            </div>
           </div>
 
-          <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div
+            id="certificates-grid"
+            class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:snap-none md:pb-0 md:mx-0 md:px-0"
+          >
             <!-- Populated from coachState.certificates -->
           </div>
         </div>
       </section>
 
+      <div class="bg-sand py-1" aria-hidden="true">
+        <div class="botanical-divider">
+          <svg class="w-3.5 h-3.5 text-bronze/75 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+          </svg>
+        </div>
+      </div>
+
       <!-- ==================== 8. PRIVATE SESSION BOOKING & WHATSAPP (DEEP NAVY) ==================== -->
       <section id="booking" class="py-12 sm:py-16 lg:py-20 bg-navy text-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- 3-Step Session Journey Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-9 sm:mb-12">
+            <div class="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-bronze/20 text-bronze font-display font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">٠١</span>
+              <div>
+                <p class="font-display font-bold text-sm text-white">اختر المسار المناسب</p>
+                <p class="text-xs text-sand/75 mt-0.5 leading-relaxed">جلسة كوتشينج فردية، كورس تطبيقي، أو فعالية من التقويم.</p>
+              </div>
+            </div>
+            <div class="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-bronze/20 text-bronze font-display font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">٠٢</span>
+              <div>
+                <p class="font-display font-bold text-sm text-white">حدّد التوقيت والآلية</p>
+                <p class="text-xs text-sand/75 mt-0.5 leading-relaxed">تاريخ مرن وفترة تناسب جدولك سواء حضورياً أو أونلاين.</p>
+              </div>
+            </div>
+            <div class="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3.5 flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-bronze/20 text-bronze font-display font-bold text-xs flex items-center justify-center shrink-0 tabular-nums">٠٣</span>
+              <div>
+                <p class="font-display font-bold text-sm text-white">تأكيد سريع وخصوصية</p>
+                <p class="text-xs text-sand/75 mt-0.5 leading-relaxed">ملخص فوري جاهز للإرسال عبر واتساب دون التزام مالي مسبق.</p>
+              </div>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
             <!-- Left/Start Context Column -->
             <div class="lg:col-span-5 space-y-6">
@@ -1024,6 +1159,20 @@
                     <label for="booking-type" class="block text-xs font-semibold text-charcoal mb-1.5">
                       نوع الجلسة / التخصص أو البرنامج <span class="text-bronze">*</span>
                     </label>
+                    <div id="booking-intent-tabs" role="group" aria-label="تصفية خيارات الحجز" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-1.5 mb-2 pb-0.5">
+                      <button type="button" data-booking-intent="all" class="booking-intent-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors">
+                        الكل
+                      </button>
+                      <button type="button" data-booking-intent="individual" class="booking-intent-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 whitespace-nowrap shrink-0 transition-colors">
+                        جلسات فردية
+                      </button>
+                      <button type="button" data-booking-intent="courses" class="booking-intent-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 whitespace-nowrap shrink-0 transition-colors">
+                        كورسات وورش
+                      </button>
+                      <button type="button" data-booking-intent="events" class="booking-intent-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 whitespace-nowrap shrink-0 transition-colors">
+                        مواعيد التقويم
+                      </button>
+                    </div>
                     <select
                       id="booking-type"
                       name="sessionType"
@@ -1081,13 +1230,20 @@
 
                   <p id="booking-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"></p>
 
-                  <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <div class="pt-2 space-y-2.5">
                     <button
                       type="submit"
                       class="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
                     >
                       تأكيد طلب الحجز
                     </button>
+                    <p class="flex items-center gap-1.5 text-xs text-charcoal/65 leading-relaxed">
+                      <svg class="w-3.5 h-3.5 text-botanical shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                      <span>خصوصية وسرية تامة · إرسال الطلب مجاني ولا يترتب عليه أي التزام مالي مسبق.</span>
+                    </p>
                   </div>
                 </form>
 
@@ -1146,7 +1302,7 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-charcoal/10">
           <div class="md:col-span-5 space-y-3">
             <div class="flex items-center gap-3">
-              <span class="w-11 h-11 rounded-full overflow-hidden border border-bronze/30 bg-[#F7F7F7] flex items-center justify-center shrink-0">
+              <span class="w-11 h-11 rounded-full overflow-hidden border border-bronze/35 bg-[#F7F7F7] flex items-center justify-center shrink-0">
                 <picture class="w-full h-full flex items-center justify-center">
                   <source srcset="./assets/aistudio/logo_7527b24b.webp" type="image/webp" />
                   <img
@@ -1158,7 +1314,7 @@
                     decoding="async"
                     referrerpolicy="no-referrer"
                     data-img-fallback="next"
-                    class="w-full h-full object-cover scale-[1.14]"
+                    class="w-full h-full object-cover scale-[1.03]"
                   />
                 </picture>
                 <span class="hidden w-full h-full bg-navy text-sand font-display font-bold text-sm flex items-center justify-center">N</span>
@@ -1172,7 +1328,7 @@
               type="button"
               id="pwa-install-footer-btn"
               data-pwa-install="true"
-              class="hidden min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-bronze/35 bg-white hover:border-bronze text-bronze text-xs sm:text-sm font-semibold transition-colors"
+              class="hidden w-fit min-h-[42px] flex items-center gap-2 px-4 py-2 rounded-lg border border-bronze/35 bg-white hover:border-bronze text-bronze text-xs sm:text-sm font-semibold transition-colors"
             >
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1309,37 +1465,6 @@
           </span>
           <span>واتساب</span>
         </a>
-        <a
-          id="site-share-tg"
-          href="https://t.me/share/url"
-          target="_blank"
-          rel="noopener noreferrer"
-          role="menuitem"
-          class="group min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
-        >
-          <span class="w-8 h-8 rounded-xl bg-navy/10 text-navy group-hover:bg-navy group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m22 2-7 20-4-9-9-4Z" />
-              <path d="M22 2 11 13" />
-            </svg>
-          </span>
-          <span>تيليجرام</span>
-        </a>
-        <a
-          id="site-share-x"
-          href="https://twitter.com/intent/tweet"
-          target="_blank"
-          rel="noopener noreferrer"
-          role="menuitem"
-          class="group min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
-        >
-          <span class="w-8 h-8 rounded-xl bg-charcoal/10 text-charcoal group-hover:bg-charcoal group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-          </span>
-          <span>منصة X (تويتر)</span>
-        </a>
         <button
           type="button"
           id="site-share-copy"
@@ -1421,6 +1546,40 @@
         >
           حسناً، فهمت
         </button>
+      </div>
+    </div>
+
+    <!-- Certificate Image Lightbox Modal -->
+    <div
+      id="cert-preview-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cert-preview-title"
+      class="hidden fixed inset-0 z-50 bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div class="w-full max-w-2xl rounded-2xl bg-white border border-charcoal/10 overflow-hidden shadow-2xl">
+        <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-charcoal/10">
+          <div class="min-w-0">
+            <h3 id="cert-preview-title" class="font-display font-bold text-base text-charcoal truncate"></h3>
+            <p id="cert-preview-issuer" class="text-xs text-botanical mt-0.5 truncate"></p>
+          </div>
+          <button
+            type="button"
+            id="cert-preview-close"
+            aria-label="إغلاق معاينة الشهادة"
+            class="w-10 h-10 rounded-lg border border-charcoal/15 bg-sand text-charcoal hover:border-bronze flex items-center justify-center shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="bg-sand p-3 sm:p-5 flex flex-col items-center justify-center max-h-[75vh] overflow-auto">
+          <img id="cert-preview-img" src="" alt="" class="max-w-full max-h-[65vh] rounded-xl object-contain shadow-sm" />
+          <p id="cert-preview-error" class="hidden text-xs sm:text-sm text-charcoal/75 text-center py-6 px-4">
+            تعذر تحميل صورة الشهادة من الرابط المحدد.
+          </p>
+        </div>
       </div>
     </div>
 
@@ -1811,8 +1970,11 @@
         }
 
         function updateBodyScrollLock() {
-          const adminOpen = !document.getElementById('admin-modal')?.classList.contains('hidden');
-          document.body.style.overflow = adminOpen ? 'hidden' : '';
+          const anyModalOpen = ['admin-modal', 'cert-preview-modal', 'ios-pwa-guide-modal'].some((id) => {
+            const el = document.getElementById(id);
+            return Boolean(el && !el.classList.contains('hidden'));
+          });
+          document.body.style.overflow = anyModalOpen ? 'hidden' : '';
         }
 
         function readLocalState() {
@@ -2245,7 +2407,12 @@
             events: (() => {
               const courseIds = new Set(
                 (Array.isArray(parsed?.courses) ? parsed.courses : fallback.courses)
-                  .map((cr) => sanitizeText(cr?.id, 40))
+                  .map((cr) => {
+                    const title = sanitizeText(cr?.title, 160);
+                    const description = sanitizeText(cr?.description, 450);
+                    const id = sanitizeText(cr?.id, 40);
+                    return title && description && id ? id : '';
+                  })
                   .filter(Boolean)
               );
               return Array.isArray(parsed?.events)
@@ -2346,6 +2513,9 @@
           calFilter: 'الكل',
           selectedDate: '2026-11-30',
           selectedEventId: 'evt_1',
+          bookingIntent: 'all',
+          programsExpanded: false,
+          certsExpanded: false,
           adminOpen: false,
           adminTab: 'profile',
           editingCertId: null,
@@ -2532,7 +2702,11 @@
         }
 
         function getDefaultBookingDate() {
-          return '2026-12-02';
+          const target = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
+          const y = target.getFullYear();
+          const m = String(target.getMonth() + 1).padStart(2, '0');
+          const d = String(target.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
         }
 
         function getSharePageUrl(anchor) {
@@ -2558,12 +2732,6 @@
 
           return {
             whatsapp: `https://wa.me/?text=${encodeURIComponent(fullMessage)}`,
-            telegram: pageUrl
-              ? `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(shareText)}`
-              : `https://t.me/share/url?text=${encodeURIComponent(shareText)}`,
-            twitter: pageUrl
-              ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`
-              : `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`,
           };
         }
 
@@ -2588,33 +2756,6 @@
               </svg>
               ${compact ? '' : '<span>واتساب</span>'}
             </a>
-            <a
-              href="${escapeHtml(urls.telegram)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="مشاركة ${escapeHtml(course.title)} عبر تيليجرام"
-              title="مشاركة عبر تيليجرام"
-              class="${btnClass}"
-            >
-              <svg class="w-4 h-4 text-navy shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m22 2-7 20-4-9-9-4Z" />
-                <path d="M22 2 11 13" />
-              </svg>
-              ${compact ? '' : '<span>تيليجرام</span>'}
-            </a>
-            <a
-              href="${escapeHtml(urls.twitter)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="مشاركة ${escapeHtml(course.title)} عبر تويتر"
-              title="مشاركة عبر منصة X"
-              class="${btnClass}"
-            >
-              <svg class="w-3.5 h-3.5 text-charcoal shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-              ${compact ? '' : '<span>تويتر</span>'}
-            </a>
           `;
         }
 
@@ -2626,26 +2767,7 @@
           const fullMsg = siteUrl ? `${siteText}\n${siteUrl}` : siteText;
 
           const waEl = document.getElementById('site-share-wa');
-          const tgEl = document.getElementById('site-share-tg');
-          const xEl = document.getElementById('site-share-x');
-
           if (waEl) waEl.setAttribute('href', `https://wa.me/?text=${encodeURIComponent(fullMsg)}`);
-          if (tgEl) {
-            tgEl.setAttribute(
-              'href',
-              siteUrl
-                ? `https://t.me/share/url?url=${encodeURIComponent(siteUrl)}&text=${encodeURIComponent(siteText)}`
-                : `https://t.me/share/url?text=${encodeURIComponent(siteText)}`
-            );
-          }
-          if (xEl) {
-            xEl.setAttribute(
-              'href',
-              siteUrl
-                ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(siteText)}&url=${encodeURIComponent(siteUrl)}`
-                : `https://twitter.com/intent/tweet?text=${encodeURIComponent(siteText)}`
-            );
-          }
         }
 
         // ---------- Render Public Page Sections ----------
@@ -2656,6 +2778,7 @@
           const heroHeadline = document.getElementById('hero-headline');
           const heroSub = document.getElementById('hero-subheadline');
           const heroPortraitName = document.getElementById('hero-portrait-name');
+          const heroMobilePortraitName = document.getElementById('hero-mobile-portrait-name');
           const footerBrand = document.getElementById('footer-brand-name');
           const bioContainer = document.getElementById('coach-bio-container');
           const skillsList = document.getElementById('skills-list');
@@ -2665,6 +2788,7 @@
           if (heroHeadline) heroHeadline.textContent = p.heroHeadline;
           if (heroSub) heroSub.textContent = p.heroSubheadline;
           if (heroPortraitName) heroPortraitName.textContent = p.name;
+          if (heroMobilePortraitName) heroMobilePortraitName.textContent = p.name;
           if (footerBrand) footerBrand.textContent = p.name;
 
           if (bioContainer) {
@@ -2807,6 +2931,9 @@
 
           const showWa = isWhatsappPublicEnabled();
           const coachName = coachState.profile?.name || 'د. نورة النعيمي';
+          const cardWidthCls = uiState.programsExpanded
+            ? 'w-full'
+            : 'shrink-0 w-[85vw] max-w-[330px] snap-center md:w-auto md:max-w-none';
 
           grid.innerHTML = coachState.courses
             .map((course) => {
@@ -2818,7 +2945,7 @@
               const waHref = buildWhatsAppUrl(waMsg);
               const isExternal = course.registrationUrl && course.registrationUrl !== '#booking';
               return `
-                <article class="bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-colors hover:border-bronze/50">
+                <article class="${cardWidthCls} bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-colors hover:border-bronze/50">
                   <div>
                     <div class="flex items-center gap-2 text-xs text-botanical font-medium mb-3">
                       <span>${escapeHtml(course.type)}</span>
@@ -2861,7 +2988,7 @@
                     ${
                       showWa
                         ? `<a
-                            href="${waHref}"
+                            href="${escapeHtml(waHref)}"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs sm:text-sm font-semibold text-charcoal hover:border-botanical hover:text-botanical transition-colors whitespace-nowrap"
@@ -3043,7 +3170,7 @@
                   ${
                     showWa
                       ? `<a
-                          href="${buildWhatsAppUrl(waText)}"
+                          href="${escapeHtml(buildWhatsAppUrl(waText))}"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-botanical hover:bg-sage text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
@@ -3085,14 +3212,24 @@
             return;
           }
 
+          const cardWidthCls = uiState.certsExpanded
+            ? 'w-full'
+            : 'shrink-0 w-[85vw] max-w-[330px] snap-center md:w-auto md:max-w-none';
+
           grid.innerHTML = coachState.certificates
             .map((cert, idx) => {
               const delayMs = (idx % 3) * 95;
+              const safeImg = sanitizeUrl(cert.imageUrl || '');
               return `
-                <article class="reveal-card is-entering bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-all duration-300 hover:border-bronze/55 hover:-translate-y-1 hover:shadow-md" style="--card-delay: ${delayMs}ms;">
+                <article class="reveal-card is-entering ${cardWidthCls} bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-all duration-300 hover:border-bronze/55 hover:-translate-y-1 hover:shadow-md" style="--card-delay: ${delayMs}ms;">
                   <div>
-                    <div class="flex items-center justify-between gap-3 text-xs text-botanical font-medium mb-3">
-                      <span class="truncate">${escapeHtml(cert.issuer)}</span>
+                    <div class="flex items-center justify-between gap-2.5 text-xs text-botanical font-medium mb-3">
+                      <span class="inline-flex items-center gap-1.5 min-w-0">
+                        <svg class="w-3.5 h-3.5 text-bronze shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                        </svg>
+                        <span class="truncate">${escapeHtml(cert.issuer)}</span>
+                      </span>
                       <span class="tabular-nums text-charcoal/60 shrink-0">${escapeHtml(cert.year)}</span>
                     </div>
                     <h3 class="font-display font-bold text-lg text-charcoal mb-2 leading-snug">
@@ -3102,6 +3239,19 @@
                       ${escapeHtml(cert.description)}
                     </p>
                   </div>
+                  ${
+                    safeImg
+                      ? `<div class="mt-4 pt-3 border-t border-charcoal/10">
+                          <button type="button" data-preview-cert="${escapeHtml(cert.id)}" class="cert-preview-btn min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-bronze hover:text-bronze-hover transition-colors">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                              <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <span>معاينة الشهادة</span>
+                          </button>
+                        </div>`
+                      : ''
+                  }
                 </article>
               `;
             })
@@ -3110,10 +3260,21 @@
           observeRevealCards(grid);
         }
 
+        function syncBookingIntentTabsUI() {
+          document.querySelectorAll('.booking-intent-btn').forEach((btn) => {
+            const active = (btn.getAttribute('data-booking-intent') || 'all') === uiState.bookingIntent;
+            btn.className = active
+              ? 'booking-intent-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors'
+              : 'booking-intent-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 whitespace-nowrap shrink-0 transition-colors';
+          });
+        }
+
         function renderBookingSelectOptions() {
           const select = document.getElementById('booking-type');
           if (!select) return;
           const prevVal = select.value;
+          const intent = uiState.bookingIntent || 'all';
+          syncBookingIntentTabsUI();
 
           const individualOptions = [
             'جلسة كوتشينج فردية (توازن ووضوح)',
@@ -3122,16 +3283,17 @@
           ];
 
           const sortedEvents = [...(coachState.events || [])].sort((a, b) => a.date.localeCompare(b.date));
+          const htmlParts = [];
 
-          const htmlParts = [
-            `<optgroup label="الجلسات الفردية والمحاور التخصصية">
+          if (intent === 'all' || intent === 'individual') {
+            htmlParts.push(`<optgroup label="الجلسات الفردية والمحاور التخصصية">
               ${individualOptions
                 .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
                 .join('')}
-            </optgroup>`,
-          ];
+            </optgroup>`);
+          }
 
-          if (coachState.courses.length) {
+          if ((intent === 'all' || intent === 'courses') && coachState.courses.length) {
             htmlParts.push(`
               <optgroup label="الكورسات وورش العمل والبرامج">
                 ${coachState.courses
@@ -3147,7 +3309,7 @@
             `);
           }
 
-          if (sortedEvents.length) {
+          if ((intent === 'all' || intent === 'events') && sortedEvents.length) {
             htmlParts.push(`
               <optgroup label="المواعيد والفعاليات المجدولة في التقويم">
                 ${sortedEvents
@@ -3158,6 +3320,14 @@
                   .join('')}
               </optgroup>
             `);
+          }
+
+          if (!htmlParts.length) {
+            htmlParts.push(
+              `<optgroup label="الجلسات الفردية">${individualOptions
+                .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+                .join('')}</optgroup>`
+            );
           }
 
           select.innerHTML = htmlParts.join('');
@@ -3897,6 +4067,11 @@
           if (bookingConfirm) bookingConfirm.classList.add('hidden');
           if (bookingErr) bookingErr.classList.add('hidden');
 
+          if (uiState.bookingIntent !== 'all') {
+            uiState.bookingIntent = 'all';
+            renderBookingSelectOptions();
+          }
+
           let resolvedDate = preferredDate && /^\d{4}-\d{2}-\d{2}$/.test(preferredDate) ? preferredDate : '';
           let resolvedTime = preferredTime || '';
 
@@ -3916,9 +4091,11 @@
                 resolvedTime = matchedOpt.dataset.eventTime;
               }
             } else {
+              typeSelect.querySelectorAll('option[data-dynamic-subject="true"]').forEach((o) => o.remove());
               const newOpt = document.createElement('option');
               newOpt.value = subject;
               newOpt.textContent = subject;
+              newOpt.setAttribute('data-dynamic-subject', 'true');
               typeSelect.prepend(newOpt);
               typeSelect.value = subject;
             }
@@ -4091,9 +4268,17 @@
           });
 
           document.getElementById('cal-today-btn')?.addEventListener('click', () => {
-            uiState.calYear = 2026;
-            uiState.calMonth = 10;
-            uiState.selectedDate = '2026-11-30';
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = now.getMonth();
+            const todayStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            uiState.calYear = y;
+            uiState.calMonth = m;
+            uiState.selectedDate = todayStr;
+            const todayEvent = coachState.events.find(
+              (ev) => ev.date === todayStr && matchesCalendarFilter(ev.type, uiState.calFilter)
+            );
+            uiState.selectedEventId = todayEvent ? todayEvent.id : null;
             renderCalendar();
           });
 
@@ -4172,6 +4357,90 @@
               const date = bookBtn.getAttribute('data-book-date') || '';
               const time = bookBtn.getAttribute('data-book-time') || '';
               prefillBooking(subject, date, time);
+            }
+          });
+
+          // Booking Intent Filter Tabs & Bi-directional Schedule Sync
+          const bookingIntentTabs = document.getElementById('booking-intent-tabs');
+          bookingIntentTabs?.addEventListener('click', (e) => {
+            const btn = e.target.closest('.booking-intent-btn');
+            if (!btn) return;
+            uiState.bookingIntent = btn.getAttribute('data-booking-intent') || 'all';
+            renderBookingSelectOptions();
+            bookingTypeSelect?.dispatchEvent(new Event('change'));
+          });
+
+          // Mobile Horizontal Snap vs Vertical List View Toggles (Programs & Certificates)
+          const programsLayoutToggle = document.getElementById('programs-layout-toggle');
+          const programsGridEl = document.getElementById('programs-grid');
+          const programsHintEl = document.getElementById('programs-swipe-hint');
+          programsLayoutToggle?.addEventListener('click', () => {
+            uiState.programsExpanded = !uiState.programsExpanded;
+            if (programsGridEl) {
+              programsGridEl.className = uiState.programsExpanded
+                ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-6'
+                : 'flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:snap-none md:pb-0 md:mx-0 md:px-0';
+            }
+            programsLayoutToggle.textContent = uiState.programsExpanded ? 'عرض بسحب أفقي' : 'عرض الكل كقائمة';
+            if (programsHintEl) programsHintEl.classList.toggle('hidden', uiState.programsExpanded);
+            renderPrograms();
+          });
+
+          const certsLayoutToggle = document.getElementById('certificates-layout-toggle');
+          const certsGridEl = document.getElementById('certificates-grid');
+          const certsHintEl = document.getElementById('certificates-swipe-hint');
+          certsLayoutToggle?.addEventListener('click', () => {
+            uiState.certsExpanded = !uiState.certsExpanded;
+            if (certsGridEl) {
+              certsGridEl.className = uiState.certsExpanded
+                ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-6'
+                : 'flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:snap-none md:pb-0 md:mx-0 md:px-0';
+            }
+            certsLayoutToggle.textContent = uiState.certsExpanded ? 'عرض بسحب أفقي' : 'عرض الكل كقائمة';
+            if (certsHintEl) certsHintEl.classList.toggle('hidden', uiState.certsExpanded);
+            renderCertificates();
+          });
+
+          // Certificate Image Lightbox Modal
+          const certModal = document.getElementById('cert-preview-modal');
+          const certModalClose = document.getElementById('cert-preview-close');
+          const certModalTitle = document.getElementById('cert-preview-title');
+          const certModalIssuer = document.getElementById('cert-preview-issuer');
+          const certModalImg = document.getElementById('cert-preview-img');
+          const certModalErr = document.getElementById('cert-preview-error');
+          certModalImg?.addEventListener('error', () => {
+            certModalImg.classList.add('hidden');
+            certModalErr?.classList.remove('hidden');
+          });
+          document.getElementById('certificates-grid')?.addEventListener('click', (e) => {
+            const btn = e.target.closest('.cert-preview-btn');
+            if (!btn || !certModal) return;
+            const certId = btn.getAttribute('data-preview-cert');
+            const cert = coachState.certificates.find((c) => c.id === certId);
+            const safeUrl = sanitizeUrl(cert?.imageUrl || '');
+            if (!cert || !safeUrl) return;
+            if (certModalTitle) certModalTitle.textContent = cert.title;
+            if (certModalIssuer) certModalIssuer.textContent = `${cert.issuer} · ${cert.year}`;
+            if (certModalErr) certModalErr.classList.add('hidden');
+            if (certModalImg) {
+              certModalImg.classList.remove('hidden');
+              certModalImg.src = safeUrl;
+              certModalImg.alt = cert.title;
+            }
+            certModal.classList.remove('hidden');
+            updateBodyScrollLock();
+          });
+          const closeCertModal = () => {
+            certModal?.classList.add('hidden');
+            updateBodyScrollLock();
+          };
+          certModalClose?.addEventListener('click', closeCertModal);
+          certModal?.addEventListener('click', (e) => {
+            if (e.target === certModal) closeCertModal();
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && certModal && !certModal.classList.contains('hidden')) {
+              closeCertModal();
             }
           });
 
@@ -4293,6 +4562,7 @@
           });
 
           document.getElementById('booking-reset-btn')?.addEventListener('click', () => {
+            bookingTypeSelect?.querySelectorAll('option[data-dynamic-subject="true"]').forEach((o) => o.remove());
             bookingForm.reset();
             if (bookingDateEl) bookingDateEl.value = getDefaultBookingDate();
             lastBookingSummaryText = '';
@@ -5306,8 +5576,8 @@
               filterBtns.forEach((b) => {
                 const active = b === btn;
                 b.className = active
-                  ? 'faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white transition-colors whitespace-nowrap'
-                  : 'faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap';
+                  ? 'faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white transition-colors whitespace-nowrap shrink-0'
+                  : 'faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0';
               });
 
               let firstVisible = null;
@@ -5418,19 +5688,22 @@
               }
               if (isIOS && iosGuideModal) {
                 iosGuideModal.classList.remove('hidden');
+                updateBodyScrollLock();
               }
             });
           });
 
-          iosGuideClose?.addEventListener('click', () => {
+          const closeIosGuide = () => {
             iosGuideModal?.classList.add('hidden');
-          });
+            updateBodyScrollLock();
+          };
+          iosGuideClose?.addEventListener('click', closeIosGuide);
           iosGuideModal?.addEventListener('click', (e) => {
-            if (e.target === iosGuideModal) iosGuideModal.classList.add('hidden');
+            if (e.target === iosGuideModal) closeIosGuide();
           });
           document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && iosGuideModal && !iosGuideModal.classList.contains('hidden')) {
-              iosGuideModal.classList.add('hidden');
+              closeIosGuide();
             }
           });
 
@@ -5451,15 +5724,64 @@
           syncOfflineStatus(false);
         }
 
+        // ---------- Warm Evening Mode Toggle (الوضع المسائي الهادئ) ----------
+        function initEveningModeToggle() {
+          const STORAGE_KEY_EVENING = 'noura_evening_mode_v1';
+          const toggles = Array.from(document.querySelectorAll('[data-evening-toggle="true"]'));
+          const themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (!toggles.length) return;
+
+          const applyState = (enabled, announce) => {
+            document.documentElement.classList.toggle('evening-mode', enabled);
+            if (themeMeta) {
+              themeMeta.setAttribute('content', enabled ? '#0F1722' : '#FAF7F2');
+            }
+            toggles.forEach((btn) => {
+              btn.setAttribute('aria-pressed', String(enabled));
+              const label = enabled ? 'العودة إلى الإضاءة النهارية الدافئة' : 'تفعيل الوضع المسائي الهادئ';
+              btn.setAttribute('aria-label', label);
+              btn.setAttribute('title', label);
+              btn.querySelectorAll('.evening-icon-moon').forEach((el) => el.classList.toggle('hidden', enabled));
+              btn.querySelectorAll('.evening-icon-sun').forEach((el) => el.classList.toggle('hidden', !enabled));
+              const statusEl = btn.querySelector('.evening-status-label');
+              if (statusEl) statusEl.textContent = enabled ? 'مفعّل' : 'إيقاف';
+            });
+            try {
+              localStorage.setItem(STORAGE_KEY_EVENING, enabled ? '1' : '0');
+            } catch {
+              // Ignore storage quota or private-mode restriction
+            }
+            if (announce) {
+              showToast(enabled ? 'تم تفعيل الوضع المسائي الهادئ لراحة العين' : 'تمت استعادة الإضاءة النهارية الدافئة');
+            }
+          };
+
+          let savedEnabled = false;
+          try {
+            savedEnabled = localStorage.getItem(STORAGE_KEY_EVENING) === '1';
+          } catch {
+            savedEnabled = false;
+          }
+          applyState(savedEnabled, false);
+
+          toggles.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const nextState = !document.documentElement.classList.contains('evening-mode');
+              applyState(nextState, true);
+            });
+          });
+        }
+
         // ---------- Initialize Application ----------
         document.addEventListener('DOMContentLoaded', () => {
           const bookingDateInput = document.getElementById('booking-date');
-          if (bookingDateInput) bookingDateInput.value = '2026-12-02';
+          if (bookingDateInput) bookingDateInput.value = getDefaultBookingDate();
 
           renderAllPublic();
           bindEvents();
           initFaqAccordion();
           initReadingComfortToggle();
+          initEveningModeToggle();
           initScrollReveal();
           initScrollProgress();
           initPWAInstallAndOffline();
