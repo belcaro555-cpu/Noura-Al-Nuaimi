@@ -52,6 +52,7 @@ interface CalendarEvent {
   time: string;
   mode: string;
   notes: string;
+  courseId: string;
 }
 
 interface SocialLink {
@@ -393,6 +394,7 @@ function createDefaultState(): CoachState {
         time: '5:30 مساءً - 8:00 مساءً',
         mode: 'حضوري',
         notes: 'ورشة تفاعلية تتضمن تمارين كتابية لترتيب دائرة الحياة وصناعة خطة شهرية هادئة.',
+        courseId: '',
       },
       {
         id: 'evt_2',
@@ -402,6 +404,7 @@ function createDefaultState(): CoachState {
         time: '6:00 مساءً - 8:00 مساءً',
         mode: 'أونلاين',
         notes: 'اللقاء الافتتاحي للدفعة الجديدة عبر بث تفاعلي مباشر مع تطبيقات أسبوعية.',
+        courseId: 'crs_3',
       },
       {
         id: 'evt_3',
@@ -411,6 +414,7 @@ function createDefaultState(): CoachState {
         time: '7:00 مساءً - 9:00 مساءً',
         mode: 'حضوري',
         notes: 'لقاء ملهم مفتوح للحوار حول تجاوز الضغوط اليومية وبناء السلام الداخلي.',
+        courseId: '',
       },
       {
         id: 'evt_4',
@@ -420,6 +424,7 @@ function createDefaultState(): CoachState {
         time: '11:00 صباحاً - 1:00 ظهراً',
         mode: 'أونلاين',
         notes: 'مراجعة هادئة لإنجازات العام وصياغة أهداف متوازنة للعام المقبل بعيداً عن المثالية المرهقة.',
+        courseId: '',
       },
       {
         id: 'evt_5',
@@ -429,6 +434,7 @@ function createDefaultState(): CoachState {
         time: '5:00 مساءً - 7:30 مساءً',
         mode: 'حضوري',
         notes: 'تطبيق عملي على تقنيات تغيير العادات وبناء الالتزام الذاتي.',
+        courseId: 'crs_2',
       },
     ],
   };
@@ -526,45 +532,60 @@ function normalizeState(raw: unknown): CoachState {
           })
           .filter((x): x is Certificate => x !== null)
       : fallback.certificates,
-    courses: Array.isArray(input.courses)
-      ? input.courses
+    courses: (() => {
+      const normalizedCourses = Array.isArray(input.courses)
+        ? input.courses
+            .map((item) => {
+              const cr = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+              const title = sanitizeText(cr.title, 160);
+              const description = sanitizeText(cr.description, 450);
+              if (!title || !description) return null;
+              return {
+                id: sanitizeText(cr.id, 40) || `crs_${crypto.randomBytes(4).toString('hex')}`,
+                title,
+                type: sanitizeText(cr.type, 40) || 'كورس',
+                duration: sanitizeText(cr.duration, 100),
+                description,
+                registrationUrl: sanitizeUrl(cr.registrationUrl) || '#booking',
+              };
+            })
+            .filter((x): x is Course => x !== null)
+        : fallback.courses;
+      return normalizedCourses;
+    })(),
+    events: (() => {
+      const normalizedCourseIds = new Set(
+        (Array.isArray(input.courses) ? input.courses : fallback.courses)
           .map((item) => {
             const cr = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
-            const title = sanitizeText(cr.title, 160);
-            const description = sanitizeText(cr.description, 450);
-            if (!title || !description) return null;
-            return {
-              id: sanitizeText(cr.id, 40) || `crs_${crypto.randomBytes(4).toString('hex')}`,
-              title,
-              type: sanitizeText(cr.type, 40) || 'كورس',
-              duration: sanitizeText(cr.duration, 100),
-              description,
-              registrationUrl: sanitizeUrl(cr.registrationUrl) || '#booking',
-            };
+            return sanitizeText(cr.id, 40);
           })
-          .filter((x): x is Course => x !== null)
-      : fallback.courses,
-    events: Array.isArray(input.events)
-      ? input.events
-          .map((item) => {
-            const ev = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
-            const title = sanitizeText(ev.title, 160);
-            if (!title) return null;
-            const dateStr = typeof ev.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ev.date)
-              ? ev.date
-              : '2026-12-05';
-            return {
-              id: sanitizeText(ev.id, 40) || `evt_${crypto.randomBytes(4).toString('hex')}`,
-              title,
-              type: sanitizeText(ev.type, 40) || 'ورشة',
-              date: dateStr,
-              time: sanitizeText(ev.time, 80),
-              mode: sanitizeText(ev.mode, 80) || 'أونلاين',
-              notes: sanitizeText(ev.notes, 450),
-            };
-          })
-          .filter((x): x is CalendarEvent => x !== null)
-      : fallback.events,
+          .filter(Boolean)
+      );
+      return Array.isArray(input.events)
+        ? input.events
+            .map((item) => {
+              const ev = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+              const title = sanitizeText(ev.title, 160);
+              if (!title) return null;
+              const dateStr = typeof ev.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ev.date)
+                ? ev.date
+                : '2026-12-05';
+              const rawCourseId = sanitizeText(ev.courseId, 40);
+              return {
+                id: sanitizeText(ev.id, 40) || `evt_${crypto.randomBytes(4).toString('hex')}`,
+                title,
+                type: sanitizeText(ev.type, 40) || 'ورشة',
+                date: dateStr,
+                time: sanitizeText(ev.time, 80),
+                mode: sanitizeText(ev.mode, 80) || 'أونلاين',
+                notes: sanitizeText(ev.notes, 450),
+                courseId: rawCourseId && normalizedCourseIds.has(rawCourseId) ? rawCourseId : '',
+              };
+            })
+            .filter((x): x is CalendarEvent => x !== null)
+        : fallback.events;
+    })(),
   };
 }
 

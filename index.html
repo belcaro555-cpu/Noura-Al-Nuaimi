@@ -2,13 +2,20 @@
 <html lang="ar" dir="rtl" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#FAF7F2" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="د. نورة" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>د. نورة النعيمي | لايف كوتش ومستشارة أسرية ومهارات حياتية</title>
     <meta
       name="description"
@@ -31,264 +38,9 @@
       rel="stylesheet"
     />
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              cream: '#F5EFE6',
-              sand: '#FAF7F2',
-              sage: '#6B7A5E',
-              botanical: '#556B4F',
-              bronze: '#A67C52',
-              'bronze-hover': '#8C643E',
-              navy: '#162A42',
-              charcoal: '#26221F',
-            },
-            fontFamily: {
-              display: ['Cairo', 'sans-serif'],
-              sans: ['IBM Plex Sans Arabic', 'sans-serif'],
-            },
-          },
-        },
-      };
-    </script>
-
-    <style>
-      body {
-        font-family: 'IBM Plex Sans Arabic', sans-serif;
-        background-color: #FAF7F2;
-        color: #26221F;
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
-      }
-      h1, h2, h3, h4, .font-display {
-        font-family: 'Cairo', sans-serif;
-      }
-      .tabular-nums {
-        font-variant-numeric: tabular-nums;
-      }
-      .text-balance {
-        text-wrap: balance;
-      }
-      .reveal-section {
-        opacity: 1;
-        transform: translateY(0);
-        transition:
-          opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .reveal-section .reveal-item {
-        opacity: 1;
-        transform: translateY(0);
-        transition:
-          opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
-        transition-delay: var(--reveal-delay, 0ms);
-      }
-      html.reveal-ready .reveal-section:not(.is-visible) {
-        opacity: 0;
-        transform: translateY(26px);
-      }
-      html.reveal-ready .reveal-section:not(.is-visible) .reveal-item {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      .reveal-section.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .reveal-section.is-visible .reveal-item {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      /* Card-level Translate-Y + Opacity Scroll Reveal */
-      html.reveal-ready .reveal-card:not(.is-visible) {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      html.reveal-ready .reveal-card.is-entering {
-        transition:
-          opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        transition-delay: var(--card-delay, 0ms);
-      }
-      /* Smooth FAQ Accordion Transition */
-      .faq-answer-wrap {
-        display: grid;
-        grid-template-rows: 0fr;
-        transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .faq-item[data-open="true"] .faq-answer-wrap {
-        grid-template-rows: 1fr;
-      }
-      .faq-answer-inner {
-        overflow: hidden;
-      }
-      .faq-chevron {
-        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .faq-item[data-open="true"] .faq-chevron {
-        transform: rotate(180deg);
-      }
-      /* Lucide Specialization Icon Micro-Animations */
-      .spec-icon-svg {
-        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .spec-icon-svg .spec-needle,
-      .spec-icon-svg .spec-star-main,
-      .spec-icon-svg .spec-star-sub,
-      .spec-icon-svg .spec-heart {
-        transform-box: fill-box;
-        transform-origin: center;
-        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      }
-      @keyframes specTilt {
-        0% { transform: rotate(0deg) scale(1); }
-        35% { transform: rotate(-9deg) scale(1.08); }
-        70% { transform: rotate(6deg) scale(1.06); }
-        100% { transform: rotate(0deg) scale(1.04); }
-      }
-      @keyframes specHeartPulse {
-        0%, 100% { transform: scale(1); }
-        40% { transform: scale(1.24); }
-        70% { transform: scale(0.96); }
-      }
-      @keyframes specSparkleTwinkle {
-        0%, 100% { transform: scale(1) rotate(0deg); }
-        50% { transform: scale(1.16) rotate(12deg); }
-      }
-      .group:hover .spec-anim-tilt,
-      .group:focus-within .spec-anim-tilt {
-        animation: specTilt 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      }
-      .group:hover .spec-anim-compass .spec-needle,
-      .group:focus-within .spec-anim-compass .spec-needle {
-        transform: rotate(42deg) scale(1.06);
-      }
-      .group:hover .spec-anim-sparkle .spec-star-main,
-      .group:focus-within .spec-anim-sparkle .spec-star-main {
-        animation: specSparkleTwinkle 0.65s ease-in-out forwards;
-      }
-      .group:hover .spec-anim-sparkle .spec-star-sub,
-      .group:focus-within .spec-anim-sparkle .spec-star-sub {
-        transform: scale(1.25);
-      }
-      .group:hover .spec-anim-pulse .spec-heart,
-      .group:focus-within .spec-anim-pulse .spec-heart {
-        animation: specHeartPulse 0.7s ease-in-out;
-      }
-      .group:hover .spec-anim-sun,
-      .group:focus-within .spec-anim-sun {
-        transform: rotate(45deg) scale(1.06);
-      }
-      .group:hover .spec-anim-target,
-      .group:focus-within .spec-anim-target {
-        transform: scale(1.12);
-      }
-      /* Floating Share Button Icon Swap & Rotation */
-      #floating-share-btn .share-btn-icon-open,
-      #floating-share-btn .share-btn-icon-close {
-        transition:
-          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.24s ease;
-      }
-      #floating-share-btn .share-btn-icon-open {
-        opacity: 1;
-        transform: rotate(0deg) scale(1);
-      }
-      #floating-share-btn .share-btn-icon-close {
-        opacity: 0;
-        transform: rotate(-90deg) scale(0.72);
-      }
-      #floating-share-btn[aria-expanded="true"] {
-        background-color: #A67C52;
-      }
-      #floating-share-btn[aria-expanded="true"] .share-btn-icon-open {
-        opacity: 0;
-        transform: rotate(90deg) scale(0.72);
-      }
-      #floating-share-btn[aria-expanded="true"] .share-btn-icon-close {
-        opacity: 1;
-        transform: rotate(0deg) scale(1);
-      }
-      /* Reading Comfort Mode (نمط القراءة المريح) */
-      .reading-switch-track {
-        transition: background-color 0.25s ease;
-      }
-      .reading-switch-thumb {
-        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      [data-reading-toggle="true"][aria-checked="true"] {
-        border-color: rgba(61, 107, 88, 0.45);
-        background-color: rgba(122, 154, 141, 0.14);
-        color: #3D6B58;
-      }
-      [data-reading-toggle="true"][aria-checked="true"] .reading-switch-track {
-        background-color: #3D6B58;
-      }
-      [data-reading-toggle="true"][aria-checked="true"] .reading-switch-thumb {
-        transform: translateX(-0.75rem);
-      }
-      #coach-bio-container p,
-      #hero-subheadline,
-      #about blockquote p,
-      #faq-list .faq-answer-inner p,
-      #specializations-grid article p,
-      #programs-grid article p,
-      #certificates-grid article p {
-        transition: font-size 0.25s ease, line-height 0.25s ease;
-      }
-      html.reading-comfort #coach-bio-container {
-        font-size: 1.14rem;
-        line-height: 2.08;
-      }
-      html.reading-comfort #coach-bio-container p {
-        font-size: 1.14rem;
-        line-height: 2.08;
-        margin-bottom: 1.15rem;
-      }
-      html.reading-comfort #hero-subheadline {
-        font-size: 1.18rem;
-        line-height: 2.02;
-      }
-      html.reading-comfort #about blockquote p {
-        font-size: 1.24rem;
-        line-height: 2.02;
-      }
-      html.reading-comfort #faq-list .faq-answer-inner p {
-        font-size: 1.08rem;
-        line-height: 2.05;
-      }
-      html.reading-comfort #specializations-grid article p,
-      html.reading-comfort #programs-grid article p,
-      html.reading-comfort #certificates-grid article p {
-        font-size: 1.04rem;
-        line-height: 1.98;
-      }
-      html.reading-comfort main section .leading-relaxed {
-        line-height: 2.02;
-      }
-      html.reading-comfort #skills-list li span:last-child {
-        font-size: 0.96rem;
-        line-height: 1.85;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-        html.reveal-ready .reveal-section:not(.is-visible),
-        html.reveal-ready .reveal-section:not(.is-visible) .reveal-item,
-        html.reveal-ready .reveal-card:not(.is-visible) {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-      }
-    </style>
+    <!-- Locally Bundled Tailwind CSS & PWA Registration -->
+    <link rel="stylesheet" href="/src/index.css" />
+    <script type="module" src="/src/pwa-register.ts"></script>
   </head>
   <body class="bg-sand text-charcoal selection:bg-bronze/20 selection:text-charcoal">
     <!-- ==================== 1. STICKY HEADER ==================== -->
@@ -296,25 +48,30 @@
       id="site-header"
       class="sticky top-0 z-40 bg-sand/95 backdrop-blur-md border-b border-charcoal/10"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
         <!-- Zone 1 (RTL Right): Brand Wordmark -->
         <a
           href="#top"
           id="header-brand-link"
-          class="flex items-center gap-2.5 text-charcoal hover:text-bronze transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded"
+          class="min-w-0 flex-1 lg:flex-initial flex items-center gap-2 sm:gap-2.5 text-charcoal hover:text-bronze transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze rounded"
         >
-          <span class="w-10 h-10 rounded-full overflow-hidden border border-bronze/30 bg-white flex items-center justify-center shrink-0">
-            <img
-              src="./assets/aistudio/logo_c427b18c.jpeg"
-              alt="شعار د. نورة النعيمي"
-              decoding="async"
-              referrerpolicy="no-referrer"
-              data-img-fallback="next"
-              class="w-full h-full object-cover scale-[1.28]"
-            />
+          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-bronze/30 bg-[#F7F7F7] flex items-center justify-center shrink-0">
+            <picture class="w-full h-full flex items-center justify-center">
+              <source srcset="./assets/aistudio/logo_7527b24b.webp" type="image/webp" />
+              <img
+                src="./assets/aistudio/logo_7527b24b.jpeg"
+                alt="شعار د. نورة النعيمي"
+                width="40"
+                height="40"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                data-img-fallback="next"
+                class="w-full h-full object-cover scale-[1.14]"
+              />
+            </picture>
             <span class="hidden w-full h-full bg-navy text-sand font-display font-bold text-sm flex items-center justify-center">N</span>
           </span>
-          <span class="font-display font-bold text-base sm:text-lg tracking-tight" id="header-brand-text">
+          <span class="font-display font-bold text-sm sm:text-lg tracking-tight truncate" id="header-brand-text">
             د. نورة النعيمي - لايف كوتش
           </span>
         </a>
@@ -348,7 +105,7 @@
             aria-checked="false"
             aria-label="تفعيل نمط القراءة المريح"
             title="نمط القراءة المريح"
-            class="inline-flex items-center justify-center gap-2 h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border border-charcoal/15 bg-white text-charcoal/80 hover:border-sage hover:text-botanical text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+            class="inline-flex items-center justify-center gap-2 min-w-[42px] h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border border-charcoal/15 bg-white text-charcoal/80 hover:border-sage hover:text-botanical text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
           >
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
@@ -362,7 +119,7 @@
 
           <a
             href="#booking"
-            class="inline-flex items-center justify-center px-3.5 sm:px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+            class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
           >
             احجز جلسة
           </a>
@@ -372,7 +129,7 @@
             id="mobile-menu-toggle"
             aria-label="فتح القائمة"
             aria-expanded="false"
-            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze transition-colors shrink-0"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-10 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze transition-colors shrink-0"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -382,13 +139,28 @@
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-charcoal/10 bg-sand px-4 py-4 space-y-2">
-        <a href="#specializations" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-cream">التخصصات</a>
-        <a href="#about" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-cream">نبذة والمهارات</a>
-        <a href="#programs" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-cream">الكورسات والورش</a>
-        <a href="#calendar" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-cream">التقويم التفاعلي</a>
-        <a href="#certificates" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-cream">الشهادات والاعتمادات</a>
-        <div class="pt-2 mt-2 border-t border-charcoal/10">
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-charcoal/10 bg-sand px-4 py-3 space-y-1.5 max-h-[75vh] overflow-y-auto">
+        <a href="#specializations" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">التخصصات</a>
+        <a href="#about" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">نبذة والمهارات</a>
+        <a href="#programs" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">الكورسات والورش</a>
+        <a href="#faq" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">الأسئلة الشائعة</a>
+        <a href="#calendar" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">التقويم التفاعلي</a>
+        <a href="#certificates" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">الشهادات والاعتمادات</a>
+        <a href="#booking" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-semibold text-bronze hover:bg-cream">حجز جلسة أو برنامج</a>
+        <div class="pt-2 mt-2 border-t border-charcoal/10 space-y-2">
+          <button
+            type="button"
+            id="pwa-install-drawer-btn"
+            data-pwa-install="true"
+            class="hidden w-full min-h-[46px] flex items-center justify-center gap-2 px-3.5 rounded-xl bg-bronze hover:bg-bronze-hover text-white text-sm font-semibold transition-colors"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            <span>تثبيت التطبيق على الهاتف</span>
+          </button>
           <button
             type="button"
             id="mobile-reading-comfort-toggle"
@@ -396,7 +168,7 @@
             role="switch"
             aria-checked="false"
             aria-label="تفعيل نمط القراءة المريح"
-            class="w-full flex items-center justify-between gap-3 py-2.5 px-3 rounded-lg border border-charcoal/15 bg-white text-sm font-medium text-charcoal transition-colors"
+            class="w-full min-h-[46px] flex items-center justify-between gap-3 px-3.5 rounded-xl border border-charcoal/15 bg-white text-sm font-medium text-charcoal transition-colors"
           >
             <span class="flex items-center gap-2">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -441,36 +213,36 @@
     <main id="top">
       <!-- ==================== 2. HERO SECTION ==================== -->
       <section id="hero-section" class="bg-cream/70 border-b border-charcoal/10 overflow-x-clip">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <!-- Hero Editorial Text -->
             <div class="lg:col-span-7 flex flex-col justify-center">
-              <p id="hero-tagline" class="text-xs sm:text-sm font-semibold text-botanical tracking-wide mb-4">
+              <p id="hero-tagline" class="text-xs sm:text-sm font-semibold text-botanical tracking-wide mb-3 sm:mb-4">
                 لايف كوتش · مستشار أسري ومرشد مهارات حياتية · متحدثة تحفيزية
               </p>
 
               <h1
                 id="hero-headline"
-                class="font-display font-bold text-charcoal text-balance leading-[1.22] mb-5"
-                style="font-size: clamp(2.15rem, 3.8vw, 3.5rem);"
+                class="font-display font-bold text-charcoal text-balance leading-[1.24] mb-4 sm:mb-5"
+                style="font-size: clamp(1.65rem, 3.8vw, 3.4rem);"
               >
                 مساحة آمنة للوضوح، استعادة السكينة الداخلية، وصناعة توازنٍ يليق بحياتك
               </h1>
 
-              <p id="hero-subheadline" class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl mb-8">
+              <p id="hero-subheadline" class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl mb-6 sm:mb-8">
                 أرافقكِ وأرافقك عبر جلسات كوتشينج فردية وورش عمل تفاعلية لاكتشاف البوصلة الذاتية، ترسيخ الثقة بالنفس، وبناء علاقات أسرية وحياتية أكثر وعيًا وهدوءًا عبر جلسات حضورية وأونلاين.
               </p>
 
-              <div class="flex flex-wrap items-center gap-3.5 mb-10">
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-8 sm:mb-10">
                 <a
                   href="#booking"
-                  class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+                  class="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
                 >
                   احجز جلسة كوتشينج
                 </a>
                 <a
                   href="#calendar"
-                  class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg border border-charcoal/20 bg-white hover:border-sage hover:text-botanical text-charcoal font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+                  class="inline-flex items-center justify-center min-h-[46px] px-6 py-3 rounded-lg border border-charcoal/20 bg-white hover:border-sage hover:text-botanical text-charcoal font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
                 >
                   استكشف البرامج والتقويم
                 </a>
@@ -502,15 +274,21 @@
                     id="hero-profile-medallion"
                     class="relative w-36 h-40 sm:w-40 sm:h-44 rounded-full bg-white p-0.5 border border-bronze/30 overflow-hidden flex items-center justify-center transition-shadow duration-300 ease-out hover:shadow-[0_14px_34px_-6px_rgba(166,124,82,0.28),0_6px_16px_-4px_rgba(31,45,61,0.08)]"
                   >
-                    <img
-                      id="hero-profile-img"
-                      src="./assets/aistudio/noura_pic_profile_616a1ba1.png"
-                      alt="د. نورة النعيمي — لايف كوتش ومستشارة أسرية"
-                      decoding="async"
-                      referrerpolicy="no-referrer"
-                      data-img-fallback="next"
-                      class="w-full h-full object-cover object-center scale-[1.12] rounded-full"
-                    />
+                    <picture class="w-full h-full flex items-center justify-center">
+                      <source srcset="./assets/aistudio/noura_pic_profile_616a1ba1.webp" type="image/webp" />
+                      <img
+                        id="hero-profile-img"
+                        src="./assets/aistudio/noura_pic_profile_616a1ba1.png"
+                        alt="د. نورة النعيمي — لايف كوتش ومستشارة أسرية"
+                        width="246"
+                        height="301"
+                        fetchpriority="high"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                        data-img-fallback="next"
+                        class="w-full h-full object-cover object-center scale-[1.12] rounded-full"
+                      />
+                    </picture>
                     <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-cream via-sand to-sage/20 flex flex-col items-center justify-center p-3">
                       <svg class="w-10 h-10 text-sage/70 mb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                         <path d="M32 54V18M32 34c-8-2-14-8-14-16 8 0 14 6 14 16zM32 26c8-2 14-8 14-16-8 0-14 6-14 16z" stroke-linecap="round" stroke-linejoin="round" />
@@ -557,6 +335,19 @@
                     حجز استشارة ←
                   </a>
                 </div>
+                <button
+                  type="button"
+                  id="pwa-install-hero-btn"
+                  data-pwa-install="true"
+                  class="hidden w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-bronze/35 bg-sand hover:bg-cream text-bronze hover:text-bronze-hover text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" x2="12" y1="15" y2="3" />
+                  </svg>
+                  <span>تثبيت الموقع كتطبيق على هاتفك</span>
+                </button>
               </div>
             </div>
           </div>
@@ -564,9 +355,9 @@
       </section>
 
       <!-- ==================== 3. CORE COACHING SPECIALIZATIONS ==================== -->
-      <section id="specializations" class="py-16 sm:py-20 bg-sand">
+      <section id="specializations" class="py-12 sm:py-16 lg:py-20 bg-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl mb-12">
+          <div class="max-w-2xl mb-9 sm:mb-12">
             <p class="text-xs sm:text-sm font-semibold text-bronze mb-2">مجالات المرافقة والتوجيه</p>
             <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-charcoal text-balance">
               محاور الكوتشينج والتوجيه الحياتي
@@ -576,37 +367,42 @@
             </p>
           </div>
 
-          <div id="specializations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div id="specializations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             <!-- Dynamically rendered from coachState.specializations -->
           </div>
         </div>
       </section>
 
       <!-- ==================== 4. BIOGRAPHY & CORE SKILLS ==================== -->
-      <section id="about" class="py-16 sm:py-20 bg-cream/65 border-y border-charcoal/10">
+      <section id="about" class="py-12 sm:py-16 lg:py-20 bg-cream/65 border-y border-charcoal/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
             <!-- Visual Atelier Frame + Quote -->
-            <div class="lg:col-span-5 space-y-6">
-              <div class="rounded-2xl overflow-hidden bg-white p-3 border border-charcoal/10">
+            <div class="lg:col-span-5 space-y-5 sm:space-y-6">
+              <div class="rounded-2xl overflow-hidden bg-white p-2.5 sm:p-3 border border-charcoal/10">
                 <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-cream">
                   <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-cream to-sage/15 text-sage/70">
                     <span class="font-display text-sm font-semibold">مساحة الحوار والوعي الذاتي</span>
                   </div>
-                  <img
-                    src="./src/assets/images/coaching_atelier_1795859256097.jpg"
-                    alt="مساحة هادئة لجلسات الكوتشينج والتأمل"
-                    loading="lazy"
-                    decoding="async"
-                    referrerpolicy="no-referrer"
-                    data-img-fallback="hide"
-                    class="relative z-10 w-full h-full object-cover"
-                  />
+                  <picture class="relative z-10 w-full h-full block">
+                    <source srcset="./src/assets/images/coaching_atelier_1795859256097.webp" type="image/webp" />
+                    <img
+                      src="./src/assets/images/coaching_atelier_1795859256097.jpg"
+                      alt="مساحة هادئة لجلسات الكوتشينج والتأمل"
+                      width="1000"
+                      height="558"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      data-img-fallback="hide"
+                      class="relative z-10 w-full h-full object-cover"
+                    />
+                  </picture>
                 </div>
               </div>
 
-              <blockquote class="bg-white rounded-xl p-6 border border-charcoal/10">
-                <p class="font-display font-semibold text-lg text-navy leading-relaxed">
+              <blockquote class="bg-white rounded-xl p-5 sm:p-6 border border-charcoal/10">
+                <p class="font-display font-semibold text-base sm:text-lg text-navy leading-relaxed">
                   «التغيير الحقيقي لا يبدأ بالضغط على النفس، بل بفهمها بصدق، ومنحها المساحة الآمنة لتستعيد توازنها وخياراتها الواعية.»
                 </p>
                 <footer class="mt-3 text-xs font-medium text-bronze">
@@ -622,15 +418,15 @@
                 رحلة في تمكين الإنسان والأسرة وبناء الوعي المستدام
               </h2>
 
-              <div id="coach-bio-container" class="space-y-4 text-charcoal/85 text-base leading-relaxed mb-10">
+              <div id="coach-bio-container" class="space-y-4 text-charcoal/85 text-base leading-relaxed mb-8 sm:mb-10">
                 <!-- Rendered from coachState.profile.bio -->
               </div>
 
-              <div class="pt-8 border-t border-charcoal/10">
+              <div class="pt-7 sm:pt-8 border-t border-charcoal/10">
                 <h3 class="font-display font-bold text-lg text-charcoal mb-4">
                   المهارات والكفاءات الإرشادية والتدريبية
                 </h3>
-                <ul id="skills-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <ul id="skills-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
                   <!-- Rendered from coachState.skills -->
                 </ul>
               </div>
@@ -640,9 +436,9 @@
       </section>
 
       <!-- ==================== 5. COURSES & WORKSHOPS SHOWCASE ==================== -->
-      <section id="programs" class="py-16 sm:py-20 bg-sand">
+      <section id="programs" class="py-12 sm:py-16 lg:py-20 bg-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9 sm:mb-12">
             <div class="max-w-2xl">
               <p class="text-xs sm:text-sm font-semibold text-bronze mb-2">التدريب والتطوير الشخصي</p>
               <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-charcoal text-balance">
@@ -653,30 +449,35 @@
               </p>
             </div>
             <div class="hidden md:block w-52 aspect-[4/3] rounded-xl overflow-hidden border border-charcoal/10 bg-white p-1.5 shrink-0">
-              <img
-                src="./src/assets/images/workshop_gathering_1795859257139.jpg"
-                alt="ورشة عمل تدريبية في المهارات الحياتية"
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-                data-img-fallback="hide"
-                class="w-full h-full object-cover rounded-lg"
-              />
+              <picture class="w-full h-full block">
+                <source srcset="./src/assets/images/workshop_gathering_1795859257139.webp" type="image/webp" />
+                <img
+                  src="./src/assets/images/workshop_gathering_1795859257139.jpg"
+                  alt="ورشة عمل تدريبية في المهارات الحياتية"
+                  width="720"
+                  height="538"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  data-img-fallback="hide"
+                  class="w-full h-full object-cover rounded-lg"
+                />
+              </picture>
             </div>
           </div>
 
-          <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             <!-- Dynamically rendered from coachState.courses -->
           </div>
         </div>
       </section>
 
       <!-- ==================== 5B. FREQUENTLY ASKED QUESTIONS (FAQ) ==================== -->
-      <section id="faq" class="py-16 sm:py-20 bg-white/80 border-t border-charcoal/10">
+      <section id="faq" class="py-12 sm:py-16 lg:py-20 bg-white/80 border-t border-charcoal/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
             <!-- Sticky Editorial Context & Filter Column -->
-            <div class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+            <div class="lg:col-span-4 space-y-4 sm:space-y-5 lg:sticky lg:top-24">
               <div>
                 <p class="text-xs sm:text-sm font-semibold text-botanical mb-2">إجابات واضحة ومباشرة</p>
                 <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal text-balance leading-snug">
@@ -692,26 +493,26 @@
                 role="group"
                 aria-label="تصفية الأسئلة الشائعة"
                 id="faq-filter-bar"
-                class="flex flex-wrap gap-2 pt-1"
+                class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar max-w-full gap-2 pt-1 pb-1"
               >
                 <button
                   type="button"
                   data-faq-filter="الكل"
-                  class="faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white transition-colors whitespace-nowrap"
+                  class="faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white transition-colors whitespace-nowrap shrink-0"
                 >
                   جميع الأسئلة
                 </button>
                 <button
                   type="button"
                   data-faq-filter="حجز الجلسات"
-                  class="faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap"
+                  class="faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0"
                 >
                   حجز الجلسات
                 </button>
                 <button
                   type="button"
                   data-faq-filter="البرامج التدريبية"
-                  class="faq-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap"
+                  class="faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0"
                 >
                   البرامج التدريبية
                 </button>
@@ -946,10 +747,10 @@
                     يسعدنا مساعدتك في اختيار الجلسة أو المسار التدريبي الأنسب لاحتياجك الفردي أو المؤسسي.
                   </p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
                   <a
                     href="#booking"
-                    class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                    class="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
                   >
                     احجز جلستك الآن
                   </a>
@@ -959,7 +760,7 @@
                     href="https://wa.me/971501388878"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-charcoal/15 bg-white hover:border-botanical hover:text-botanical text-charcoal text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                    class="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg border border-charcoal/15 bg-white hover:border-botanical hover:text-botanical text-charcoal text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
                   >
                     تواصل عبر واتساب
                   </a>
@@ -971,9 +772,9 @@
       </section>
 
       <!-- ==================== 6. INTERACTIVE EVENTS, COURSES & WORKSHOPS CALENDAR ==================== -->
-      <section id="calendar" class="py-16 sm:py-20 bg-cream/75 border-y border-charcoal/10">
+      <section id="calendar" class="py-12 sm:py-16 lg:py-20 bg-cream/75 border-y border-charcoal/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
             <div class="max-w-2xl">
               <p class="text-xs sm:text-sm font-semibold text-botanical mb-2">الأجندة الشهرية</p>
               <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-charcoal text-balance">
@@ -989,33 +790,33 @@
               role="group"
               aria-label="تصفية فعاليات التقويم"
               id="calendar-filter-bar"
-              class="inline-flex flex-wrap items-center gap-1 p-1.5 bg-white rounded-xl border border-charcoal/10 shrink-0"
+              class="flex flex-nowrap sm:inline-flex sm:flex-wrap items-center gap-1 p-1.5 bg-white rounded-xl border border-charcoal/10 overflow-x-auto no-scrollbar max-w-full shrink-0"
             >
-              <button type="button" data-filter="الكل" class="calendar-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 bg-navy text-white">
+              <button type="button" data-filter="الكل" class="calendar-filter-btn min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 bg-navy text-white">
                 الكل
               </button>
-              <button type="button" data-filter="كورسات" class="calendar-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-charcoal/75 hover:text-charcoal">
+              <button type="button" data-filter="كورسات" class="calendar-filter-btn min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-charcoal/75 hover:text-charcoal">
                 كورسات
               </button>
-              <button type="button" data-filter="ورش عمل" class="calendar-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-charcoal/75 hover:text-charcoal">
+              <button type="button" data-filter="ورش عمل" class="calendar-filter-btn min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-charcoal/75 hover:text-charcoal">
                 ورش عمل
               </button>
-              <button type="button" data-filter="إيفنتات" class="calendar-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-charcoal/75 hover:text-charcoal">
+              <button type="button" data-filter="إيفنتات" class="calendar-filter-btn min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-charcoal/75 hover:text-charcoal">
                 إيفنتات
               </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             <!-- Monthly Calendar Grid -->
-            <div class="lg:col-span-7 bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6">
-              <div class="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-charcoal/10">
-                <div class="flex items-center gap-2">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-charcoal/10 p-3.5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 sm:gap-4 pb-4 sm:pb-5 mb-4 sm:mb-5 border-b border-charcoal/10">
+                <div class="flex items-center gap-1.5 sm:gap-2">
                   <button
                     type="button"
                     id="cal-prev-month"
                     aria-label="الشهر السابق"
-                    class="w-10 h-10 rounded-lg border border-charcoal/15 hover:border-bronze text-charcoal flex items-center justify-center transition-colors"
+                    class="w-11 h-11 sm:w-10 sm:h-10 rounded-lg border border-charcoal/15 hover:border-bronze text-charcoal flex items-center justify-center transition-colors"
                   >
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -1025,7 +826,7 @@
                     type="button"
                     id="cal-next-month"
                     aria-label="الشهر التالي"
-                    class="w-10 h-10 rounded-lg border border-charcoal/15 hover:border-bronze text-charcoal flex items-center justify-center transition-colors"
+                    class="w-11 h-11 sm:w-10 sm:h-10 rounded-lg border border-charcoal/15 hover:border-bronze text-charcoal flex items-center justify-center transition-colors"
                   >
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -1033,32 +834,32 @@
                   </button>
                 </div>
 
-                <h3 id="cal-month-label" class="font-display font-bold text-lg sm:text-xl text-charcoal tabular-nums">
+                <h3 id="cal-month-label" class="font-display font-bold text-base sm:text-xl text-charcoal tabular-nums">
                   نوفمبر 2026
                 </h3>
 
                 <button
                   type="button"
                   id="cal-today-btn"
-                  class="px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs font-semibold text-charcoal hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0"
+                  class="min-h-[42px] px-3 sm:px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs font-semibold text-charcoal hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0"
                 >
                   الشهر الحالي
                 </button>
               </div>
 
-              <!-- Weekday Headers -->
-              <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-charcoal/60 mb-2">
-                <div class="py-2">الأحد</div>
-                <div class="py-2">الإثنين</div>
-                <div class="py-2">الثلاثاء</div>
-                <div class="py-2">الأربعاء</div>
-                <div class="py-2">الخميس</div>
-                <div class="py-2">الجمعة</div>
-                <div class="py-2">السبت</div>
+              <!-- Weekday Headers (compact labels on small screens) -->
+              <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[11px] sm:text-xs font-semibold text-charcoal/60 mb-2">
+                <div class="py-1.5 sm:py-2"><span class="sm:hidden">أحد</span><span class="hidden sm:inline">الأحد</span></div>
+                <div class="py-1.5 sm:py-2"><span class="sm:hidden">إثنين</span><span class="hidden sm:inline">الإثنين</span></div>
+                <div class="py-1.5 sm:py-2"><span class="sm:hidden">ثلاثاء</span><span class="hidden sm:inline">الثلاثاء</span></div>
+                <div class="py-1.5 sm:py-2"><span class="sm:hidden">أربعاء</span><span class="hidden sm:inline">الأربعاء</span></div>
+                <div class="py-1.5 sm:py-2"><span class="sm:hidden">خميس</span><span class="hidden sm:inline">الخميس</span></div>
+                <div class="py-1.5 sm:py-2"><span class="sm:hidden">جمعة</span><span class="hidden sm:inline">الجمعة</span></div>
+                <div class="py-1.5 sm:py-2"><span class="sm:hidden">سبت</span><span class="hidden sm:inline">السبت</span></div>
               </div>
 
               <!-- Days Grid -->
-              <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5">
+              <div id="calendar-days-grid" class="grid grid-cols-7 gap-1 sm:gap-1.5">
                 <!-- Populated by JS -->
               </div>
 
@@ -1102,9 +903,9 @@
       </section>
 
       <!-- ==================== 7. CREDENTIALS & CERTIFICATES ==================== -->
-      <section id="certificates" class="py-16 sm:py-20 bg-sand">
+      <section id="certificates" class="py-12 sm:py-16 lg:py-20 bg-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl mb-12">
+          <div class="max-w-2xl mb-9 sm:mb-12">
             <p class="text-xs sm:text-sm font-semibold text-bronze mb-2">التأهيل الأكاديمي والمهني</p>
             <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-charcoal text-balance">
               الشهادات والاعتمادات الدولية
@@ -1114,16 +915,16 @@
             </p>
           </div>
 
-          <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             <!-- Populated from coachState.certificates -->
           </div>
         </div>
       </section>
 
       <!-- ==================== 8. PRIVATE SESSION BOOKING & WHATSAPP (DEEP NAVY) ==================== -->
-      <section id="booking" class="py-16 sm:py-20 bg-navy text-sand">
+      <section id="booking" class="py-12 sm:py-16 lg:py-20 bg-navy text-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
             <!-- Left/Start Context Column -->
             <div class="lg:col-span-5 space-y-6">
               <div>
@@ -1160,7 +961,7 @@
                   href="https://wa.me/971501388878"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-botanical hover:bg-sage text-white font-semibold text-sm transition-colors whitespace-nowrap"
+                  class="inline-flex items-center justify-center w-full sm:w-auto min-h-[46px] gap-2.5 px-5 py-3 rounded-lg bg-botanical hover:bg-sage text-white font-semibold text-sm transition-colors whitespace-nowrap"
                 >
                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
@@ -1168,7 +969,7 @@
                   <span>تواصل مباشر عبر واتساب</span>
                 </a>
 
-                <div id="booking-social-wrap" class="pt-3 border-t border-white/10 space-y-2">
+                <div id="booking-social-wrap" class="pt-3 border-t border-white/10 space-y-2.5">
                   <p class="text-xs text-sand/65 font-medium">حسابات التواصل المباشر:</p>
                   <div id="booking-social-icons" class="flex flex-wrap items-center gap-2.5">
                     <!-- Rendered dynamically from coachState.socialLinks -->
@@ -1179,9 +980,9 @@
 
             <!-- Right/End Booking Form Card -->
             <div class="lg:col-span-7">
-              <div class="bg-white text-charcoal rounded-2xl p-6 sm:p-8 border border-white/10">
+              <div class="bg-white text-charcoal rounded-2xl p-5 sm:p-8 border border-white/10">
                 <h3 class="font-display font-bold text-xl text-charcoal mb-1.5">نموذج طلب حجز جلسة أو برنامج</h3>
-                <p class="text-sm text-charcoal/70 mb-6">
+                <p class="text-sm text-charcoal/70 mb-5 sm:mb-6">
                   أكمل البيانات التالية وسيظهر لك ملخص التأكيد الفوري مع خيار إرساله مباشرة عبر واتساب.
                 </p>
 
@@ -1195,9 +996,10 @@
                         id="booking-name"
                         name="name"
                         type="text"
+                        autocomplete="name"
                         required
                         placeholder="مثال: سارة المنصوري"
-                        class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
+                        class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
                       />
                     </div>
                     <div>
@@ -1208,10 +1010,12 @@
                         id="booking-phone"
                         name="phone"
                         type="tel"
+                        inputmode="tel"
+                        autocomplete="tel"
                         dir="ltr"
                         required
                         placeholder="+971 50 000 0000"
-                        class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-sm text-left focus:outline-none focus:border-bronze focus:bg-white transition-colors tabular-nums"
+                        class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm text-left focus:outline-none focus:border-bronze focus:bg-white transition-colors tabular-nums"
                       />
                     </div>
                   </div>
@@ -1224,10 +1028,11 @@
                       id="booking-type"
                       name="sessionType"
                       required
-                      class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
+                      class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
                     >
                       <!-- Populated dynamically -->
                     </select>
+                    <p id="booking-prefill-hint" class="hidden text-xs text-botanical font-medium mt-1.5"></p>
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1239,8 +1044,9 @@
                         id="booking-date"
                         name="date"
                         type="date"
+                        value="2026-12-02"
                         required
-                        class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors tabular-nums"
+                        class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors tabular-nums"
                       />
                     </div>
                     <div>
@@ -1251,7 +1057,7 @@
                         id="booking-time"
                         name="time"
                         required
-                        class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
+                        class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
                       >
                         <option value="الفترة الصباحية (10:00 ص - 1:00 م)">الفترة الصباحية (10:00 ص - 1:00 م)</option>
                         <option value="فترة الظهيرة (2:00 م - 4:30 م)">فترة الظهيرة (2:00 م - 4:30 م)</option>
@@ -1269,7 +1075,7 @@
                       name="notes"
                       rows="3"
                       placeholder="شاركني باختصار ما ترغب بالعمل عليه أو إذا كنت تفضل الحضور الفعلي أو أونلاين..."
-                      class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors resize-none"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors resize-none"
                     ></textarea>
                   </div>
 
@@ -1278,7 +1084,7 @@
                   <div class="pt-2 flex flex-wrap items-center gap-3">
                     <button
                       type="submit"
-                      class="w-full sm:w-auto px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm transition-colors whitespace-nowrap"
+                      class="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
                     >
                       تأكيد طلب الحجز
                     </button>
@@ -1287,26 +1093,40 @@
 
                 <!-- Instant Confirmation Summary -->
                 <div id="booking-confirmation" class="hidden mt-6 pt-6 border-t border-charcoal/10">
-                  <div class="rounded-xl bg-cream p-5 border border-botanical/25 space-y-3">
+                  <div class="rounded-xl bg-cream p-4 sm:p-5 border border-botanical/25 space-y-3">
                     <div class="flex items-center justify-between gap-3">
-                      <h4 class="font-display font-bold text-base text-botanical">تم تجهيز ملخص طلب الحجز بنجاح</h4>
-                      <span id="confirm-ref" class="text-xs font-semibold text-charcoal/65 tabular-nums"></span>
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-botanical/15 text-botanical flex items-center justify-center shrink-0" aria-hidden="true">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
+                        <h4 class="font-display font-bold text-base text-botanical">تم تجهيز ملخص طلب الحجز بنجاح</h4>
+                      </div>
+                      <span id="confirm-ref" class="text-xs font-semibold text-charcoal/65 tabular-nums shrink-0"></span>
                     </div>
                     <div id="confirm-details" class="text-sm text-charcoal/85 space-y-1.5 leading-relaxed"></div>
-                    <div class="pt-3 flex flex-wrap items-center gap-3">
+                    <div class="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                       <a
                         id="confirm-whatsapp-link"
                         href="https://wa.me/971501388878"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-botanical hover:bg-sage text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                        class="inline-flex items-center justify-center min-h-[44px] gap-2 px-5 py-2.5 rounded-lg bg-botanical hover:bg-sage text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
                       >
                         <span>إرسال التأكيد عبر واتساب</span>
                       </a>
                       <button
                         type="button"
+                        id="confirm-copy-btn"
+                        class="min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-charcoal/20 text-xs sm:text-sm font-semibold text-charcoal hover:border-bronze transition-colors whitespace-nowrap"
+                      >
+                        نسخ ملخص الحجز
+                      </button>
+                      <button
+                        type="button"
                         id="booking-reset-btn"
-                        class="px-4 py-2.5 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-medium text-charcoal hover:border-bronze transition-colors whitespace-nowrap"
+                        class="min-h-[44px] px-4 py-2.5 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-medium text-charcoal hover:border-bronze transition-colors whitespace-nowrap"
                       >
                         حجز موعد آخر
                       </button>
@@ -1321,21 +1141,26 @@
     </main>
 
     <!-- ==================== 9. FOOTER ==================== -->
-    <footer class="bg-sand border-t border-charcoal/10 py-12">
+    <footer class="bg-sand border-t border-charcoal/10 pt-12 pb-24 md:py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-charcoal/10">
           <div class="md:col-span-5 space-y-3">
             <div class="flex items-center gap-3">
-              <span class="w-11 h-11 rounded-full overflow-hidden border border-bronze/30 bg-white flex items-center justify-center shrink-0">
-                <img
-                  src="./assets/aistudio/logo_c427b18c.jpeg"
-                  alt="شعار د. نورة النعيمي"
-                  loading="lazy"
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                  data-img-fallback="next"
-                  class="w-full h-full object-cover scale-[1.28]"
-                />
+              <span class="w-11 h-11 rounded-full overflow-hidden border border-bronze/30 bg-[#F7F7F7] flex items-center justify-center shrink-0">
+                <picture class="w-full h-full flex items-center justify-center">
+                  <source srcset="./assets/aistudio/logo_7527b24b.webp" type="image/webp" />
+                  <img
+                    src="./assets/aistudio/logo_7527b24b.jpeg"
+                    alt="شعار د. نورة النعيمي"
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    data-img-fallback="next"
+                    class="w-full h-full object-cover scale-[1.14]"
+                  />
+                </picture>
                 <span class="hidden w-full h-full bg-navy text-sand font-display font-bold text-sm flex items-center justify-center">N</span>
               </span>
               <span class="font-display font-bold text-lg text-charcoal" id="footer-brand-name">د. نورة النعيمي</span>
@@ -1343,6 +1168,19 @@
             <p class="text-sm text-charcoal/75 leading-relaxed max-w-md">
               لايف كوتش، مستشارة أسرية ومرشدة مهارات حياتية، ومتحدثة تحفيزية. جلسات فردية، ورش عمل، وبرامج توازن حياتي حضورياً وعبر الإنترنت.
             </p>
+            <button
+              type="button"
+              id="pwa-install-footer-btn"
+              data-pwa-install="true"
+              class="hidden min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-bronze/35 bg-white hover:border-bronze text-bronze text-xs sm:text-sm font-semibold transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              <span>تثبيت التطبيق على الهاتف</span>
+            </button>
           </div>
 
           <div class="md:col-span-4 space-y-2.5 text-sm">
@@ -1350,15 +1188,15 @@
             <p class="text-charcoal/80">الموقع: الإمارات العربية المتحدة</p>
             <p id="footer-email-wrap" class="text-charcoal/80">
               البريد الإلكتروني:
-              <a id="footer-email-link" href="mailto:noura19999@gmail.com" class="text-bronze hover:underline font-medium">noura19999@gmail.com</a>
+              <a id="footer-email-link" href="mailto:noura19999@gmail.com" class="text-bronze hover:underline font-medium inline-block py-1">noura19999@gmail.com</a>
             </p>
             <p id="footer-whatsapp-wrap" class="text-charcoal/80">
               واتساب:
-              <a data-wa-direct="true" href="https://wa.me/971501388878" target="_blank" rel="noopener noreferrer" class="text-bronze hover:underline font-medium inline-block">تواصل مباشر عبر واتساب</a>
+              <a data-wa-direct="true" href="https://wa.me/971501388878" target="_blank" rel="noopener noreferrer" class="text-bronze hover:underline font-medium inline-block py-1">تواصل مباشر عبر واتساب</a>
             </p>
             <p id="footer-phone-wrap" class="hidden text-charcoal/80">
               الهاتف:
-              <a id="footer-phone-link" href="tel:+971501388878" dir="ltr" class="text-bronze hover:underline font-medium inline-block tabular-nums"></a>
+              <a id="footer-phone-link" href="tel:+971501388878" dir="ltr" class="text-bronze hover:underline font-medium inline-block py-1 tabular-nums"></a>
             </p>
           </div>
 
@@ -1372,18 +1210,74 @@
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-charcoal/65">
           <p>© 2026 د. نورة النعيمي — جميع الحقوق محفوظة.</p>
-          <div class="flex items-center gap-4">
-            <a href="#specializations" class="hover:text-bronze transition-colors">التخصصات</a>
-            <a href="#faq" class="hover:text-bronze transition-colors">الأسئلة الشائعة</a>
-            <a href="#calendar" class="hover:text-bronze transition-colors">التقويم</a>
-            <a href="#booking" class="hover:text-bronze transition-colors">احجز جلسة</a>
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="#specializations" class="py-1 hover:text-bronze transition-colors">التخصصات</a>
+            <a href="#faq" class="py-1 hover:text-bronze transition-colors">الأسئلة الشائعة</a>
+            <a href="#calendar" class="py-1 hover:text-bronze transition-colors">التقويم</a>
+            <a href="#booking" class="py-1 hover:text-bronze transition-colors">احجز جلسة</a>
           </div>
         </div>
       </div>
     </footer>
 
+    <!-- Mobile Thumb-Zone Bottom Navigation Bar (Phones only, compact 56px + safe area) -->
+    <nav
+      id="mobile-thumb-nav"
+      aria-label="التنقل السريع بالهاتف"
+      class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sand/95 backdrop-blur-md border-t border-charcoal/10 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(38,34,31,0.06)]"
+    >
+      <div class="grid grid-cols-4 h-14">
+        <a
+          href="#specializations"
+          data-thumb-target="specializations"
+          class="thumb-nav-link flex flex-col items-center justify-center gap-0.5 text-charcoal/75 hover:text-bronze transition-colors"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
+          <span class="text-[11px] font-semibold tracking-tight whitespace-nowrap">التخصصات</span>
+        </a>
+        <a
+          href="#programs"
+          data-thumb-target="programs"
+          class="thumb-nav-link flex flex-col items-center justify-center gap-0.5 text-charcoal/75 hover:text-bronze transition-colors"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <span class="text-[11px] font-semibold tracking-tight whitespace-nowrap">الكورسات</span>
+        </a>
+        <a
+          href="#calendar"
+          data-thumb-target="calendar"
+          class="thumb-nav-link flex flex-col items-center justify-center gap-0.5 text-charcoal/75 hover:text-bronze transition-colors"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2" />
+            <line x1="16" x2="16" y1="2" y2="6" />
+            <line x1="8" x2="8" y1="2" y2="6" />
+            <line x1="3" x2="21" y1="10" y2="10" />
+          </svg>
+          <span class="text-[11px] font-semibold tracking-tight whitespace-nowrap">التقويم</span>
+        </a>
+        <a
+          href="#booking"
+          data-thumb-target="booking"
+          class="thumb-nav-link flex flex-col items-center justify-center gap-0.5 text-bronze hover:text-bronze-hover transition-colors"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span class="text-[11px] font-bold tracking-tight whitespace-nowrap">احجز الآن</span>
+        </a>
+      </div>
+    </nav>
+
     <!-- Floating Share Action Dock -->
-    <div id="floating-action-dock" class="fixed bottom-5 left-5 z-30 flex flex-col items-start gap-2.5">
+    <div id="floating-action-dock" class="fixed bottom-20 left-4 md:bottom-5 md:left-5 z-30 flex flex-col items-start gap-2.5">
       <!-- Floating Site Share Popover -->
       <div
         id="floating-share-menu"
@@ -1405,7 +1299,7 @@
           target="_blank"
           rel="noopener noreferrer"
           role="menuitem"
-          class="group flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
+          class="group min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
         >
           <span class="w-8 h-8 rounded-xl bg-botanical/10 text-botanical group-hover:bg-botanical group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1421,7 +1315,7 @@
           target="_blank"
           rel="noopener noreferrer"
           role="menuitem"
-          class="group flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
+          class="group min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
         >
           <span class="w-8 h-8 rounded-xl bg-navy/10 text-navy group-hover:bg-navy group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1437,7 +1331,7 @@
           target="_blank"
           rel="noopener noreferrer"
           role="menuitem"
-          class="group flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
+          class="group min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium"
         >
           <span class="w-8 h-8 rounded-xl bg-charcoal/10 text-charcoal group-hover:bg-charcoal group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1450,7 +1344,7 @@
           type="button"
           id="site-share-copy"
           role="menuitem"
-          class="group w-full flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium text-right"
+          class="group w-full min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-charcoal hover:bg-sand transition-colors font-medium text-right"
         >
           <span class="w-8 h-8 rounded-xl bg-bronze/15 text-bronze group-hover:bg-bronze group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1487,6 +1381,49 @@
       </button>
     </div>
 
+    <!-- Offline Connectivity Indicator (Shown only when offline) -->
+    <div
+      id="offline-indicator"
+      role="status"
+      aria-live="polite"
+      class="hidden fixed bottom-20 right-4 left-4 md:left-auto md:bottom-5 md:right-5 z-40 flex items-center justify-center md:justify-start gap-2 rounded-xl bg-navy text-sand px-3.5 py-2.5 text-xs font-semibold shadow-lg border border-white/10"
+    >
+      <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+      <span>وضع التصفح بدون إنترنت — يتم عرض المحتوى المحفوظ</span>
+    </div>
+
+    <!-- iOS Safari Install Guide Modal -->
+    <div
+      id="ios-pwa-guide-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ios-pwa-guide-title"
+      class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+    >
+      <div class="w-full max-w-sm rounded-2xl bg-white border border-charcoal/10 p-6 shadow-2xl space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="/apple-touch-icon.png" alt="أيقونة التطبيق" width="44" height="44" class="w-11 h-11 rounded-xl border border-bronze/25 shrink-0" />
+          <div>
+            <h3 id="ios-pwa-guide-title" class="font-display font-bold text-base text-charcoal">
+              تثبيت التطبيق على آيفون وآيباد
+            </h3>
+            <p class="text-xs text-charcoal/65 mt-0.5">د. نورة النعيمي — وصول سريع من الشاشة الرئيسية</p>
+          </div>
+        </div>
+        <ol class="space-y-2.5 text-sm text-charcoal/85 leading-relaxed bg-sand rounded-xl p-4 border border-charcoal/10">
+          <li>١. اضغط على زر <strong>المشاركة (Share)</strong> أسفل شريط متصفح Safari.</li>
+          <li>٢. مرّر للأسفل واختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong> ثم اضغط <strong>إضافة</strong>.</li>
+        </ol>
+        <button
+          type="button"
+          id="ios-pwa-guide-close"
+          class="w-full min-h-[44px] rounded-xl bg-navy hover:bg-navy/90 text-white text-sm font-semibold transition-colors"
+        >
+          حسناً، فهمت
+        </button>
+      </div>
+    </div>
+
     <!-- ==================== ADMIN DASHBOARD DRAWER / MODAL (لوحة التحكم) ==================== -->
     <div
       id="admin-modal"
@@ -1512,7 +1449,7 @@
             <button
               type="button"
               id="admin-logout-btn"
-              class="hidden px-3 py-2 rounded-lg border border-charcoal/15 bg-sand text-xs font-semibold text-charcoal hover:border-bronze transition-colors whitespace-nowrap"
+              class="hidden min-h-[40px] px-3 py-2 rounded-lg border border-charcoal/15 bg-sand text-xs font-semibold text-charcoal hover:border-bronze transition-colors whitespace-nowrap"
             >
               تسجيل الخروج
             </button>
@@ -1521,7 +1458,7 @@
             <button
               type="button"
               id="admin-reset-btn"
-              class="hidden px-3 py-2 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100 transition-colors whitespace-nowrap"
+              class="hidden min-h-[40px] px-3 py-2 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100 transition-colors whitespace-nowrap"
             >
               استعادة البيانات الافتراضية
             </button>
@@ -1530,7 +1467,7 @@
               type="button"
               id="admin-close-btn"
               aria-label="إغلاق لوحة التحكم"
-              class="w-9 h-9 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze flex items-center justify-center transition-colors shrink-0"
+              class="w-11 h-11 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze flex items-center justify-center transition-colors shrink-0"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1545,18 +1482,18 @@
             هل تريد بالتأكيد استعادة كافة البيانات الافتراضية وحذف التعديلات الحالية؟
           </p>
           <div class="flex items-center gap-2">
-            <button type="button" id="admin-reset-confirm-yes" class="px-3.5 py-1.5 rounded-lg bg-red-700 text-white text-xs font-semibold hover:bg-red-800">
+            <button type="button" id="admin-reset-confirm-yes" class="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-red-700 text-white text-xs font-semibold hover:bg-red-800">
               نعم، استعادة الافتراضي
             </button>
-            <button type="button" id="admin-reset-confirm-no" class="px-3.5 py-1.5 rounded-lg border border-charcoal/20 bg-white text-xs font-semibold text-charcoal">
+            <button type="button" id="admin-reset-confirm-no" class="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-charcoal/20 bg-white text-xs font-semibold text-charcoal">
               إلغاء
             </button>
           </div>
         </div>
 
         <!-- Server-Verified Authentication Gate (No client-side secrets) -->
-        <div id="admin-auth-gate" class="hidden flex-1 p-6 sm:p-10 flex items-center justify-center">
-          <div class="bg-white rounded-2xl border border-charcoal/10 p-6 sm:p-8 max-w-md w-full space-y-5">
+        <div id="admin-auth-gate" class="hidden flex-1 p-4 sm:p-10 flex items-center justify-center">
+          <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-8 max-w-md w-full space-y-5">
             <div id="admin-auth-loading" class="text-center py-4 text-sm text-charcoal/70">
               جاري التحقق من حالة الجلسة...
             </div>
@@ -1584,11 +1521,11 @@
                   autocomplete="current-password"
                   required
                   placeholder="••••••••"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze"
+                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze"
                 />
               </div>
               <p id="admin-login-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
-              <button type="submit" id="admin-login-submit" class="w-full py-2.5 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-navy/90 transition-colors">
+              <button type="submit" id="admin-login-submit" class="w-full min-h-[46px] py-2.5 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-navy/90 transition-colors">
                 تسجيل الدخول
               </button>
             </form>
@@ -1610,7 +1547,7 @@
                   minlength="8"
                   required
                   placeholder="8 أحرف على الأقل"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze"
+                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze"
                 />
               </div>
               <div>
@@ -1622,11 +1559,11 @@
                   minlength="8"
                   required
                   placeholder="أعد كتابة كلمة المرور"
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze"
+                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze"
                 />
               </div>
               <p id="admin-setup-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
-              <button type="submit" id="admin-setup-submit" class="w-full py-2.5 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-sm font-semibold transition-colors">
+              <button type="submit" id="admin-setup-submit" class="w-full min-h-[46px] py-2.5 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-sm font-semibold transition-colors">
                 حفظ كلمة المرور والدخول
               </button>
             </form>
@@ -1635,29 +1572,29 @@
 
         <!-- Admin Workspace (Tabs + Content) -->
         <div id="admin-workspace" class="flex-1 flex flex-col">
-          <!-- 5 Tabs Navigation -->
-          <div class="bg-cream/80 border-b border-charcoal/10 px-5 sm:px-7 py-3">
-            <div role="tablist" aria-label="أقسام لوحة التحكم" class="flex flex-wrap items-center gap-2">
-              <button type="button" role="tab" data-admin-tab="profile" class="admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors">
+          <!-- 5 Tabs Navigation (Single swipeable row on mobile) -->
+          <div class="bg-cream/80 border-b border-charcoal/10 px-4 sm:px-7 py-2.5 sm:py-3">
+            <div role="tablist" aria-label="أقسام لوحة التحكم" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-2 pb-0.5">
+              <button type="button" role="tab" data-admin-tab="profile" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors">
                 1. البيانات والمهارات
               </button>
-              <button type="button" role="tab" data-admin-tab="certificates" class="admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
+              <button type="button" role="tab" data-admin-tab="certificates" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
                 2. الشهادات
               </button>
-              <button type="button" role="tab" data-admin-tab="courses" class="admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
+              <button type="button" role="tab" data-admin-tab="courses" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
                 3. الكورسات والورش
               </button>
-              <button type="button" role="tab" data-admin-tab="calendar" class="admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
+              <button type="button" role="tab" data-admin-tab="calendar" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
                 4. التقويم والمواعيد
               </button>
-              <button type="button" role="tab" data-admin-tab="contact" class="admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
+              <button type="button" role="tab" data-admin-tab="contact" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
                 5. التواصل والسوشيال ميديا
               </button>
             </div>
           </div>
 
           <!-- Tab Panels Container -->
-          <div id="admin-tab-content" class="p-5 sm:p-7 space-y-8 flex-1">
+          <div id="admin-tab-content" class="p-4 sm:p-7 space-y-6 sm:space-y-8 flex-1">
             <!-- Dynamically rendered by JS -->
           </div>
         </div>
@@ -1669,7 +1606,7 @@
       id="toast-banner"
       role="status"
       aria-live="polite"
-      class="hidden fixed bottom-5 right-5 z-[60] bg-navy/95 backdrop-blur-md text-sand px-4 py-3 rounded-2xl shadow-xl border border-bronze/30 text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0"
+      class="hidden fixed bottom-20 right-4 left-4 md:left-auto md:bottom-5 md:right-5 max-w-md z-[60] bg-navy/95 backdrop-blur-md text-sand px-4 py-3 rounded-2xl shadow-xl border border-bronze/30 text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0"
     >
       <span class="w-6 h-6 rounded-full bg-bronze/20 text-bronze flex items-center justify-center shrink-0" aria-hidden="true">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -2151,6 +2088,7 @@
                 time: '5:30 مساءً - 8:00 مساءً',
                 mode: 'حضوري',
                 notes: 'ورشة تفاعلية تتضمن تمارين كتابية لترتيب دائرة الحياة وصناعة خطة شهرية هادئة.',
+                courseId: '',
               },
               {
                 id: 'evt_2',
@@ -2160,6 +2098,7 @@
                 time: '6:00 مساءً - 8:00 مساءً',
                 mode: 'أونلاين',
                 notes: 'اللقاء الافتتاحي للدفعة الجديدة عبر بث تفاعلي مباشر مع تطبيقات أسبوعية.',
+                courseId: 'crs_3',
               },
               {
                 id: 'evt_3',
@@ -2169,6 +2108,7 @@
                 time: '7:00 مساءً - 9:00 مساءً',
                 mode: 'حضوري',
                 notes: 'لقاء ملهم مفتوح للحوار حول تجاوز الضغوط اليومية وبناء السلام الداخلي.',
+                courseId: '',
               },
               {
                 id: 'evt_4',
@@ -2178,6 +2118,7 @@
                 time: '11:00 صباحاً - 1:00 ظهراً',
                 mode: 'أونلاين',
                 notes: 'مراجعة هادئة لإنجازات العام وصياغة أهداف متوازنة للعام المقبل بعيداً عن المثالية المرهقة.',
+                courseId: '',
               },
               {
                 id: 'evt_5',
@@ -2187,6 +2128,7 @@
                 time: '5:00 مساءً - 7:30 مساءً',
                 mode: 'حضوري',
                 notes: 'تطبيق عملي على تقنيات تغيير العادات وبناء الالتزام الذاتي.',
+                courseId: 'crs_2',
               },
             ],
           };
@@ -2300,23 +2242,32 @@
                   })
                   .filter(Boolean)
               : fallback.courses,
-            events: Array.isArray(parsed?.events)
-              ? parsed.events
-                  .map((ev) => {
-                    const title = sanitizeText(ev?.title, 160);
-                    if (!title) return null;
-                    return {
-                      id: sanitizeText(ev?.id || generateId('evt'), 40),
-                      title,
-                      type: sanitizeText(ev?.type || 'ورشة', 40) || 'ورشة',
-                      date: /^\d{4}-\d{2}-\d{2}$/.test(ev?.date || '') ? ev.date : '2026-12-05',
-                      time: sanitizeText(ev?.time, 80),
-                      mode: sanitizeText(ev?.mode || 'أونلاين', 80) || 'أونلاين',
-                      notes: sanitizeText(ev?.notes, 450),
-                    };
-                  })
+            events: (() => {
+              const courseIds = new Set(
+                (Array.isArray(parsed?.courses) ? parsed.courses : fallback.courses)
+                  .map((cr) => sanitizeText(cr?.id, 40))
                   .filter(Boolean)
-              : fallback.events,
+              );
+              return Array.isArray(parsed?.events)
+                ? parsed.events
+                    .map((ev) => {
+                      const title = sanitizeText(ev?.title, 160);
+                      if (!title) return null;
+                      const rawCourseId = sanitizeText(ev?.courseId, 40);
+                      return {
+                        id: sanitizeText(ev?.id || generateId('evt'), 40),
+                        title,
+                        type: sanitizeText(ev?.type || 'ورشة', 40) || 'ورشة',
+                        date: /^\d{4}-\d{2}-\d{2}$/.test(ev?.date || '') ? ev.date : '2026-12-05',
+                        time: sanitizeText(ev?.time, 80),
+                        mode: sanitizeText(ev?.mode || 'أونلاين', 80) || 'أونلاين',
+                        notes: sanitizeText(ev?.notes, 450),
+                        courseId: rawCourseId && courseIds.has(rawCourseId) ? rawCourseId : '',
+                      };
+                    })
+                    .filter(Boolean)
+                : fallback.events;
+            })(),
           };
         }
 
@@ -2467,12 +2418,121 @@
           return typeof configured === 'string' ? configured.replace(/\D/g, '') : WHATSAPP_NUMBER;
         }
 
+        function isWhatsappPublicEnabled() {
+          return coachState?.contact?.showWhatsappBtn !== false && Boolean(getActiveWhatsappNumber());
+        }
+
         function buildWhatsAppUrl(message) {
           const num = getActiveWhatsappNumber();
           const encoded = encodeURIComponent(message || '');
           return num
             ? `https://wa.me/${num}${encoded ? `?text=${encoded}` : ''}`
             : `https://wa.me/${encoded ? `?text=${encoded}` : ''}`;
+        }
+
+        async function copyTextWithFallback(text) {
+          if (!text) return false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch {
+              // Fallback to execCommand below
+            }
+          }
+          try {
+            const tmp = document.createElement('textarea');
+            tmp.value = text;
+            tmp.setAttribute('readonly', '');
+            tmp.style.position = 'fixed';
+            tmp.style.top = '-9999px';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.focus();
+            tmp.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(tmp);
+            return Boolean(ok);
+          } catch {
+            return false;
+          }
+        }
+
+        function normalizeMatchTokens(str) {
+          const stopWords = new Set(['في', 'من', 'إلى', 'على', 'عن', 'مع', 'و', 'أو', 'ورشة', 'كورس', 'جلسة', 'برنامج', 'إيفنت', 'جماعية']);
+          return String(str || '')
+            .replace(/[:؛،.!\-()]/g, ' ')
+            .split(/\s+/)
+            .map((w) => w.replace(/^ال/, '').trim())
+            .filter((w) => w.length >= 3 && !stopWords.has(w));
+        }
+
+        function findEventForCourse(course) {
+          if (!course || !Array.isArray(coachState.events)) return null;
+          const sorted = [...coachState.events].sort((a, b) => a.date.localeCompare(b.date));
+          const direct = sorted.find((ev) => ev.courseId && ev.courseId === course.id);
+          if (direct) return direct;
+
+          const courseTokens = normalizeMatchTokens(course.title);
+          if (!courseTokens.length) return null;
+          let bestEvent = null;
+          let bestScore = 0;
+          for (const ev of sorted) {
+            if (ev.courseId && ev.courseId !== course.id) continue;
+            const evTokens = new Set(normalizeMatchTokens(ev.title));
+            let score = 0;
+            for (const tok of courseTokens) {
+              if (evTokens.has(tok)) score += 1;
+            }
+            if (score >= 2 && score > bestScore) {
+              bestScore = score;
+              bestEvent = ev;
+            }
+          }
+          return bestEvent;
+        }
+
+        function findCourseForEvent(ev) {
+          if (!ev || !Array.isArray(coachState.courses)) return null;
+          if (ev.courseId) {
+            const direct = coachState.courses.find((c) => c.id === ev.courseId);
+            if (direct) return direct;
+          }
+          const evTokens = normalizeMatchTokens(ev.title);
+          if (!evTokens.length) return null;
+          let bestCourse = null;
+          let bestScore = 0;
+          for (const c of coachState.courses) {
+            const cTokens = new Set(normalizeMatchTokens(c.title));
+            let score = 0;
+            for (const tok of evTokens) {
+              if (cTokens.has(tok)) score += 1;
+            }
+            if (score >= 2 && score > bestScore) {
+              bestScore = score;
+              bestCourse = c;
+            }
+          }
+          return bestCourse;
+        }
+
+        function mapEventTimeToBookingSlot(timeStr) {
+          const text = String(timeStr || '').trim();
+          if (!text) return '';
+          if (/صباح/.test(text) || (/\bص\b/.test(text) && !/مساء/.test(text))) {
+            return 'الفترة الصباحية (10:00 ص - 1:00 م)';
+          }
+          if (/ظهيرة|عصر/.test(text) || /^[234][:.\s]/.test(text)) {
+            return 'فترة الظهيرة (2:00 م - 4:30 م)';
+          }
+          if (/مساء/.test(text) || /\bم\b/.test(text)) {
+            return 'الفترة المسائية (5:00 م - 8:30 م)';
+          }
+          return '';
+        }
+
+        function getDefaultBookingDate() {
+          return '2026-12-02';
         }
 
         function getSharePageUrl(anchor) {
@@ -2510,8 +2570,8 @@
         function renderShareIconsHtml(course, compact) {
           const urls = buildCourseShareUrls(course);
           const btnClass = compact
-            ? 'inline-flex items-center justify-center w-8 h-8 rounded-xl border border-charcoal/10 bg-sand/70 text-charcoal/80 hover:border-bronze/50 hover:bg-cream transition-all duration-200 hover:-translate-y-0.5 shrink-0'
-            : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-charcoal/15 bg-white text-xs font-medium text-charcoal/85 hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0';
+            ? 'inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-xl border border-charcoal/10 bg-sand/70 text-charcoal/80 hover:border-bronze/50 hover:bg-cream transition-all duration-200 hover:-translate-y-0.5 shrink-0'
+            : 'inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-charcoal/15 bg-white text-xs font-medium text-charcoal/85 hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0';
 
           return `
             <a
@@ -2745,9 +2805,17 @@
             return;
           }
 
+          const showWa = isWhatsappPublicEnabled();
+          const coachName = coachState.profile?.name || 'د. نورة النعيمي';
+
           grid.innerHTML = coachState.courses
             .map((course) => {
-              const waHref = buildWhatsAppUrl(`مرحباً د. نورة، أرغب بالاستفسار والتسجيل في: ${course.title}`);
+              const linkedEvent = findEventForCourse(course);
+              const bookingSubject = `تسجيل ${course.type}: ${course.title}`;
+              const waMsg = linkedEvent
+                ? `مرحباً ${coachName}، أرغب بالاستفسار والتسجيل في (${course.title}) لموعد ${formatArabicDate(linkedEvent.date)}.`
+                : `مرحباً ${coachName}، أرغب بالاستفسار والتسجيل في: ${course.title}`;
+              const waHref = buildWhatsAppUrl(waMsg);
               const isExternal = course.registrationUrl && course.registrationUrl !== '#booking';
               return `
                 <article class="bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-colors hover:border-bronze/50">
@@ -2763,27 +2831,50 @@
                     <p class="text-sm text-charcoal/75 leading-relaxed">
                       ${escapeHtml(course.description)}
                     </p>
+                    ${
+                      linkedEvent
+                        ? `
+                      <div class="mt-4 p-3 rounded-xl bg-cream/85 border border-bronze/25 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <span class="block text-[11px] font-semibold text-botanical">موعد قادم في التقويم</span>
+                          <span class="block text-xs font-bold text-charcoal tabular-nums truncate">${escapeHtml(formatArabicDate(linkedEvent.date))} · ${escapeHtml(linkedEvent.mode)}</span>
+                        </div>
+                        <button
+                          type="button"
+                          data-jump-event="${escapeHtml(linkedEvent.id)}"
+                          class="jump-to-calendar-btn min-h-[40px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-[11px] font-semibold text-navy hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0"
+                        >
+                          عرض في التقويم
+                        </button>
+                      </div>
+                    `
+                        : ''
+                    }
                   </div>
 
                   <div class="mt-6 pt-4 border-t border-charcoal/10 flex flex-wrap items-center justify-between gap-2.5">
                     ${
                       isExternal
-                        ? `<a href="${escapeHtml(course.registrationUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs font-semibold transition-colors whitespace-nowrap">سجل الآن</a>`
-                        : `<button type="button" data-book-subject="${escapeHtml(course.title)}" class="prefill-booking-btn px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs font-semibold transition-colors whitespace-nowrap">طلب تسجيل</button>`
+                        ? `<a href="${escapeHtml(course.registrationUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">سجل الآن</a>`
+                        : `<button type="button" data-book-subject="${escapeHtml(bookingSubject)}" ${linkedEvent ? `data-book-date="${escapeHtml(linkedEvent.date)}" data-book-time="${escapeHtml(linkedEvent.time)}"` : ''} class="prefill-booking-btn flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">طلب تسجيل</button>`
                     }
-                    <a
-                      href="${waHref}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs font-semibold text-charcoal hover:border-botanical hover:text-botanical transition-colors whitespace-nowrap"
-                    >
-                      استفسار واتساب
-                    </a>
+                    ${
+                      showWa
+                        ? `<a
+                            href="${waHref}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs sm:text-sm font-semibold text-charcoal hover:border-botanical hover:text-botanical transition-colors whitespace-nowrap"
+                          >
+                            استفسار واتساب
+                          </a>`
+                        : ''
+                    }
                   </div>
 
                   <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between gap-2">
                     <span class="text-xs text-charcoal/60">مشاركة:</span>
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex items-center gap-2">
                       ${renderShareIconsHtml(course, true)}
                     </div>
                   </div>
@@ -2810,8 +2901,8 @@
           document.querySelectorAll('.calendar-filter-btn').forEach((btn) => {
             const active = btn.getAttribute('data-filter') === uiState.calFilter;
             btn.className = active
-              ? 'calendar-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 bg-navy text-white'
-              : 'calendar-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-charcoal/75 hover:text-charcoal';
+              ? 'calendar-filter-btn min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 bg-navy text-white'
+              : 'calendar-filter-btn min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-charcoal/75 hover:text-charcoal';
           });
 
           const filteredEvents = coachState.events
@@ -2902,7 +2993,10 @@
             null;
 
           if (activeEvent) {
-            const waText = `مرحباً كوتش نورة، أرغب بالاستفسار والحجز في (${activeEvent.title}) بتاريخ ${formatArabicDate(activeEvent.date)}.`;
+            const coachName = coachState.profile?.name || 'د. نورة النعيمي';
+            const showWa = isWhatsappPublicEnabled();
+            const linkedCourse = findCourseForEvent(activeEvent);
+            const waText = `مرحباً ${coachName}، أرغب بالاستفسار والحجز في (${activeEvent.title}) بتاريخ ${formatArabicDate(activeEvent.date)}.`;
             detailPanel.innerHTML = `
               <div class="space-y-4">
                 <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-botanical">
@@ -2915,6 +3009,14 @@
                 <h3 class="font-display font-bold text-xl text-charcoal leading-snug">
                   ${escapeHtml(activeEvent.title)}
                 </h3>
+                ${
+                  linkedCourse
+                    ? `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-cream/85 border border-bronze/25 px-3.5 py-2.5 text-xs">
+                        <span class="text-charcoal/80">مرتبط بالبرنامج: <strong class="text-charcoal">${escapeHtml(linkedCourse.title)}</strong></span>
+                        <a href="#programs" class="font-semibold text-bronze hover:underline whitespace-nowrap">عرض في الكورسات</a>
+                      </div>`
+                    : ''
+                }
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-sand rounded-xl p-3.5 border border-charcoal/10">
                   <div>
                     <span class="text-charcoal/60 block">التاريخ والوقت</span>
@@ -2928,23 +3030,28 @@
                 <p class="text-sm text-charcoal/80 leading-relaxed">
                   ${escapeHtml(activeEvent.notes || 'لقاء تفاعلي مخصص لبناء الوعي وتطوير المهارات الحياتية.')}
                 </p>
-                <div class="pt-2 flex flex-wrap items-center gap-3">
+                <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     data-book-subject="${escapeHtml(activeEvent.title)}"
                     data-book-date="${escapeHtml(activeEvent.date)}"
-                    class="prefill-booking-btn px-4 py-2.5 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                    data-book-time="${escapeHtml(activeEvent.time)}"
+                    class="prefill-booking-btn min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
                   >
                     احجز عبر النموذج
                   </button>
-                  <a
-                    href="${buildWhatsAppUrl(waText)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="px-4 py-2.5 rounded-lg bg-botanical hover:bg-sage text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
-                  >
-                    استفسار وحجز واتساب
-                  </a>
+                  ${
+                    showWa
+                      ? `<a
+                          href="${buildWhatsAppUrl(waText)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-botanical hover:bg-sage text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                        >
+                          استفسار وحجز واتساب
+                        </a>`
+                      : ''
+                  }
                 </div>
               </div>
             `;
@@ -2960,7 +3067,7 @@
                   type="button"
                   data-book-subject="جلسة كوتشينج فردية"
                   data-book-date="${escapeHtml(uiState.selectedDate)}"
-                  class="prefill-booking-btn px-4 py-2.5 rounded-lg bg-navy hover:bg-navy/90 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                  class="prefill-booking-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-navy hover:bg-navy/90 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
                 >
                   اطلب جلسة خاصة في هذا التاريخ
                 </button>
@@ -3008,18 +3115,55 @@
           if (!select) return;
           const prevVal = select.value;
 
-          const options = [
+          const individualOptions = [
             'جلسة كوتشينج فردية (توازن ووضوح)',
             ...coachState.specializations.map((s) => `استشارة: ${s.title}`),
-            ...coachState.courses.map((c) => `تسجيل ${c.type}: ${c.title}`),
             'تنسيق ورشة عمل أو محاضرة تحفيزية',
           ];
 
-          select.innerHTML = options
-            .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
-            .join('');
+          const sortedEvents = [...(coachState.events || [])].sort((a, b) => a.date.localeCompare(b.date));
 
-          if (prevVal && options.includes(prevVal)) {
+          const htmlParts = [
+            `<optgroup label="الجلسات الفردية والمحاور التخصصية">
+              ${individualOptions
+                .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+                .join('')}
+            </optgroup>`,
+          ];
+
+          if (coachState.courses.length) {
+            htmlParts.push(`
+              <optgroup label="الكورسات وورش العمل والبرامج">
+                ${coachState.courses
+                  .map((c) => {
+                    const val = `تسجيل ${c.type}: ${c.title}`;
+                    const linkedEv = findEventForCourse(c);
+                    const dateAttr = linkedEv ? ` data-event-date="${escapeHtml(linkedEv.date)}" data-event-time="${escapeHtml(linkedEv.time)}" data-event-mode="${escapeHtml(linkedEv.mode)}"` : '';
+                    const labelSuffix = linkedEv ? ` (${formatArabicDate(linkedEv.date)})` : '';
+                    return `<option value="${escapeHtml(val)}" data-course-id="${escapeHtml(c.id)}"${dateAttr}>${escapeHtml(val + labelSuffix)}</option>`;
+                  })
+                  .join('')}
+              </optgroup>
+            `);
+          }
+
+          if (sortedEvents.length) {
+            htmlParts.push(`
+              <optgroup label="المواعيد والفعاليات المجدولة في التقويم">
+                ${sortedEvents
+                  .map((ev) => {
+                    const label = `${ev.title} (${formatArabicDate(ev.date)})`;
+                    return `<option value="${escapeHtml(ev.title)}" data-event-id="${escapeHtml(ev.id)}" data-event-date="${escapeHtml(ev.date)}" data-event-time="${escapeHtml(ev.time)}" data-event-mode="${escapeHtml(ev.mode)}">${escapeHtml(label)}</option>`;
+                  })
+                  .join('')}
+              </optgroup>
+            `);
+          }
+
+          select.innerHTML = htmlParts.join('');
+
+          const allValues = Array.from(select.options).map((o) => o.value);
+          if (prevVal && allValues.includes(prevVal)) {
             select.value = prevVal;
           }
         }
@@ -3070,8 +3214,8 @@
                 const meta = SOCIAL_PLATFORM_META[soc.platform] || SOCIAL_PLATFORM_META.website;
                 const displayTitle = soc.label && soc.label !== meta.label ? `${meta.label}: ${soc.label}` : meta.label;
                 const btnClasses = darkSurface
-                  ? 'w-10 h-10 rounded-xl border border-white/15 bg-white/10 text-white hover:bg-white hover:text-charcoal hover:border-white transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze'
-                  : `w-10 h-10 rounded-xl border border-charcoal/15 bg-white ${meta.colorClass} hover:border-bronze hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze`;
+                  ? 'w-11 h-11 rounded-xl border border-white/15 bg-white/10 text-white hover:bg-white hover:text-charcoal hover:border-white transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze'
+                  : `w-11 h-11 rounded-xl border border-charcoal/15 bg-white ${meta.colorClass} hover:border-bronze hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze`;
                 return `
                   <a
                     href="${escapeHtml(soc.url)}"
@@ -3221,8 +3365,8 @@
           document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
             const active = btn.getAttribute('data-admin-tab') === uiState.adminTab;
             btn.className = active
-              ? 'admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors'
-              : 'admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors';
+              ? 'admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors'
+              : 'admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors';
           });
 
           const container = document.getElementById('admin-tab-content');
@@ -3268,37 +3412,37 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label for="adm-cnt-whatsapp" class="block text-xs font-semibold text-charcoal mb-1">رقم الواتساب (مع رمز الدولة بدون +)</label>
-                  <input id="adm-cnt-whatsapp" type="text" dir="ltr" value="${escapeHtml(c.whatsapp || '')}" placeholder="971501388878" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm text-left tabular-nums focus:outline-none focus:border-bronze" />
+                  <input id="adm-cnt-whatsapp" type="tel" inputmode="tel" dir="ltr" value="${escapeHtml(c.whatsapp || '')}" placeholder="971501388878" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left tabular-nums focus:outline-none focus:border-bronze" />
                 </div>
                 <div>
                   <label for="adm-cnt-phone" class="block text-xs font-semibold text-charcoal mb-1">رقم الهاتف للاتصال المباشر</label>
-                  <input id="adm-cnt-phone" type="text" dir="ltr" value="${escapeHtml(c.phone || '')}" placeholder="971501388878" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm text-left tabular-nums focus:outline-none focus:border-bronze" />
+                  <input id="adm-cnt-phone" type="tel" inputmode="tel" dir="ltr" value="${escapeHtml(c.phone || '')}" placeholder="971501388878" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left tabular-nums focus:outline-none focus:border-bronze" />
                 </div>
                 <div>
                   <label for="adm-cnt-email" class="block text-xs font-semibold text-charcoal mb-1">البريد الإلكتروني الرسمي</label>
-                  <input id="adm-cnt-email" type="email" dir="ltr" value="${escapeHtml(c.email || '')}" placeholder="noura19999@gmail.com" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm text-left focus:outline-none focus:border-bronze" />
+                  <input id="adm-cnt-email" type="email" inputmode="email" dir="ltr" value="${escapeHtml(c.email || '')}" placeholder="noura19999@gmail.com" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left focus:outline-none focus:border-bronze" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
-                  <input id="adm-cnt-show-phone" type="checkbox" ${c.showPhonePublic ? 'checked' : ''} class="mt-0.5 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
+                <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
+                  <input id="adm-cnt-show-phone" type="checkbox" ${c.showPhonePublic ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
                   <span class="text-xs text-charcoal leading-relaxed">
                     <strong class="block font-semibold">إظهار رقم الهاتف للزوار</strong>
                     عند عدم التحديد يظل الرقم مخفياً ولا يظهر نصياً في الصفحة.
                   </span>
                 </label>
 
-                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
-                  <input id="adm-cnt-show-wa" type="checkbox" ${c.showWhatsappBtn !== false ? 'checked' : ''} class="mt-0.5 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
+                <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
+                  <input id="adm-cnt-show-wa" type="checkbox" ${c.showWhatsappBtn !== false ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
                   <span class="text-xs text-charcoal leading-relaxed">
                     <strong class="block font-semibold">إظهار أزرار واتساب المباشرة</strong>
                     ربط مباشر برقم الواتساب دون عرض الأرقام نصياً.
                   </span>
                 </label>
 
-                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
-                  <input id="adm-cnt-show-email" type="checkbox" ${c.showEmailPublic !== false ? 'checked' : ''} class="mt-0.5 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
+                <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
+                  <input id="adm-cnt-show-email" type="checkbox" ${c.showEmailPublic !== false ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
                   <span class="text-xs text-charcoal leading-relaxed">
                     <strong class="block font-semibold">إظهار البريد الإلكتروني</strong>
                     عرض أو إخفاء البريد الإلكتروني في تذييل الموقع.
@@ -3320,31 +3464,31 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label for="adm-soc-platform" class="block text-xs font-semibold text-charcoal mb-1">المنصة</label>
-                    <select id="adm-soc-platform" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-sm">
+                    <select id="adm-soc-platform" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm">
                       ${platformOptions}
                     </select>
                   </div>
                   <div>
                     <label for="adm-soc-url" class="block text-xs font-semibold text-charcoal mb-1">اسم المستخدم (@) أو الرابط المباشر</label>
-                    <input id="adm-soc-url" type="text" dir="ltr" required value="${escapeHtml(editingSocial ? editingSocial.url : '')}" placeholder="@noura_198024 أو https://..." class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-sm text-left" />
+                    <input id="adm-soc-url" type="text" dir="ltr" required value="${escapeHtml(editingSocial ? editingSocial.url : '')}" placeholder="@noura_198024 أو https://..." class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm text-left" />
                   </div>
                   <div>
                     <label for="adm-soc-label" class="block text-xs font-semibold text-charcoal mb-1">اسم تعريفي عند التمرير (اختياري)</label>
-                    <input id="adm-soc-label" type="text" value="${escapeHtml(editingSocial ? editingSocial.label : '')}" placeholder="مثال: @noura_198024" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-sm" />
+                    <input id="adm-soc-label" type="text" value="${escapeHtml(editingSocial ? editingSocial.label : '')}" placeholder="مثال: @noura_198024" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm" />
                   </div>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <label class="inline-flex items-center gap-2 text-xs font-medium text-charcoal cursor-pointer">
-                    <input id="adm-soc-visible" type="checkbox" ${editingSocial ? (editingSocial.visible !== false ? 'checked' : '') : 'checked'} class="rounded border-charcoal/30 text-bronze focus:ring-bronze" />
+                  <label class="inline-flex items-center gap-2 text-xs font-medium text-charcoal cursor-pointer min-h-[40px]">
+                    <input id="adm-soc-visible" type="checkbox" ${editingSocial ? (editingSocial.visible !== false ? 'checked' : '') : 'checked'} class="w-4 h-4 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
                     <span>إظهار الأيقونة للزوار (أزل التحديد لعدم إظهارها)</span>
                   </label>
 
                   <div class="flex items-center gap-2">
-                    <button type="submit" class="px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors">
+                    <button type="submit" class="min-h-[42px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors">
                       ${editingSocial ? 'حفظ التعديلات' : 'إضافة الحساب'}
                     </button>
-                    ${editingSocial ? `<button type="button" id="adm-soc-cancel" class="px-3.5 py-2 rounded-lg border border-charcoal/20 bg-white text-xs font-semibold">إلغاء</button>` : ''}
+                    ${editingSocial ? `<button type="button" id="adm-soc-cancel" class="min-h-[42px] px-3.5 py-2 rounded-lg border border-charcoal/20 bg-white text-xs font-semibold">إلغاء</button>` : ''}
                   </div>
                 </div>
               </form>
@@ -3359,7 +3503,7 @@
                           return `
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10">
                               <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-9 h-9 rounded-xl bg-white border border-charcoal/10 ${meta.colorClass} flex items-center justify-center shrink-0">
+                                <span class="w-10 h-10 rounded-xl bg-white border border-charcoal/10 ${meta.colorClass} flex items-center justify-center shrink-0">
                                   ${meta.svg}
                                 </span>
                                 <div class="min-w-0">
@@ -3372,12 +3516,12 @@
                                   <p class="text-xs text-charcoal/70 truncate mt-0.5" dir="ltr">${escapeHtml(soc.label || soc.url)} · ${escapeHtml(soc.url)}</p>
                                 </div>
                               </div>
-                              <div class="flex items-center gap-3 shrink-0">
-                                <button type="button" data-toggle-soc="${escapeHtml(soc.id)}" class="adm-toggle-soc-btn text-xs font-semibold ${isVisible ? 'text-charcoal/75 hover:text-charcoal' : 'text-botanical'} hover:underline">
+                              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" data-toggle-soc="${escapeHtml(soc.id)}" class="adm-toggle-soc-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold ${isVisible ? 'text-charcoal/80 hover:text-charcoal' : 'text-botanical'}">
                                   ${isVisible ? 'عدم إظهار' : 'إظهار'}
                                 </button>
-                                <button type="button" data-edit-soc="${escapeHtml(soc.id)}" class="adm-edit-soc-btn text-xs font-semibold text-bronze hover:underline">تعديل</button>
-                                <button type="button" data-del-soc="${escapeHtml(soc.id)}" class="adm-del-soc-btn text-xs font-semibold text-red-700 hover:underline">حذف</button>
+                                <button type="button" data-edit-soc="${escapeHtml(soc.id)}" class="adm-edit-soc-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
+                                <button type="button" data-del-soc="${escapeHtml(soc.id)}" class="adm-del-soc-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
                               </div>
                             </div>
                           `;
@@ -3397,37 +3541,37 @@
           container.innerHTML = `
             <!-- Profile Form -->
             <form id="admin-profile-form" class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-4">
-              <div class="flex items-center justify-between gap-3 pb-3 border-b border-charcoal/10">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-charcoal/10">
                 <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">الهوية والنبذة التعريفية</h3>
-                <button type="submit" class="px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors">
+                <button type="submit" class="min-h-[42px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors">
                   حفظ البيانات الأساسية
                 </button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-semibold text-charcoal mb-1">اسم الكوتش</label>
-                  <input id="adm-prof-name" type="text" value="${escapeHtml(p.name)}" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze" />
+                  <input id="adm-prof-name" type="text" value="${escapeHtml(p.name)}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-charcoal mb-1">عنوان الشعار في الرأس</label>
-                  <input id="adm-prof-brand" type="text" value="${escapeHtml(p.brandTitle)}" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze" />
+                  <input id="adm-prof-brand" type="text" value="${escapeHtml(p.brandTitle)}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
                 </div>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-charcoal mb-1">الوصف المهني (Tagline)</label>
-                <input id="adm-prof-tagline" type="text" value="${escapeHtml(p.tagline)}" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze" />
+                <input id="adm-prof-tagline" type="text" value="${escapeHtml(p.tagline)}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-charcoal mb-1">العنوان الرئيسي في الواجهة (Hero Headline)</label>
-                <input id="adm-prof-headline" type="text" value="${escapeHtml(p.heroHeadline)}" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze" />
+                <input id="adm-prof-headline" type="text" value="${escapeHtml(p.heroHeadline)}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-charcoal mb-1">النص التمهيدي (Hero Subheadline)</label>
-                <textarea id="adm-prof-sub" rows="2" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze">${escapeHtml(p.heroSubheadline)}</textarea>
+                <textarea id="adm-prof-sub" rows="2" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze">${escapeHtml(p.heroSubheadline)}</textarea>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-charcoal mb-1">النبذة والسيرة الإرشادية (افصل الفقرات بسطر فارغ)</label>
-                <textarea id="adm-prof-bio" rows="4" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze">${escapeHtml(p.bio)}</textarea>
+                <textarea id="adm-prof-bio" rows="4" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze">${escapeHtml(p.bio)}</textarea>
               </div>
             </form>
 
@@ -3435,8 +3579,8 @@
             <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-4">
               <h3 class="font-display font-bold text-base sm:text-lg text-charcoal pb-3 border-b border-charcoal/10">المهارات والكفاءات</h3>
               <form id="admin-add-skill-form" class="flex flex-wrap gap-2">
-                <input id="adm-new-skill" type="text" placeholder="أضف مهارة جديدة..." class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-charcoal/20 text-sm focus:outline-none focus:border-bronze" />
-                <button type="submit" class="px-4 py-2 rounded-lg bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-navy/90 transition-colors whitespace-nowrap">
+                <input id="adm-new-skill" type="text" placeholder="أضف مهارة جديدة..." class="flex-1 min-w-[200px] min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
+                <button type="submit" class="min-h-[44px] px-4 py-2 rounded-lg bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-navy/90 transition-colors whitespace-nowrap">
                   إضافة مهارة
                 </button>
               </form>
@@ -3444,11 +3588,11 @@
                 ${coachState.skills
                   .map(
                     (sk, idx) => `
-                      <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-sand border border-charcoal/10">
-                        <input type="text" data-skill-idx="${idx}" value="${escapeHtml(sk)}" class="adm-skill-input flex-1 bg-transparent text-sm font-medium text-charcoal focus:outline-none" />
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-sand border border-charcoal/10">
+                        <input type="text" data-skill-idx="${idx}" value="${escapeHtml(sk)}" class="adm-skill-input flex-1 min-h-[38px] bg-transparent text-base sm:text-sm font-medium text-charcoal focus:outline-none" />
                         <div class="flex items-center gap-2 shrink-0">
-                          <button type="button" data-save-skill="${idx}" class="adm-save-skill-btn text-xs font-semibold text-botanical hover:underline">حفظ</button>
-                          <button type="button" data-del-skill="${idx}" class="adm-del-skill-btn text-xs font-semibold text-red-700 hover:underline">حذف</button>
+                          <button type="button" data-save-skill="${idx}" class="adm-save-skill-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-botanical/30 text-xs font-semibold text-botanical hover:bg-sage/10">حفظ</button>
+                          <button type="button" data-del-skill="${idx}" class="adm-del-skill-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
                         </div>
                       </div>
                     `
@@ -3464,22 +3608,22 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">اسم المحور</label>
-                    <input id="adm-spec-title" type="text" required value="${escapeHtml(editingSpec ? editingSpec.title : '')}" placeholder="مثال: التوازن الحياتي والأسري" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-sm" />
+                    <input id="adm-spec-title" type="text" required value="${escapeHtml(editingSpec ? editingSpec.title : '')}" placeholder="مثال: التوازن الحياتي والأسري" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">نقاط التركيز</label>
-                    <input id="adm-spec-focus" type="text" value="${escapeHtml(editingSpec ? editingSpec.focus : '')}" placeholder="مثال: العلاقات · الوعي · الاتزان" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-sm" />
+                    <input id="adm-spec-focus" type="text" value="${escapeHtml(editingSpec ? editingSpec.focus : '')}" placeholder="مثال: العلاقات · الوعي · الاتزان" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm" />
                   </div>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-charcoal mb-1">وصف المحور</label>
-                  <textarea id="adm-spec-desc" rows="2" required placeholder="وصف مختصر لما يقدمه هذا المحور..." class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-sm">${escapeHtml(editingSpec ? editingSpec.description : '')}</textarea>
+                  <textarea id="adm-spec-desc" rows="2" required placeholder="وصف مختصر لما يقدمه هذا المحور..." class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm">${escapeHtml(editingSpec ? editingSpec.description : '')}</textarea>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="submit" class="px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs font-semibold">
+                  <button type="submit" class="min-h-[42px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
                     ${editingSpec ? 'تحديث المحور' : 'إضافة محور جديد'}
                   </button>
-                  ${editingSpec ? `<button type="button" id="adm-spec-cancel" class="px-3.5 py-2 rounded-lg border border-charcoal/20 bg-white text-xs font-semibold">إلغاء التعديل</button>` : ''}
+                  ${editingSpec ? `<button type="button" id="adm-spec-cancel" class="min-h-[42px] px-3.5 py-2 rounded-lg border border-charcoal/20 bg-white text-xs sm:text-sm font-semibold">إلغاء التعديل</button>` : ''}
                 </div>
               </form>
 
@@ -3492,9 +3636,9 @@
                           <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(sp.title)}</p>
                           <p class="text-xs text-charcoal/70 mt-0.5">${escapeHtml(sp.focus)}</p>
                         </div>
-                        <div class="flex items-center gap-3 shrink-0">
-                          <button type="button" data-edit-spec="${escapeHtml(sp.id)}" class="adm-edit-spec-btn text-xs font-semibold text-bronze hover:underline">تعديل</button>
-                          <button type="button" data-del-spec="${escapeHtml(sp.id)}" class="adm-del-spec-btn text-xs font-semibold text-red-700 hover:underline">حذف</button>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                          <button type="button" data-edit-spec="${escapeHtml(sp.id)}" class="adm-edit-spec-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
+                          <button type="button" data-del-spec="${escapeHtml(sp.id)}" class="adm-del-spec-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
                         </div>
                       </div>
                     `
@@ -3516,32 +3660,32 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">مسمى الشهادة</label>
-                    <input id="adm-cert-title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="مثال: مدرب دولي معتمد" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
+                    <input id="adm-cert-title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="مثال: مدرب دولي معتمد" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">الجهة المانحة</label>
-                    <input id="adm-cert-issuer" type="text" required value="${escapeHtml(editing ? editing.issuer : '')}" placeholder="مثال: البورد الألماني للتدريب والاستشارات" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
+                    <input id="adm-cert-issuer" type="text" required value="${escapeHtml(editing ? editing.issuer : '')}" placeholder="مثال: البورد الألماني للتدريب والاستشارات" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
                   </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">سنة الاعتماد</label>
-                    <input id="adm-cert-year" type="text" required value="${escapeHtml(editing ? editing.year : '2024')}" placeholder="2024" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm tabular-nums" />
+                    <input id="adm-cert-year" type="text" inputmode="numeric" required value="${escapeHtml(editing ? editing.year : '2024')}" placeholder="2024" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm tabular-nums" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">رابط صورة الشهادة (اختياري)</label>
-                    <input id="adm-cert-url" type="url" dir="ltr" value="${escapeHtml(editing ? editing.imageUrl : '')}" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm text-left" />
+                    <input id="adm-cert-url" type="url" inputmode="url" dir="ltr" value="${escapeHtml(editing ? editing.imageUrl : '')}" placeholder="https://..." class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left" />
                   </div>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-charcoal mb-1">نبذة عن الشهادة</label>
-                  <textarea id="adm-cert-desc" rows="2" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm">${escapeHtml(editing ? editing.description : '')}</textarea>
+                  <textarea id="adm-cert-desc" rows="2" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm">${escapeHtml(editing ? editing.description : '')}</textarea>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="submit" class="px-5 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
+                  <button type="submit" class="min-h-[42px] px-5 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
                     ${editing ? 'حفظ التعديلات' : 'إضافة الشهادة'}
                   </button>
-                  ${editing ? `<button type="button" id="adm-cert-cancel" class="px-4 py-2 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-semibold">إلغاء</button>` : ''}
+                  ${editing ? `<button type="button" id="adm-cert-cancel" class="min-h-[42px] px-4 py-2 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-semibold">إلغاء</button>` : ''}
                 </div>
               </form>
             </div>
@@ -3556,9 +3700,9 @@
                         <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(c.title)}</p>
                         <p class="text-xs text-charcoal/70 mt-0.5">${escapeHtml(c.issuer)} · <span class="tabular-nums">${escapeHtml(c.year)}</span></p>
                       </div>
-                      <div class="flex items-center gap-3 shrink-0">
-                        <button type="button" data-edit-cert="${escapeHtml(c.id)}" class="adm-edit-cert-btn text-xs font-semibold text-bronze hover:underline">تعديل</button>
-                        <button type="button" data-del-cert="${escapeHtml(c.id)}" class="adm-del-cert-btn text-xs font-semibold text-red-700 hover:underline">حذف</button>
+                      <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" data-edit-cert="${escapeHtml(c.id)}" class="adm-edit-cert-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
+                        <button type="button" data-del-cert="${escapeHtml(c.id)}" class="adm-del-cert-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
                       </div>
                     </div>
                   `
@@ -3579,36 +3723,37 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   <div class="sm:col-span-2">
                     <label class="block text-xs font-semibold text-charcoal mb-1">عنوان الكورس / الورشة</label>
-                    <input id="adm-crs-title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="مثال: صناعة التوازن الأسري" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
+                    <input id="adm-crs-title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="مثال: صناعة التوازن الأسري" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">النوع</label>
-                    <select id="adm-crs-type" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm bg-white">
+                    <select id="adm-crs-type" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm bg-white">
                       <option value="كورس" ${editing?.type === 'كورس' ? 'selected' : ''}>كورس</option>
                       <option value="ورشة" ${editing?.type === 'ورشة' ? 'selected' : ''}>ورشة</option>
+                      <option value="برنامج" ${editing?.type === 'برنامج' ? 'selected' : ''}>برنامج</option>
                       <option value="جلسة" ${editing?.type === 'جلسة' ? 'selected' : ''}>جلسة</option>
                     </select>
                   </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">المدة</label>
-                    <input id="adm-crs-duration" type="text" required value="${escapeHtml(editing ? editing.duration : '')}" placeholder="مثال: برنامج تطبيقي · حضوري وأونلاين" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
+                    <label class="block text-xs font-semibold text-charcoal mb-1">المدة / وصف التنفيذ</label>
+                    <input id="adm-crs-duration" type="text" required value="${escapeHtml(editing ? editing.duration : '')}" placeholder="مثال: برنامج تطبيقي · حضوري وأونلاين" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">رابط التسجيل (اختياري، اتركه #booking للحجز الداخلي)</label>
-                    <input id="adm-crs-url" type="text" dir="ltr" value="${escapeHtml(editing ? editing.registrationUrl : '#booking')}" placeholder="#booking" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm text-left" />
+                    <input id="adm-crs-url" type="text" inputmode="url" dir="ltr" value="${escapeHtml(editing ? editing.registrationUrl : '#booking')}" placeholder="#booking" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left" />
                   </div>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-charcoal mb-1">وصف البرنامج</label>
-                  <textarea id="adm-crs-desc" rows="2" required class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm">${escapeHtml(editing ? editing.description : '')}</textarea>
+                  <textarea id="adm-crs-desc" rows="2" required class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm">${escapeHtml(editing ? editing.description : '')}</textarea>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="submit" class="px-5 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
+                  <button type="submit" class="min-h-[42px] px-5 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
                     ${editing ? 'حفظ التعديلات' : 'إضافة البرنامج'}
                   </button>
-                  ${editing ? `<button type="button" id="adm-crs-cancel" class="px-4 py-2 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-semibold">إلغاء</button>` : ''}
+                  ${editing ? `<button type="button" id="adm-crs-cancel" class="min-h-[42px] px-4 py-2 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-semibold">إلغاء</button>` : ''}
                 </div>
               </form>
             </div>
@@ -3616,20 +3761,22 @@
             <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-3">
               <h4 class="font-display font-bold text-base text-charcoal pb-2 border-b border-charcoal/10">البرامج والورش النشطة (${coachState.courses.length})</h4>
               ${coachState.courses
-                .map(
-                  (c) => `
+                .map((c) => {
+                  const linkedEv = findEventForCourse(c);
+                  return `
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-sand border border-charcoal/10">
                       <div>
                         <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(c.title)}</p>
                         <p class="text-xs text-charcoal/70 mt-0.5">${escapeHtml(c.type)} · ${escapeHtml(c.duration)}</p>
+                        ${linkedEv ? `<p class="text-[11px] text-botanical font-medium mt-1 tabular-nums">مرتبط بموعد في التقويم: ${escapeHtml(formatArabicDate(linkedEv.date))} (${escapeHtml(linkedEv.mode)})</p>` : ''}
                       </div>
-                      <div class="flex items-center gap-3 shrink-0">
-                        <button type="button" data-edit-crs="${escapeHtml(c.id)}" class="adm-edit-crs-btn text-xs font-semibold text-bronze hover:underline">تعديل</button>
-                        <button type="button" data-del-crs="${escapeHtml(c.id)}" class="adm-del-crs-btn text-xs font-semibold text-red-700 hover:underline">حذف</button>
+                      <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" data-edit-crs="${escapeHtml(c.id)}" class="adm-edit-crs-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
+                        <button type="button" data-del-crs="${escapeHtml(c.id)}" class="adm-del-crs-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
                       </div>
                     </div>
-                  `
-                )
+                  `;
+                })
                 .join('')}
             </div>
           `;
@@ -3648,11 +3795,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   <div class="sm:col-span-2">
                     <label class="block text-xs font-semibold text-charcoal mb-1">عنوان الفعالية</label>
-                    <input id="adm-evt-title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="مثال: ورشة الذكاء العاطفي" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
+                    <input id="adm-evt-title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="مثال: ورشة الذكاء العاطفي" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">التصنيف</label>
-                    <select id="adm-evt-type" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm bg-white">
+                    <select id="adm-evt-type" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm bg-white">
                       <option value="كورس" ${editing?.type === 'كورس' ? 'selected' : ''}>كورس</option>
                       <option value="ورشة" ${editing?.type === 'ورشة' ? 'selected' : ''}>ورشة</option>
                       <option value="إيفنت" ${editing?.type === 'إيفنت' ? 'selected' : ''}>إيفنت</option>
@@ -3663,29 +3810,38 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">التاريخ (YYYY-MM-DD)</label>
-                    <input id="adm-evt-date" type="date" required value="${escapeHtml(editing ? editing.date : '2026-12-15')}" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm tabular-nums" />
+                    <input id="adm-evt-date" type="date" required value="${escapeHtml(editing ? editing.date : '2026-12-15')}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm tabular-nums" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">الوقت</label>
-                    <input id="adm-evt-time" type="text" required value="${escapeHtml(editing ? editing.time : '6:00 مساءً - 8:00 مساءً')}" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm" />
+                    <input id="adm-evt-time" type="text" required value="${escapeHtml(editing ? editing.time : '6:00 مساءً - 8:00 مساءً')}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-charcoal mb-1">المكان / النمط</label>
-                    <select id="adm-evt-mode" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm bg-white">
+                    <select id="adm-evt-mode" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm bg-white">
                       <option value="أونلاين" ${editing?.mode === 'أونلاين' ? 'selected' : ''}>أونلاين</option>
                       <option value="حضوري" ${editing?.mode === 'حضوري' ? 'selected' : ''}>حضوري</option>
                     </select>
                   </div>
                 </div>
                 <div>
+                  <label class="block text-xs font-semibold text-charcoal mb-1">ربط بكورس أو ورشة (اختياري — يُظهر الموعد في بطاقة البرنامج)</label>
+                  <select id="adm-evt-course" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm bg-white">
+                    <option value="">بدون ربط ببرنامج محدد</option>
+                    ${coachState.courses
+                      .map((c) => `<option value="${escapeHtml(c.id)}" ${editing?.courseId === c.id ? 'selected' : ''}>${escapeHtml(c.type)}: ${escapeHtml(c.title)}</option>`)
+                      .join('')}
+                  </select>
+                </div>
+                <div>
                   <label class="block text-xs font-semibold text-charcoal mb-1">ملاحظات وتفاصيل الفعالية</label>
-                  <textarea id="adm-evt-notes" rows="2" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm">${escapeHtml(editing ? editing.notes : '')}</textarea>
+                  <textarea id="adm-evt-notes" rows="2" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm">${escapeHtml(editing ? editing.notes : '')}</textarea>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="submit" class="px-5 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
+                  <button type="submit" class="min-h-[42px] px-5 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
                     ${editing ? 'حفظ التعديلات' : 'إضافة إلى التقويم'}
                   </button>
-                  ${editing ? `<button type="button" id="adm-evt-cancel" class="px-4 py-2 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-semibold">إلغاء</button>` : ''}
+                  ${editing ? `<button type="button" id="adm-evt-cancel" class="min-h-[42px] px-4 py-2 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-semibold">إلغاء</button>` : ''}
                 </div>
               </form>
             </div>
@@ -3693,35 +3849,72 @@
             <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-3">
               <h4 class="font-display font-bold text-base text-charcoal pb-2 border-b border-charcoal/10">المواعيد المجدولة (${sortedEvents.length})</h4>
               ${sortedEvents
-                .map(
-                  (ev) => `
+                .map((ev) => {
+                  const linkedCourse = ev.courseId ? coachState.courses.find((c) => c.id === ev.courseId) : null;
+                  return `
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-sand border border-charcoal/10">
                       <div>
                         <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(ev.title)}</p>
                         <p class="text-xs text-charcoal/70 mt-0.5 tabular-nums">${escapeHtml(ev.type)} · ${escapeHtml(ev.date)} · ${escapeHtml(ev.time)} · ${escapeHtml(ev.mode)}</p>
+                        ${linkedCourse ? `<p class="text-[11px] text-botanical font-medium mt-1">مرتبط بالبرنامج: ${escapeHtml(linkedCourse.title)}</p>` : ''}
                       </div>
-                      <div class="flex items-center gap-3 shrink-0">
-                        <button type="button" data-edit-evt="${escapeHtml(ev.id)}" class="adm-edit-evt-btn text-xs font-semibold text-bronze hover:underline">تعديل</button>
-                        <button type="button" data-del-evt="${escapeHtml(ev.id)}" class="adm-del-evt-btn text-xs font-semibold text-red-700 hover:underline">حذف</button>
+                      <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" data-edit-evt="${escapeHtml(ev.id)}" class="adm-edit-evt-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
+                        <button type="button" data-del-evt="${escapeHtml(ev.id)}" class="adm-del-evt-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
                       </div>
                     </div>
-                  `
-                )
+                  `;
+                })
                 .join('')}
             </div>
           `;
         }
 
         // ---------- Booking Helper ----------
-        function prefillBooking(subject, preferredDate) {
+        function updateBookingPrefillHint(dateStr, timeStr) {
+          const hintEl = document.getElementById('booking-prefill-hint');
+          if (!hintEl) return;
+          if (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+            const parts = [`تم ضبط التاريخ المقترح (${formatArabicDate(dateStr)})`];
+            if (timeStr) parts.push(`الوقت المجدول: ${timeStr}`);
+            hintEl.textContent = parts.join(' · ');
+            hintEl.classList.remove('hidden');
+          } else {
+            hintEl.textContent = '';
+            hintEl.classList.add('hidden');
+          }
+        }
+
+        function prefillBooking(subject, preferredDate, preferredTime) {
           const typeSelect = document.getElementById('booking-type');
           const dateInput = document.getElementById('booking-date');
+          const timeSelect = document.getElementById('booking-time');
           const bookingSection = document.getElementById('booking');
+          const bookingConfirm = document.getElementById('booking-confirmation');
+          const bookingErr = document.getElementById('booking-error');
+          const nameInput = document.getElementById('booking-name');
+
+          if (bookingConfirm) bookingConfirm.classList.add('hidden');
+          if (bookingErr) bookingErr.classList.add('hidden');
+
+          let resolvedDate = preferredDate && /^\d{4}-\d{2}-\d{2}$/.test(preferredDate) ? preferredDate : '';
+          let resolvedTime = preferredTime || '';
 
           if (typeSelect && subject) {
-            const existingOpt = Array.from(typeSelect.options).find((o) => o.value.includes(subject));
-            if (existingOpt) {
-              typeSelect.value = existingOpt.value;
+            const opts = Array.from(typeSelect.options);
+            const matchedOpt =
+              opts.find((o) => o.value === subject) ||
+              opts.find((o) => o.value.includes(subject)) ||
+              opts.find((o) => subject.includes(o.value));
+
+            if (matchedOpt) {
+              typeSelect.value = matchedOpt.value;
+              if (!resolvedDate && matchedOpt.dataset.eventDate) {
+                resolvedDate = matchedOpt.dataset.eventDate;
+              }
+              if (!resolvedTime && matchedOpt.dataset.eventTime) {
+                resolvedTime = matchedOpt.dataset.eventTime;
+              }
             } else {
               const newOpt = document.createElement('option');
               newOpt.value = subject;
@@ -3731,12 +3924,30 @@
             }
           }
 
-          if (dateInput && preferredDate && /^\d{4}-\d{2}-\d{2}$/.test(preferredDate)) {
-            dateInput.value = preferredDate;
+          if (dateInput && resolvedDate && /^\d{4}-\d{2}-\d{2}$/.test(resolvedDate)) {
+            dateInput.value = resolvedDate;
           }
+
+          if (timeSelect && resolvedTime) {
+            const mappedSlot = mapEventTimeToBookingSlot(resolvedTime);
+            if (mappedSlot && Array.from(timeSelect.options).some((o) => o.value === mappedSlot)) {
+              timeSelect.value = mappedSlot;
+            }
+          }
+
+          updateBookingPrefillHint(resolvedDate, resolvedTime);
 
           if (bookingSection) {
             bookingSection.scrollIntoView({ behavior: 'smooth' });
+          }
+          if (nameInput && !nameInput.value.trim()) {
+            setTimeout(() => {
+              try {
+                nameInput.focus({ preventScroll: true });
+              } catch {
+                // Ignore focus restriction
+              }
+            }, 350);
           }
           showToast('تم تجهيز خيار الحجز في النموذج بالأسفل');
         }
@@ -3790,8 +4001,11 @@
             const mode = img.getAttribute('data-img-fallback');
             if (!mode) return;
             img.style.display = 'none';
-            if (mode === 'next' && img.nextElementSibling) {
-              img.nextElementSibling.classList.remove('hidden');
+            const parentPic = img.parentElement && img.parentElement.tagName === 'PICTURE' ? img.parentElement : null;
+            if (parentPic) parentPic.style.display = 'none';
+            const nextSibling = parentPic ? parentPic.nextElementSibling : img.nextElementSibling;
+            if (mode === 'next' && nextSibling) {
+              nextSibling.classList.remove('hidden');
             }
           }
           document.addEventListener(
@@ -3831,35 +4045,7 @@
           });
           document.getElementById('site-share-copy')?.addEventListener('click', async () => {
             const urlToCopy = getSharePageUrl('#top') || window.location.href;
-            let copied = false;
-
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              try {
-                await navigator.clipboard.writeText(urlToCopy);
-                copied = true;
-              } catch {
-                copied = false;
-              }
-            }
-
-            if (!copied) {
-              try {
-                const tmp = document.createElement('textarea');
-                tmp.value = urlToCopy;
-                tmp.setAttribute('readonly', '');
-                tmp.style.position = 'fixed';
-                tmp.style.top = '-9999px';
-                tmp.style.opacity = '0';
-                document.body.appendChild(tmp);
-                tmp.focus();
-                tmp.select();
-                copied = document.execCommand('copy');
-                document.body.removeChild(tmp);
-              } catch {
-                copied = false;
-              }
-            }
-
+            const copied = await copyTextWithFallback(urlToCopy);
             if (copied) {
               showToast('تم نسخ رابط الموقع بنجاح — جاهز للمشاركة');
             } else {
@@ -3920,6 +4106,16 @@
           });
 
           // Public Delegated Clicks (Calendar Days, Events, Prefill Booking)
+          const scrollMobileToCalendarDetail = () => {
+            if (window.innerWidth >= 1024) return;
+            const detailEl = document.getElementById('calendar-detail-panel');
+            if (!detailEl) return;
+            const rect = detailEl.getBoundingClientRect();
+            if (rect.top > window.innerHeight - 130 || rect.top < 56) {
+              detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          };
+
           document.addEventListener('click', (e) => {
             const dayBtn = e.target.closest('.cal-day-btn');
             if (dayBtn) {
@@ -3930,6 +4126,7 @@
               );
               uiState.selectedEventId = match ? match.id : null;
               renderCalendar();
+              scrollMobileToCalendarDetail();
               return;
             }
 
@@ -3944,6 +4141,27 @@
                 uiState.calYear = y;
                 uiState.calMonth = m - 1;
                 renderCalendar();
+                scrollMobileToCalendarDetail();
+              }
+              return;
+            }
+
+            const jumpBtn = e.target.closest('.jump-to-calendar-btn');
+            if (jumpBtn) {
+              const evtId = jumpBtn.getAttribute('data-jump-event');
+              const ev = coachState.events.find((item) => item.id === evtId);
+              if (ev) {
+                if (uiState.calFilter !== 'الكل' && !matchesCalendarFilter(ev.type, uiState.calFilter)) {
+                  uiState.calFilter = 'الكل';
+                }
+                uiState.selectedEventId = ev.id;
+                uiState.selectedDate = ev.date;
+                const [y, m] = ev.date.split('-').map(Number);
+                uiState.calYear = y;
+                uiState.calMonth = m - 1;
+                renderCalendar();
+                document.getElementById('calendar')?.scrollIntoView({ behavior: 'smooth' });
+                showToast('تم تحديد موعد البرنامج في التقويم التفاعلي');
               }
               return;
             }
@@ -3952,70 +4170,136 @@
             if (bookBtn) {
               const subject = bookBtn.getAttribute('data-book-subject') || '';
               const date = bookBtn.getAttribute('data-book-date') || '';
-              prefillBooking(subject, date);
+              const time = bookBtn.getAttribute('data-book-time') || '';
+              prefillBooking(subject, date, time);
             }
           });
 
-          // Booking Form Submit
+          // Booking Form & Bi-directional Schedule Sync
           const bookingForm = document.getElementById('booking-form');
           const bookingErr = document.getElementById('booking-error');
           const bookingConfirm = document.getElementById('booking-confirmation');
+          const bookingTypeSelect = document.getElementById('booking-type');
+          const bookingDateEl = document.getElementById('booking-date');
+          const bookingTimeEl = document.getElementById('booking-time');
+          let lastBookingSummaryText = '';
+
+          bookingTypeSelect?.addEventListener('change', () => {
+            const opt = bookingTypeSelect.selectedOptions?.[0];
+            if (!opt) return;
+            const evDate = opt.dataset.eventDate || '';
+            const evTime = opt.dataset.eventTime || '';
+            if (evDate && /^\d{4}-\d{2}-\d{2}$/.test(evDate) && bookingDateEl) {
+              bookingDateEl.value = evDate;
+            }
+            if (evTime && bookingTimeEl) {
+              const slot = mapEventTimeToBookingSlot(evTime);
+              if (slot && Array.from(bookingTimeEl.options).some((o) => o.value === slot)) {
+                bookingTimeEl.value = slot;
+              }
+            }
+            updateBookingPrefillHint(evDate, evTime);
+          });
 
           bookingForm?.addEventListener('submit', (e) => {
             e.preventDefault();
-            const name = sanitizeText(document.getElementById('booking-name').value, 100);
-            const phone = sanitizeText(document.getElementById('booking-phone').value, 40);
-            const sessionType = sanitizeText(document.getElementById('booking-type').value, 160);
-            const date = document.getElementById('booking-date').value;
-            const time = sanitizeText(document.getElementById('booking-time').value, 100);
-            const notes = sanitizeText(document.getElementById('booking-notes').value, 400);
+            const nameInput = document.getElementById('booking-name');
+            const phoneInput = document.getElementById('booking-phone');
+            const name = sanitizeText(nameInput?.value || '', 100);
+            const phone = sanitizeText(phoneInput?.value || '', 40);
+            const sessionType = sanitizeText(bookingTypeSelect?.value || '', 160);
+            const date = bookingDateEl?.value || '';
+            const time = sanitizeText(bookingTimeEl?.value || '', 100);
+            const notes = sanitizeText(document.getElementById('booking-notes')?.value || '', 400);
 
-            if (!name || !phone || !date) {
-              bookingErr.textContent = 'يرجى تعبئة الاسم، رقم الجوال/واتساب، والتاريخ المفضل.';
+            if (!name || !phone || !sessionType || !date) {
+              bookingErr.textContent = 'يرجى تعبئة الاسم، رقم الجوال/واتساب، نوع الجلسة، والتاريخ المفضل.';
               bookingErr.classList.remove('hidden');
+              if (!name) nameInput?.focus();
+              else if (!phone) phoneInput?.focus();
+              else if (!date) bookingDateEl?.focus();
+              return;
+            }
+
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+              bookingErr.textContent = 'يرجى اختيار تاريخ صحيح للحجز.';
+              bookingErr.classList.remove('hidden');
+              bookingDateEl?.focus();
               return;
             }
 
             const digitsOnly = phone.replace(/\D/g, '');
-            if (digitsOnly.length < 7) {
+            if (digitsOnly.length < 7 || digitsOnly.length > 18) {
               bookingErr.textContent = 'يرجى إدخال رقم جوال أو واتساب صحيح للتواصل.';
               bookingErr.classList.remove('hidden');
+              phoneInput?.focus();
               return;
             }
 
             bookingErr.classList.add('hidden');
             const refCode = 'NR-' + Math.floor(1000 + Math.random() * 9000);
+            const selectedOpt = bookingTypeSelect?.selectedOptions?.[0];
+            const eventMode = sanitizeText(selectedOpt?.dataset?.eventMode || '', 40);
+            const eventScheduledTime = sanitizeText(selectedOpt?.dataset?.eventTime || '', 80);
+            const coachName = coachState.profile?.name || 'د. نورة النعيمي';
 
             document.getElementById('confirm-ref').textContent = `رقم الطلب: ${refCode}`;
             document.getElementById('confirm-details').innerHTML = `
               <p><strong>الاسم:</strong> ${escapeHtml(name)}</p>
               <p><strong>رقم التواصل:</strong> <span dir="ltr" class="inline-block tabular-nums">${escapeHtml(phone)}</span></p>
               <p><strong>البرنامج / الجلسة:</strong> ${escapeHtml(sessionType)}</p>
-              <p><strong>الموعد المقترح:</strong> <span class="tabular-nums">${escapeHtml(formatArabicDate(date))}</span> — ${escapeHtml(time)}</p>
+              ${eventMode ? `<p><strong>آلية الحضور:</strong> ${escapeHtml(eventMode)}</p>` : ''}
+              <p><strong>الموعد المقترح:</strong> <span class="tabular-nums">${escapeHtml(formatArabicDate(date))}</span> — ${escapeHtml(eventScheduledTime || time)}</p>
               ${notes ? `<p><strong>ملاحظات:</strong> ${escapeHtml(notes)}</p>` : ''}
             `;
 
             const waMessage = [
-              `مرحباً د. نورة النعيمي، أرغب بتأكيد طلب حجز (${refCode}):`,
+              `مرحباً ${coachName}، أرغب بتأكيد طلب حجز (${refCode}):`,
               `الاسم: ${name}`,
               `رقم التواصل: ${phone}`,
               `النوع: ${sessionType}`,
+              eventMode ? `آلية الحضور: ${eventMode}` : '',
               `التاريخ المفضل: ${formatArabicDate(date)}`,
-              `الوقت المفضل: ${time}`,
+              `الوقت المفضل: ${eventScheduledTime || time}`,
               notes ? `ملاحظات: ${notes}` : '',
             ]
               .filter(Boolean)
               .join('\n');
 
-            document.getElementById('confirm-whatsapp-link').setAttribute('href', buildWhatsAppUrl(waMessage));
+            lastBookingSummaryText = waMessage;
+
+            const confirmWaLink = document.getElementById('confirm-whatsapp-link');
+            if (confirmWaLink) {
+              const showWa = isWhatsappPublicEnabled();
+              confirmWaLink.classList.toggle('hidden', !showWa);
+              if (showWa) {
+                confirmWaLink.setAttribute('href', buildWhatsAppUrl(waMessage));
+              }
+            }
+
             bookingConfirm.classList.remove('hidden');
+            bookingConfirm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             showToast('تم تجهيز ملخص طلب الحجز بنجاح');
+          });
+
+          document.getElementById('confirm-copy-btn')?.addEventListener('click', async () => {
+            if (!lastBookingSummaryText) return;
+            const copied = await copyTextWithFallback(lastBookingSummaryText);
+            if (copied) {
+              showToast('تم نسخ ملخص الحجز بنجاح');
+            } else {
+              showToast('تعذر النسخ التلقائي من المتصفح');
+            }
           });
 
           document.getElementById('booking-reset-btn')?.addEventListener('click', () => {
             bookingForm.reset();
+            if (bookingDateEl) bookingDateEl.value = getDefaultBookingDate();
+            lastBookingSummaryText = '';
             bookingConfirm.classList.add('hidden');
             bookingErr.classList.add('hidden');
+            updateBookingPrefillHint('', '');
+            document.getElementById('booking-name')?.focus();
           });
 
           // Admin Login Form (Server-verified with Static Host Web Crypto Fallback)
@@ -4337,6 +4621,7 @@
               }
               if (await saveState()) {
                 renderPrograms();
+                renderCalendar();
                 renderBookingSelectOptions();
                 renderAdminTab();
                 showToast('تم حفظ الكورس / الورشة');
@@ -4350,6 +4635,8 @@
               const date = document.getElementById('adm-evt-date').value;
               const time = sanitizeText(document.getElementById('adm-evt-time').value, 80);
               const mode = sanitizeText(document.getElementById('adm-evt-mode').value, 80);
+              const rawCourseId = sanitizeText(document.getElementById('adm-evt-course')?.value || '', 40);
+              const courseId = rawCourseId && coachState.courses.some((c) => c.id === rawCourseId) ? rawCourseId : '';
               const notes = sanitizeText(document.getElementById('adm-evt-notes').value, 450);
               if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
 
@@ -4357,12 +4644,12 @@
               if (uiState.editingEventId) {
                 const idx = coachState.events.findIndex((ev) => ev.id === uiState.editingEventId);
                 if (idx !== -1) {
-                  coachState.events[idx] = { id: uiState.editingEventId, title, type, date, time, mode, notes };
+                  coachState.events[idx] = { id: uiState.editingEventId, title, type, date, time, mode, notes, courseId };
                 }
                 uiState.editingEventId = null;
               } else {
                 activeId = generateId('evt');
-                coachState.events.push({ id: activeId, title, type, date, time, mode, notes });
+                coachState.events.push({ id: activeId, title, type, date, time, mode, notes, courseId });
               }
 
               const [y, m] = date.split('-').map(Number);
@@ -4372,7 +4659,9 @@
               uiState.selectedEventId = activeId;
 
               if (await saveState()) {
+                renderPrograms();
                 renderCalendar();
+                renderBookingSelectOptions();
                 renderAdminTab();
                 showToast('تم حفظ الموعد في التقويم');
               }
@@ -4561,8 +4850,12 @@
             if (delCrs) {
               const id = delCrs.getAttribute('data-del-crs');
               coachState.courses = coachState.courses.filter((c) => c.id !== id);
+              coachState.events.forEach((ev) => {
+                if (ev.courseId === id) ev.courseId = '';
+              });
               if (await saveState()) {
                 renderPrograms();
+                renderCalendar();
                 renderBookingSelectOptions();
                 renderAdminTab();
                 showToast('تم حذف البرنامج');
@@ -4588,7 +4881,9 @@
               coachState.events = coachState.events.filter((ev) => ev.id !== id);
               if (uiState.selectedEventId === id) uiState.selectedEventId = null;
               if (await saveState()) {
+                renderPrograms();
                 renderCalendar();
+                renderBookingSelectOptions();
                 renderAdminTab();
                 showToast('تم حذف الموعد من التقويم');
               }
@@ -4815,7 +5110,7 @@
           });
         }
 
-        // ---------- Top Scroll Progress Bar ----------
+        // ---------- Top Scroll Progress Bar (Layout-Read Optimized) ----------
         function initScrollProgress() {
           const track = document.getElementById('scroll-progress-track');
           const bar = document.getElementById('scroll-progress-bar');
@@ -4823,29 +5118,33 @@
           const pctEl = document.getElementById('scroll-progress-pct');
           if (!bar || !track) return;
 
-          const sectionLabels = [
-            { id: 'booking', label: 'حجز الجلسات' },
-            { id: 'certificates', label: 'الشهادات والاعتمادات' },
-            { id: 'calendar', label: 'التقويم التفاعلي' },
-            { id: 'faq', label: 'الأسئلة الشائعة' },
-            { id: 'programs', label: 'الكورسات والورش' },
-            { id: 'about', label: 'السيرة والمهارات' },
-            { id: 'specializations', label: 'التخصصات' },
-          ];
+          const sectionTargets = [
+            { id: 'booking', label: 'حجز الجلسات', el: document.getElementById('booking') },
+            { id: 'certificates', label: 'الشهادات والاعتمادات', el: document.getElementById('certificates') },
+            { id: 'calendar', label: 'التقويم التفاعلي', el: document.getElementById('calendar') },
+            { id: 'faq', label: 'الأسئلة الشائعة', el: document.getElementById('faq') },
+            { id: 'programs', label: 'الكورسات والورش', el: document.getElementById('programs') },
+            { id: 'about', label: 'السيرة والمهارات', el: document.getElementById('about') },
+            { id: 'specializations', label: 'التخصصات', el: document.getElementById('specializations') },
+          ].filter((item) => item.el);
+
+          const thumbLinks = Array.from(document.querySelectorAll('#mobile-thumb-nav .thumb-nav-link')).map((link) => ({
+            link,
+            target: link.getAttribute('data-thumb-target') || '',
+          }));
 
           let rafId = null;
           let hideTimer = null;
           let isHovering = false;
+          let cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          let cachedViewportThreshold = window.innerHeight * 0.35;
+          let lastPct = -1;
+          let lastLabelText = '';
+          let lastActiveThumbKey = '';
 
-          const getActiveSectionLabel = () => {
-            const offset = window.innerHeight * 0.35;
-            for (const item of sectionLabels) {
-              const el = document.getElementById(item.id);
-              if (el && el.getBoundingClientRect().top <= offset) {
-                return item.label;
-              }
-            }
-            return 'البداية';
+          const refreshMetrics = () => {
+            cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            cachedViewportThreshold = window.innerHeight * 0.35;
           };
 
           const showBadgeTemporarily = (pct) => {
@@ -4870,18 +5169,45 @@
 
           const update = (fromScroll = false) => {
             rafId = null;
-            const doc = document.documentElement;
-            const scrollTop = window.scrollY || doc.scrollTop || 0;
-            const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
-            const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+            if (!cachedMaxScroll) refreshMetrics();
+            const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+            const progress = cachedMaxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / cachedMaxScroll)) : 0;
             const pct = Math.round(progress * 100);
 
             bar.style.transform = `scaleX(${progress.toFixed(4)})`;
-            track.setAttribute('aria-valuenow', String(pct));
+            if (pct !== lastPct) {
+              lastPct = pct;
+              track.setAttribute('aria-valuenow', String(pct));
+            }
 
-            if (pctEl) {
-              const label = getActiveSectionLabel();
-              pctEl.textContent = pct >= 98 ? 'نهاية الصفحة' : label;
+            let activeItem = null;
+            for (let i = 0; i < sectionTargets.length; i += 1) {
+              const item = sectionTargets[i];
+              if (item.el.getBoundingClientRect().top <= cachedViewportThreshold) {
+                activeItem = item;
+                break;
+              }
+            }
+
+            const activeSectionId = activeItem ? activeItem.id : '';
+            const nextLabelText = pct >= 98 ? 'نهاية الصفحة' : activeItem ? activeItem.label : 'البداية';
+            if (pctEl && nextLabelText !== lastLabelText) {
+              lastLabelText = nextLabelText;
+              pctEl.textContent = nextLabelText;
+            }
+
+            const nextThumbKey = pct >= 96 ? 'booking' : activeSectionId;
+            if (nextThumbKey !== lastActiveThumbKey) {
+              lastActiveThumbKey = nextThumbKey;
+              thumbLinks.forEach(({ link, target }) => {
+                const isActive = target === nextThumbKey;
+                if (target === 'booking') {
+                  link.classList.toggle('bg-bronze/10', isActive);
+                } else {
+                  link.classList.toggle('text-navy', isActive);
+                  link.classList.toggle('text-charcoal/75', !isActive);
+                }
+              });
             }
 
             if (fromScroll) {
@@ -4899,9 +5225,9 @@
             const rect = track.getBoundingClientRect();
             if (!rect.width) return;
             const ratio = Math.min(1, Math.max(0, (rect.right - e.clientX) / rect.width));
-            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            refreshMetrics();
             window.scrollTo({
-              top: Math.round(ratio * maxScroll),
+              top: Math.round(ratio * cachedMaxScroll),
               behavior: 'smooth',
             });
           });
@@ -4924,9 +5250,19 @@
 
           update(false);
           window.addEventListener('scroll', () => requestUpdate(true), { passive: true });
-          window.addEventListener('resize', () => requestUpdate(false), { passive: true });
+          window.addEventListener(
+            'resize',
+            () => {
+              refreshMetrics();
+              requestUpdate(false);
+            },
+            { passive: true }
+          );
           if ('ResizeObserver' in window) {
-            new ResizeObserver(() => requestUpdate(false)).observe(document.documentElement);
+            new ResizeObserver(() => {
+              refreshMetrics();
+              requestUpdate(false);
+            }).observe(document.documentElement);
           }
         }
 
@@ -5031,6 +5367,90 @@
           });
         }
 
+        // ---------- PWA Install Prompt & Offline Connectivity Indicator ----------
+        function initPWAInstallAndOffline() {
+          const installButtons = Array.from(document.querySelectorAll('[data-pwa-install="true"]'));
+          const iosGuideModal = document.getElementById('ios-pwa-guide-modal');
+          const iosGuideClose = document.getElementById('ios-pwa-guide-close');
+          const offlineBanner = document.getElementById('offline-indicator');
+
+          const isStandalone =
+            (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches) ||
+            window.navigator.standalone === true;
+          const ua = (window.navigator.userAgent || '').toLowerCase();
+          const isIOS = /iphone|ipad|ipod/.test(ua) && !window.MSStream;
+          let deferredPrompt = null;
+
+          const syncInstallUI = () => {
+            const shouldShow = !isStandalone && (Boolean(deferredPrompt) || isIOS);
+            installButtons.forEach((btn) => {
+              btn.classList.toggle('hidden', !shouldShow);
+            });
+          };
+
+          window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            syncInstallUI();
+          });
+
+          window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            installButtons.forEach((btn) => btn.classList.add('hidden'));
+            iosGuideModal?.classList.add('hidden');
+            showToast('تم تثبيت التطبيق على جهازك بنجاح');
+          });
+
+          installButtons.forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              if (deferredPrompt) {
+                deferredPrompt.prompt();
+                try {
+                  const choice = await deferredPrompt.userChoice;
+                  if (choice && choice.outcome === 'accepted') {
+                    deferredPrompt = null;
+                    syncInstallUI();
+                  }
+                } catch {
+                  // Ignore prompt cancellation
+                }
+                return;
+              }
+              if (isIOS && iosGuideModal) {
+                iosGuideModal.classList.remove('hidden');
+              }
+            });
+          });
+
+          iosGuideClose?.addEventListener('click', () => {
+            iosGuideModal?.classList.add('hidden');
+          });
+          iosGuideModal?.addEventListener('click', (e) => {
+            if (e.target === iosGuideModal) iosGuideModal.classList.add('hidden');
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && iosGuideModal && !iosGuideModal.classList.contains('hidden')) {
+              iosGuideModal.classList.add('hidden');
+            }
+          });
+
+          syncInstallUI();
+
+          const syncOfflineStatus = (announceOnline = false) => {
+            const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
+            if (offlineBanner) {
+              offlineBanner.classList.toggle('hidden', isOnline);
+            }
+            if (isOnline && announceOnline) {
+              showToast('تمت استعادة الاتصال بالإنترنت');
+            }
+          };
+
+          window.addEventListener('online', () => syncOfflineStatus(true));
+          window.addEventListener('offline', () => syncOfflineStatus(false));
+          syncOfflineStatus(false);
+        }
+
         // ---------- Initialize Application ----------
         document.addEventListener('DOMContentLoaded', () => {
           const bookingDateInput = document.getElementById('booking-date');
@@ -5042,6 +5462,7 @@
           initReadingComfortToggle();
           initScrollReveal();
           initScrollProgress();
+          initPWAInstallAndOffline();
           fetchServerContent();
         });
       })();
