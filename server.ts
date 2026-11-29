@@ -54,6 +54,23 @@ interface CalendarEvent {
   notes: string;
 }
 
+interface SocialLink {
+  id: string;
+  platform: string;
+  label: string;
+  url: string;
+  visible: boolean;
+}
+
+interface ContactSettings {
+  whatsapp: string;
+  phone: string;
+  showPhonePublic: boolean;
+  showWhatsappBtn: boolean;
+  email: string;
+  showEmailPublic: boolean;
+}
+
 interface CoachState {
   profile: {
     name: string;
@@ -63,6 +80,8 @@ interface CoachState {
     heroSubheadline: string;
     bio: string;
   };
+  contact: ContactSettings;
+  socialLinks: SocialLink[];
   skills: string[];
   specializations: Specialization[];
   certificates: Certificate[];
@@ -109,6 +128,74 @@ function sanitizeUrl(value: unknown): string {
   return '';
 }
 
+const ALLOWED_PLATFORMS = new Set([
+  'instagram',
+  'snapchat',
+  'tiktok',
+  'x',
+  'youtube',
+  'linkedin',
+  'telegram',
+  'threads',
+  'facebook',
+  'website',
+]);
+
+function normalizePhoneDigits(value: unknown, fallback = ''): string {
+  if (typeof value !== 'string') return fallback;
+  let digits = value.replace(/\D/g, '');
+  if (digits.startsWith('00')) digits = digits.slice(2);
+  if (digits.length < 7 || digits.length > 18) return fallback;
+  return digits;
+}
+
+function normalizeEmailValue(value: unknown, fallback = ''): string {
+  if (typeof value !== 'string') return fallback;
+  const trimmed = value.trim().slice(0, 140);
+  return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(trimmed) ? trimmed : fallback;
+}
+
+function normalizeSocialUrl(platform: string, rawInput: unknown): string {
+  if (typeof rawInput !== 'string') return '';
+  const trimmed = rawInput.trim();
+  if (!trimmed || /[\u0000-\u0020\u007F]/.test(trimmed)) return '';
+  if (/^(javascript:|data:|vbscript:)/i.test(trimmed)) return '';
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    return sanitizeUrl(trimmed);
+  }
+  if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(trimmed)) {
+    return sanitizeUrl(`https://${trimmed}`);
+  }
+
+  const handle = trimmed.replace(/^@+/, '').replace(/^\/+/, '');
+  if (!handle || /[<>\\]/.test(handle)) return '';
+  const encoded = encodeURIComponent(handle);
+
+  switch (platform) {
+    case 'instagram':
+      return sanitizeUrl(`https://www.instagram.com/${encoded}`);
+    case 'snapchat':
+      return sanitizeUrl(`https://www.snapchat.com/add/${encoded}`);
+    case 'tiktok':
+      return sanitizeUrl(`https://www.tiktok.com/@${encoded}`);
+    case 'x':
+      return sanitizeUrl(`https://x.com/${encoded}`);
+    case 'youtube':
+      return sanitizeUrl(`https://www.youtube.com/@${encoded}`);
+    case 'linkedin':
+      return sanitizeUrl(`https://www.linkedin.com/in/${encoded}`);
+    case 'telegram':
+      return sanitizeUrl(`https://t.me/${encoded}`);
+    case 'threads':
+      return sanitizeUrl(`https://www.threads.net/@${encoded}`);
+    case 'facebook':
+      return sanitizeUrl(`https://www.facebook.com/${encoded}`);
+    default:
+      return sanitizeUrl(`https://${handle}`);
+  }
+}
+
 function createDefaultState(): CoachState {
   return {
     profile: {
@@ -123,6 +210,30 @@ function createDefaultState(): CoachState {
         'تجمع مسيرتي بين الاعتماد الأكاديمي والمهني الدولي في الإرشاد الأسري والصحة النفسية وتدريب المدربين، وبين الخبرة الميدانية في تقديم البرامج التطويرية للجهات والمؤسسات الحكومية؛ حيث حظيت بتكريمات وشهادات تقدير رسمية من جهات مرموقة مثل المكتب الخاص لسمو الشيخ عمر بن زايد آل نهيان، وحكومة الفجيرة (بلدية دبا)، والبورد الألماني للتدريب والاستشارات.',
       ].join('\n\n'),
     },
+    contact: {
+      whatsapp: '971501388878',
+      phone: '971501388878',
+      showPhonePublic: false,
+      showWhatsappBtn: true,
+      email: 'noura19999@gmail.com',
+      showEmailPublic: true,
+    },
+    socialLinks: [
+      {
+        id: 'soc_1',
+        platform: 'instagram',
+        label: '@noura_198024',
+        url: 'https://www.instagram.com/noura_198024',
+        visible: true,
+      },
+      {
+        id: 'soc_2',
+        platform: 'instagram',
+        label: '@noura198024',
+        url: 'https://www.instagram.com/noura198024',
+        visible: true,
+      },
+    ],
     skills: [
       'الاستماع العميق والحضور الإنساني',
       'الإرشاد الأسري والحياتي المتوازن',
@@ -330,6 +441,9 @@ function normalizeState(raw: unknown): CoachState {
   const prof = (input.profile && typeof input.profile === 'object'
     ? input.profile
     : {}) as Record<string, unknown>;
+  const cnt = (input.contact && typeof input.contact === 'object'
+    ? input.contact
+    : {}) as Record<string, unknown>;
 
   return {
     profile: {
@@ -340,6 +454,41 @@ function normalizeState(raw: unknown): CoachState {
       heroSubheadline: sanitizeText(prof.heroSubheadline, 500) || fallback.profile.heroSubheadline,
       bio: sanitizeText(prof.bio, 2500) || fallback.profile.bio,
     },
+    contact: {
+      whatsapp:
+        typeof cnt.whatsapp === 'string' && !cnt.whatsapp.trim()
+          ? ''
+          : normalizePhoneDigits(cnt.whatsapp, fallback.contact.whatsapp),
+      phone:
+        typeof cnt.phone === 'string' && !cnt.phone.trim()
+          ? ''
+          : normalizePhoneDigits(cnt.phone, fallback.contact.phone),
+      showPhonePublic: typeof cnt.showPhonePublic === 'boolean' ? cnt.showPhonePublic : fallback.contact.showPhonePublic,
+      showWhatsappBtn: typeof cnt.showWhatsappBtn === 'boolean' ? cnt.showWhatsappBtn : fallback.contact.showWhatsappBtn,
+      email:
+        typeof cnt.email === 'string' && !cnt.email.trim()
+          ? ''
+          : normalizeEmailValue(cnt.email, fallback.contact.email),
+      showEmailPublic: typeof cnt.showEmailPublic === 'boolean' ? cnt.showEmailPublic : fallback.contact.showEmailPublic,
+    },
+    socialLinks: Array.isArray(input.socialLinks)
+      ? input.socialLinks
+          .map((item) => {
+            const soc = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+            const rawPlatform = sanitizeText(soc.platform, 30).toLowerCase();
+            const platform = ALLOWED_PLATFORMS.has(rawPlatform) ? rawPlatform : 'website';
+            const url = normalizeSocialUrl(platform, soc.url);
+            if (!url) return null;
+            return {
+              id: sanitizeText(soc.id, 40) || `soc_${crypto.randomBytes(4).toString('hex')}`,
+              platform,
+              label: sanitizeText(soc.label, 80) || url,
+              url,
+              visible: typeof soc.visible === 'boolean' ? soc.visible : true,
+            };
+          })
+          .filter((x): x is SocialLink => x !== null)
+      : fallback.socialLinks,
     skills: Array.isArray(input.skills)
       ? input.skills.map((s) => sanitizeText(s, 140)).filter(Boolean)
       : fallback.skills,

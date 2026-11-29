@@ -496,34 +496,26 @@
             <!-- Compact Coach Profile Card -->
             <div class="lg:col-span-5">
               <div class="w-full max-w-md mx-auto lg:max-w-none rounded-2xl bg-white p-6 sm:p-7 border border-charcoal/10 shadow-sm space-y-5">
-                <!-- Soft-edged Portrait Medallion with Subtle Scroll Parallax Depth -->
-                <div class="relative flex flex-col items-center text-center pt-1">
-                  <div
-                    id="hero-profile-halo"
-                    aria-hidden="true"
-                    class="pointer-events-none absolute -top-1 w-40 h-44 sm:w-44 sm:h-48 rounded-full bg-gradient-to-br from-bronze/15 via-cream to-sage/20 blur-md will-change-transform"
-                  ></div>
+                <!-- Soft-edged Portrait Medallion seamlessly blended into white surface -->
+                <div class="flex flex-col items-center text-center pt-1">
                   <div
                     id="hero-profile-medallion"
-                    class="relative z-10 w-36 h-40 sm:w-40 sm:h-44 rounded-full bg-white p-1.5 border border-bronze/25 shadow-[0_10px_28px_rgba(31,45,61,0.08)] flex items-center justify-center will-change-transform"
+                    class="relative w-36 h-40 sm:w-40 sm:h-44 rounded-full bg-white p-0.5 border border-bronze/30 overflow-hidden flex items-center justify-center transition-shadow duration-300 ease-out hover:shadow-[0_14px_34px_-6px_rgba(166,124,82,0.28),0_6px_16px_-4px_rgba(31,45,61,0.08)]"
                   >
-                    <div class="relative w-full h-full rounded-full overflow-hidden bg-cream">
-                      <img
-                        id="hero-profile-img"
-                        src="./assets/aistudio/noura_pic_profile_616a1ba1.png"
-                        alt="د. نورة النعيمي — لايف كوتش ومستشارة أسرية"
-                        decoding="async"
-                        referrerpolicy="no-referrer"
-                        data-img-fallback="next"
-                        class="w-full h-full object-cover object-top rounded-full will-change-transform"
-                        style="transform: translate3d(0, 0, 0) scale(1.06);"
-                      />
-                      <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-cream via-sand to-sage/20 flex flex-col items-center justify-center p-3">
-                        <svg class="w-10 h-10 text-sage/70 mb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                          <path d="M32 54V18M32 34c-8-2-14-8-14-16 8 0 14 6 14 16zM32 26c8-2 14-8 14-16-8 0-14 6-14 16z" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        <span class="font-display font-bold text-sm text-navy">N</span>
-                      </div>
+                    <img
+                      id="hero-profile-img"
+                      src="./assets/aistudio/noura_pic_profile_616a1ba1.png"
+                      alt="د. نورة النعيمي — لايف كوتش ومستشارة أسرية"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      data-img-fallback="next"
+                      class="w-full h-full object-cover object-center scale-[1.12] rounded-full"
+                    />
+                    <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-cream via-sand to-sage/20 flex flex-col items-center justify-center p-3">
+                      <svg class="w-10 h-10 text-sage/70 mb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M32 54V18M32 34c-8-2-14-8-14-16 8 0 14 6 14 16zM32 26c8-2 14-8 14-16-8 0-14 6-14 16z" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="font-display font-bold text-sm text-navy">N</span>
                     </div>
                   </div>
 
@@ -962,6 +954,8 @@
                     احجز جلستك الآن
                   </a>
                   <a
+                    id="faq-whatsapp-cta"
+                    data-wa-direct="true"
                     href="https://wa.me/971501388878"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -1159,8 +1153,10 @@
                 </div>
               </div>
 
-              <div class="pt-2">
+              <div class="pt-2 space-y-4">
                 <a
+                  id="booking-whatsapp-cta"
+                  data-wa-direct="true"
                   href="https://wa.me/971501388878"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1171,6 +1167,13 @@
                   </svg>
                   <span>تواصل مباشر عبر واتساب</span>
                 </a>
+
+                <div id="booking-social-wrap" class="pt-3 border-t border-white/10 space-y-2">
+                  <p class="text-xs text-sand/65 font-medium">حسابات التواصل المباشر:</p>
+                  <div id="booking-social-icons" class="flex flex-wrap items-center gap-2.5">
+                    <!-- Rendered dynamically from coachState.socialLinks -->
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1345,37 +1348,24 @@
           <div class="md:col-span-4 space-y-2.5 text-sm">
             <h4 class="font-display font-bold text-charcoal mb-3">التواصل والحضور</h4>
             <p class="text-charcoal/80">الموقع: الإمارات العربية المتحدة</p>
-            <p class="text-charcoal/80">
+            <p id="footer-email-wrap" class="text-charcoal/80">
               البريد الإلكتروني:
-              <a href="mailto:noura19999@gmail.com" class="text-bronze hover:underline font-medium">noura19999@gmail.com</a>
+              <a id="footer-email-link" href="mailto:noura19999@gmail.com" class="text-bronze hover:underline font-medium">noura19999@gmail.com</a>
             </p>
-            <p class="text-charcoal/80">
+            <p id="footer-whatsapp-wrap" class="text-charcoal/80">
               واتساب:
-              <a href="https://wa.me/971501388878" target="_blank" rel="noopener noreferrer" class="text-bronze hover:underline font-medium inline-block">تواصل مباشر عبر واتساب</a>
+              <a data-wa-direct="true" href="https://wa.me/971501388878" target="_blank" rel="noopener noreferrer" class="text-bronze hover:underline font-medium inline-block">تواصل مباشر عبر واتساب</a>
+            </p>
+            <p id="footer-phone-wrap" class="hidden text-charcoal/80">
+              الهاتف:
+              <a id="footer-phone-link" href="tel:+971501388878" dir="ltr" class="text-bronze hover:underline font-medium inline-block tabular-nums"></a>
             </p>
           </div>
 
-          <div class="md:col-span-3 space-y-2.5 text-sm">
-            <h4 class="font-display font-bold text-charcoal mb-3">إنستغرام</h4>
-            <div class="flex flex-col gap-2">
-              <a
-                href="https://instagram.com/noura_198024"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-charcoal/80 hover:text-bronze transition-colors font-medium"
-                dir="ltr"
-              >
-                @noura_198024
-              </a>
-              <a
-                href="https://instagram.com/noura198024"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-charcoal/80 hover:text-bronze transition-colors font-medium"
-                dir="ltr"
-              >
-                @noura198024
-              </a>
+          <div id="footer-social-column" class="md:col-span-3 space-y-3 text-sm">
+            <h4 class="font-display font-bold text-charcoal mb-3">التواصل الاجتماعي</h4>
+            <div id="footer-social-icons" class="flex flex-wrap items-center gap-2.5">
+              <!-- Rendered dynamically as direct app-linked SVG icons -->
             </div>
           </div>
         </div>
@@ -1645,7 +1635,7 @@
 
         <!-- Admin Workspace (Tabs + Content) -->
         <div id="admin-workspace" class="flex-1 flex flex-col">
-          <!-- 4 Tabs Navigation -->
+          <!-- 5 Tabs Navigation -->
           <div class="bg-cream/80 border-b border-charcoal/10 px-5 sm:px-7 py-3">
             <div role="tablist" aria-label="أقسام لوحة التحكم" class="flex flex-wrap items-center gap-2">
               <button type="button" role="tab" data-admin-tab="profile" class="admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors">
@@ -1659,6 +1649,9 @@
               </button>
               <button type="button" role="tab" data-admin-tab="calendar" class="admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
                 4. التقويم والمواعيد
+              </button>
+              <button type="button" role="tab" data-admin-tab="contact" class="admin-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
+                5. التواصل والسوشيال ميديا
               </button>
             </div>
           </div>
@@ -1733,6 +1726,137 @@
             }
           }
           return '';
+        }
+
+        const ALLOWED_PLATFORMS = new Set([
+          'instagram',
+          'snapchat',
+          'tiktok',
+          'x',
+          'youtube',
+          'linkedin',
+          'telegram',
+          'threads',
+          'facebook',
+          'website',
+        ]);
+
+        const SOCIAL_PLATFORM_META = {
+          instagram: {
+            label: 'إنستغرام',
+            hint: '@noura_198024 أو https://instagram.com/...',
+            colorClass: 'text-[#C13584]',
+            svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
+          },
+          snapchat: {
+            label: 'سناب شات',
+            hint: 'اسم المستخدم أو https://snapchat.com/add/...',
+            colorClass: 'text-[#D4A017]',
+            svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.8 0-4.8 2-4.8 4.8 0 1.2.2 2.4.2 3-.6.3-1.5.2-1.9.7-.4.4 0 1.2.9 1.5.5.2.8.5.4 1.3-.7 1.3-2 2.3-3.5 2.8-.6.2-.5.9.1 1.1 1.2.4 2.1.6 2.7 1.2.5.6.6 1.3 1.4 1.4.9.1 1.7-.4 2.7-.4s1.8.4 2.8.4 1.8-.5 2.7-.4c1 .1 1.8.5 2.7.4.8-.1.9-.8 1.4-1.4.6-.6 1.5-.8 2.7-1.2.6-.2.7-.9.1-1.1-1.5-.5-2.8-1.5-3.5-2.8-.4-.8-.1-1.1.4-1.3.9-.3 1.3-1.1.9-1.5-.4-.5-1.3-.4-1.9-.7 0-.6.2-1.8.2-3C16.8 5 14.8 3 12 3Z"/></svg>`,
+          },
+          tiktok: {
+            label: 'تيك توك',
+            hint: '@username أو https://tiktok.com/@...',
+            colorClass: 'text-charcoal',
+            svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>`,
+          },
+          x: {
+            label: 'منصة X',
+            hint: '@username أو https://x.com/...',
+            colorClass: 'text-charcoal',
+            svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+          },
+          youtube: {
+            label: 'يوتيوب',
+            hint: '@channel أو https://youtube.com/...',
+            colorClass: 'text-[#CC181E]',
+            svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/></svg>`,
+          },
+          linkedin: {
+            label: 'لينكدإن',
+            hint: 'username أو https://linkedin.com/in/...',
+            colorClass: 'text-[#0A66C2]',
+            svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`,
+          },
+          telegram: {
+            label: 'تيليجرام',
+            hint: '@username أو https://t.me/...',
+            colorClass: 'text-[#229ED9]',
+            svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`,
+          },
+          threads: {
+            label: 'ثريدز',
+            hint: '@username أو https://threads.net/@...',
+            colorClass: 'text-charcoal',
+            svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-3.2 5.9"/><path d="M15.5 12a3.5 3.5 0 1 1-3.5-3.5c2 0 3.5 1.3 3.5 3.5v1.3a2.2 2.2 0 0 0 4.3.7c.2-.6.2-1.3.2-2"/></svg>`,
+          },
+          facebook: {
+            label: 'فيسبوك',
+            hint: 'username أو https://facebook.com/...',
+            colorClass: 'text-[#1877F2]',
+            svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,
+          },
+          website: {
+            label: 'رابط إلكتروني',
+            hint: 'https://example.com',
+            colorClass: 'text-botanical',
+            svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+          },
+        };
+
+        function normalizePhoneDigits(value, fallback = '') {
+          if (typeof value !== 'string') return fallback;
+          let digits = value.replace(/\D/g, '');
+          if (digits.startsWith('00')) digits = digits.slice(2);
+          if (digits.length < 7 || digits.length > 18) return fallback;
+          return digits;
+        }
+
+        function normalizeEmailValue(value, fallback = '') {
+          if (typeof value !== 'string') return fallback;
+          const trimmed = value.trim().slice(0, 140);
+          return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(trimmed) ? trimmed : fallback;
+        }
+
+        function normalizeSocialUrl(platform, rawInput) {
+          if (typeof rawInput !== 'string') return '';
+          const trimmed = rawInput.trim();
+          if (!trimmed || /[\u0000-\u0020\u007F]/.test(trimmed)) return '';
+          if (/^(javascript:|data:|vbscript:)/i.test(trimmed)) return '';
+
+          if (/^https?:\/\//i.test(trimmed)) {
+            return sanitizeUrl(trimmed);
+          }
+          if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(trimmed)) {
+            return sanitizeUrl(`https://${trimmed}`);
+          }
+
+          const handle = trimmed.replace(/^@+/, '').replace(/^\/+/, '');
+          if (!handle || /[<>\\]/.test(handle)) return '';
+          const encoded = encodeURIComponent(handle);
+
+          switch (platform) {
+            case 'instagram':
+              return sanitizeUrl(`https://www.instagram.com/${encoded}`);
+            case 'snapchat':
+              return sanitizeUrl(`https://www.snapchat.com/add/${encoded}`);
+            case 'tiktok':
+              return sanitizeUrl(`https://www.tiktok.com/@${encoded}`);
+            case 'x':
+              return sanitizeUrl(`https://x.com/${encoded}`);
+            case 'youtube':
+              return sanitizeUrl(`https://www.youtube.com/@${encoded}`);
+            case 'linkedin':
+              return sanitizeUrl(`https://www.linkedin.com/in/${encoded}`);
+            case 'telegram':
+              return sanitizeUrl(`https://t.me/${encoded}`);
+            case 'threads':
+              return sanitizeUrl(`https://www.threads.net/@${encoded}`);
+            case 'facebook':
+              return sanitizeUrl(`https://www.facebook.com/${encoded}`);
+            default:
+              return sanitizeUrl(`https://${handle}`);
+          }
         }
 
         function escapeHtml(str) {
@@ -1844,6 +1968,30 @@
                 'تجمع مسيرتي بين الاعتماد الأكاديمي والمهني الدولي في الإرشاد الأسري والصحة النفسية وتدريب المدربين، وبين الخبرة الميدانية في تقديم البرامج التطويرية للجهات والمؤسسات الحكومية؛ حيث حظيت بتكريمات وشهادات تقدير رسمية من جهات مرموقة مثل المكتب الخاص لسمو الشيخ عمر بن زايد آل نهيان، وحكومة الفجيرة (بلدية دبا)، والبورد الألماني للتدريب والاستشارات.',
               ].join('\n\n'),
             },
+            contact: {
+              whatsapp: '971501388878',
+              phone: '971501388878',
+              showPhonePublic: false,
+              showWhatsappBtn: true,
+              email: 'noura19999@gmail.com',
+              showEmailPublic: true,
+            },
+            socialLinks: [
+              {
+                id: 'soc_1',
+                platform: 'instagram',
+                label: '@noura_198024',
+                url: 'https://www.instagram.com/noura_198024',
+                visible: true,
+              },
+              {
+                id: 'soc_2',
+                platform: 'instagram',
+                label: '@noura198024',
+                url: 'https://www.instagram.com/noura198024',
+                visible: true,
+              },
+            ],
             skills: [
               'الاستماع العميق والحضور الإنساني',
               'الإرشاد الأسري والحياتي المتوازن',
@@ -2057,6 +2205,49 @@
               heroSubheadline: sanitizeText(parsed?.profile?.heroSubheadline || fallback.profile.heroSubheadline, 500) || fallback.profile.heroSubheadline,
               bio: sanitizeText(parsed?.profile?.bio || fallback.profile.bio, 2500) || fallback.profile.bio,
             },
+            contact: {
+              whatsapp:
+                typeof parsed?.contact?.whatsapp === 'string' && !parsed.contact.whatsapp.trim()
+                  ? ''
+                  : normalizePhoneDigits(parsed?.contact?.whatsapp, fallback.contact.whatsapp),
+              phone:
+                typeof parsed?.contact?.phone === 'string' && !parsed.contact.phone.trim()
+                  ? ''
+                  : normalizePhoneDigits(parsed?.contact?.phone, fallback.contact.phone),
+              showPhonePublic:
+                typeof parsed?.contact?.showPhonePublic === 'boolean'
+                  ? parsed.contact.showPhonePublic
+                  : fallback.contact.showPhonePublic,
+              showWhatsappBtn:
+                typeof parsed?.contact?.showWhatsappBtn === 'boolean'
+                  ? parsed.contact.showWhatsappBtn
+                  : fallback.contact.showWhatsappBtn,
+              email:
+                typeof parsed?.contact?.email === 'string' && !parsed.contact.email.trim()
+                  ? ''
+                  : normalizeEmailValue(parsed?.contact?.email, fallback.contact.email),
+              showEmailPublic:
+                typeof parsed?.contact?.showEmailPublic === 'boolean'
+                  ? parsed.contact.showEmailPublic
+                  : fallback.contact.showEmailPublic,
+            },
+            socialLinks: Array.isArray(parsed?.socialLinks)
+              ? parsed.socialLinks
+                  .map((item) => {
+                    const rawPlatform = sanitizeText(item?.platform, 30).toLowerCase();
+                    const platform = ALLOWED_PLATFORMS.has(rawPlatform) ? rawPlatform : 'website';
+                    const url = normalizeSocialUrl(platform, item?.url);
+                    if (!url) return null;
+                    return {
+                      id: sanitizeText(item?.id || generateId('soc'), 40),
+                      platform,
+                      label: sanitizeText(item?.label, 80) || url,
+                      url,
+                      visible: typeof item?.visible === 'boolean' ? item.visible : true,
+                    };
+                  })
+                  .filter(Boolean)
+              : fallback.socialLinks,
             skills: Array.isArray(parsed?.skills)
               ? parsed.skills.map((s) => sanitizeText(s, 140)).filter(Boolean)
               : fallback.skills,
@@ -2210,6 +2401,7 @@
           editingCourseId: null,
           editingEventId: null,
           editingSpecId: null,
+          editingSocialId: null,
         };
 
         const ARABIC_MONTHS = [
@@ -2270,8 +2462,17 @@
           return `${d} ${ARABIC_MONTHS[m - 1]} ${y}`;
         }
 
+        function getActiveWhatsappNumber() {
+          const configured = coachState?.contact?.whatsapp;
+          return typeof configured === 'string' ? configured.replace(/\D/g, '') : WHATSAPP_NUMBER;
+        }
+
         function buildWhatsAppUrl(message) {
-          return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+          const num = getActiveWhatsappNumber();
+          const encoded = encodeURIComponent(message || '');
+          return num
+            ? `https://wa.me/${num}${encoded ? `?text=${encoded}` : ''}`
+            : `https://wa.me/${encoded ? `?text=${encoded}` : ''}`;
         }
 
         function getSharePageUrl(anchor) {
@@ -2823,6 +3024,84 @@
           }
         }
 
+        function renderContactAndSocial() {
+          const contact = coachState.contact || {};
+          const waNum = getActiveWhatsappNumber();
+          const waDirectHref = waNum ? `https://wa.me/${waNum}` : 'https://wa.me/';
+          const showWa = contact.showWhatsappBtn !== false && Boolean(waNum);
+
+          document.querySelectorAll('a[data-wa-direct="true"]').forEach((anchor) => {
+            anchor.setAttribute('href', waDirectHref);
+          });
+
+          const faqWa = document.getElementById('faq-whatsapp-cta');
+          if (faqWa) faqWa.classList.toggle('hidden', !showWa);
+
+          const bookingWa = document.getElementById('booking-whatsapp-cta');
+          if (bookingWa) bookingWa.classList.toggle('hidden', !showWa);
+
+          const footerWaWrap = document.getElementById('footer-whatsapp-wrap');
+          if (footerWaWrap) footerWaWrap.classList.toggle('hidden', !showWa);
+
+          const emailWrap = document.getElementById('footer-email-wrap');
+          const emailLink = document.getElementById('footer-email-link');
+          const showEmail = contact.showEmailPublic !== false && Boolean(contact.email);
+          if (emailWrap) emailWrap.classList.toggle('hidden', !showEmail);
+          if (emailLink && showEmail) {
+            emailLink.setAttribute('href', `mailto:${contact.email}`);
+            emailLink.textContent = contact.email;
+          }
+
+          const phoneWrap = document.getElementById('footer-phone-wrap');
+          const phoneLink = document.getElementById('footer-phone-link');
+          const phoneDigits = typeof contact.phone === 'string' ? contact.phone.replace(/\D/g, '') : '';
+          const showPhone = Boolean(contact.showPhonePublic && phoneDigits);
+          if (phoneWrap) phoneWrap.classList.toggle('hidden', !showPhone);
+          if (phoneLink && showPhone) {
+            phoneLink.setAttribute('href', `tel:+${phoneDigits}`);
+            phoneLink.textContent = `+${phoneDigits}`;
+          }
+
+          const visibleSocials = (coachState.socialLinks || []).filter((item) => item && item.visible !== false && item.url);
+
+          const renderIcons = (darkSurface) =>
+            visibleSocials
+              .map((soc) => {
+                const meta = SOCIAL_PLATFORM_META[soc.platform] || SOCIAL_PLATFORM_META.website;
+                const displayTitle = soc.label && soc.label !== meta.label ? `${meta.label}: ${soc.label}` : meta.label;
+                const btnClasses = darkSurface
+                  ? 'w-10 h-10 rounded-xl border border-white/15 bg-white/10 text-white hover:bg-white hover:text-charcoal hover:border-white transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze'
+                  : `w-10 h-10 rounded-xl border border-charcoal/15 bg-white ${meta.colorClass} hover:border-bronze hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze`;
+                return `
+                  <a
+                    href="${escapeHtml(soc.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="${escapeHtml(displayTitle)}"
+                    title="${escapeHtml(displayTitle)}"
+                    class="${btnClasses}"
+                  >
+                    ${meta.svg}
+                  </a>
+                `;
+              })
+              .join('');
+
+          const footerSocialCol = document.getElementById('footer-social-column');
+          const footerSocialIcons = document.getElementById('footer-social-icons');
+          if (footerSocialCol && footerSocialIcons) {
+            footerSocialCol.classList.toggle('hidden', visibleSocials.length === 0);
+            footerSocialIcons.innerHTML = renderIcons(false);
+          }
+
+          const bookingSocialWrap = document.getElementById('booking-social-wrap');
+          const bookingSocialIcons = document.getElementById('booking-social-icons');
+          if (bookingSocialWrap && bookingSocialIcons) {
+            bookingSocialWrap.classList.toggle('hidden', visibleSocials.length === 0);
+            bookingSocialIcons.innerHTML = renderIcons(true);
+          }
+        }
+
         function renderAllPublic() {
           renderProfileAndHero();
           renderSpecializations();
@@ -2830,6 +3109,7 @@
           renderCalendar();
           renderCertificates();
           renderBookingSelectOptions();
+          renderContactAndSocial();
         }
 
         // ---------- Admin Dashboard Logic (Server-Authenticated + Static Host Fallback) ----------
@@ -2956,7 +3236,158 @@
             renderAdminCoursesTab(container);
           } else if (uiState.adminTab === 'calendar') {
             renderAdminCalendarTab(container);
+          } else if (uiState.adminTab === 'contact') {
+            renderAdminContactTab(container);
           }
+        }
+
+        function renderAdminContactTab(container) {
+          const c = coachState.contact || {};
+          const socials = coachState.socialLinks || [];
+          const editingSocial = socials.find((s) => s.id === uiState.editingSocialId);
+          const platformOptions = Object.entries(SOCIAL_PLATFORM_META)
+            .map(
+              ([key, meta]) =>
+                `<option value="${key}" ${editingSocial?.platform === key ? 'selected' : ''}>${escapeHtml(meta.label)}</option>`
+            )
+            .join('');
+
+          container.innerHTML = `
+            <!-- Contact Numbers & Visibility Settings -->
+            <form id="admin-contact-form" class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-charcoal/10">
+                <div>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">أرقام التواصل وإعدادات الإظهار</h3>
+                  <p class="text-xs text-charcoal/65 mt-0.5">حدّث رقم الواتساب أو الهاتف مع التحكم الكامل في إظهار الرقم نصياً أو الاكتفاء بالربط المباشر.</p>
+                </div>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+                  حفظ إعدادات التواصل
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="adm-cnt-whatsapp" class="block text-xs font-semibold text-charcoal mb-1">رقم الواتساب (مع رمز الدولة بدون +)</label>
+                  <input id="adm-cnt-whatsapp" type="text" dir="ltr" value="${escapeHtml(c.whatsapp || '')}" placeholder="971501388878" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm text-left tabular-nums focus:outline-none focus:border-bronze" />
+                </div>
+                <div>
+                  <label for="adm-cnt-phone" class="block text-xs font-semibold text-charcoal mb-1">رقم الهاتف للاتصال المباشر</label>
+                  <input id="adm-cnt-phone" type="text" dir="ltr" value="${escapeHtml(c.phone || '')}" placeholder="971501388878" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm text-left tabular-nums focus:outline-none focus:border-bronze" />
+                </div>
+                <div>
+                  <label for="adm-cnt-email" class="block text-xs font-semibold text-charcoal mb-1">البريد الإلكتروني الرسمي</label>
+                  <input id="adm-cnt-email" type="email" dir="ltr" value="${escapeHtml(c.email || '')}" placeholder="noura19999@gmail.com" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-sm text-left focus:outline-none focus:border-bronze" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
+                  <input id="adm-cnt-show-phone" type="checkbox" ${c.showPhonePublic ? 'checked' : ''} class="mt-0.5 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
+                  <span class="text-xs text-charcoal leading-relaxed">
+                    <strong class="block font-semibold">إظهار رقم الهاتف للزوار</strong>
+                    عند عدم التحديد يظل الرقم مخفياً ولا يظهر نصياً في الصفحة.
+                  </span>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
+                  <input id="adm-cnt-show-wa" type="checkbox" ${c.showWhatsappBtn !== false ? 'checked' : ''} class="mt-0.5 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
+                  <span class="text-xs text-charcoal leading-relaxed">
+                    <strong class="block font-semibold">إظهار أزرار واتساب المباشرة</strong>
+                    ربط مباشر برقم الواتساب دون عرض الأرقام نصياً.
+                  </span>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
+                  <input id="adm-cnt-show-email" type="checkbox" ${c.showEmailPublic !== false ? 'checked' : ''} class="mt-0.5 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
+                  <span class="text-xs text-charcoal leading-relaxed">
+                    <strong class="block font-semibold">إظهار البريد الإلكتروني</strong>
+                    عرض أو إخفاء البريد الإلكتروني في تذييل الموقع.
+                  </span>
+                </label>
+              </div>
+            </form>
+
+            <!-- Social Media Icons Management -->
+            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-5">
+              <div class="pb-3 border-b border-charcoal/10">
+                <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">
+                  ${editingSocial ? 'تعديل حساب تواصل اجتماعي' : 'إضافة وإدارة أيقونات التواصل الاجتماعي'}
+                </h3>
+                <p class="text-xs text-charcoal/65 mt-0.5">تظهر الحسابات المُفعّلة كأيقونات أنيقة تحوّل الزائر مباشرة إلى الحساب في التطبيق.</p>
+              </div>
+
+              <form id="admin-social-form" class="bg-sand rounded-xl p-4 border border-charcoal/10 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label for="adm-soc-platform" class="block text-xs font-semibold text-charcoal mb-1">المنصة</label>
+                    <select id="adm-soc-platform" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-sm">
+                      ${platformOptions}
+                    </select>
+                  </div>
+                  <div>
+                    <label for="adm-soc-url" class="block text-xs font-semibold text-charcoal mb-1">اسم المستخدم (@) أو الرابط المباشر</label>
+                    <input id="adm-soc-url" type="text" dir="ltr" required value="${escapeHtml(editingSocial ? editingSocial.url : '')}" placeholder="@noura_198024 أو https://..." class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-sm text-left" />
+                  </div>
+                  <div>
+                    <label for="adm-soc-label" class="block text-xs font-semibold text-charcoal mb-1">اسم تعريفي عند التمرير (اختياري)</label>
+                    <input id="adm-soc-label" type="text" value="${escapeHtml(editingSocial ? editingSocial.label : '')}" placeholder="مثال: @noura_198024" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-sm" />
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <label class="inline-flex items-center gap-2 text-xs font-medium text-charcoal cursor-pointer">
+                    <input id="adm-soc-visible" type="checkbox" ${editingSocial ? (editingSocial.visible !== false ? 'checked' : '') : 'checked'} class="rounded border-charcoal/30 text-bronze focus:ring-bronze" />
+                    <span>إظهار الأيقونة للزوار (أزل التحديد لعدم إظهارها)</span>
+                  </label>
+
+                  <div class="flex items-center gap-2">
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors">
+                      ${editingSocial ? 'حفظ التعديلات' : 'إضافة الحساب'}
+                    </button>
+                    ${editingSocial ? `<button type="button" id="adm-soc-cancel" class="px-3.5 py-2 rounded-lg border border-charcoal/20 bg-white text-xs font-semibold">إلغاء</button>` : ''}
+                  </div>
+                </div>
+              </form>
+
+              <div class="space-y-2.5">
+                ${
+                  socials.length
+                    ? socials
+                        .map((soc) => {
+                          const meta = SOCIAL_PLATFORM_META[soc.platform] || SOCIAL_PLATFORM_META.website;
+                          const isVisible = soc.visible !== false;
+                          return `
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10">
+                              <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-9 h-9 rounded-xl bg-white border border-charcoal/10 ${meta.colorClass} flex items-center justify-center shrink-0">
+                                  ${meta.svg}
+                                </span>
+                                <div class="min-w-0">
+                                  <div class="flex items-center gap-2">
+                                    <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(meta.label)}</p>
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isVisible ? 'bg-botanical/10 text-botanical' : 'bg-charcoal/10 text-charcoal/65'}">
+                                      ${isVisible ? 'ظاهر' : 'مخفي'}
+                                    </span>
+                                  </div>
+                                  <p class="text-xs text-charcoal/70 truncate mt-0.5" dir="ltr">${escapeHtml(soc.label || soc.url)} · ${escapeHtml(soc.url)}</p>
+                                </div>
+                              </div>
+                              <div class="flex items-center gap-3 shrink-0">
+                                <button type="button" data-toggle-soc="${escapeHtml(soc.id)}" class="adm-toggle-soc-btn text-xs font-semibold ${isVisible ? 'text-charcoal/75 hover:text-charcoal' : 'text-botanical'} hover:underline">
+                                  ${isVisible ? 'عدم إظهار' : 'إظهار'}
+                                </button>
+                                <button type="button" data-edit-soc="${escapeHtml(soc.id)}" class="adm-edit-soc-btn text-xs font-semibold text-bronze hover:underline">تعديل</button>
+                                <button type="button" data-del-soc="${escapeHtml(soc.id)}" class="adm-del-soc-btn text-xs font-semibold text-red-700 hover:underline">حذف</button>
+                              </div>
+                            </div>
+                          `;
+                        })
+                        .join('')
+                    : `<p class="text-xs text-charcoal/65 py-2">لا توجد حسابات تواصل مضافة حالياً.</p>`
+                }
+              </div>
+            </div>
+          `;
         }
 
         function renderAdminProfileTab(container) {
@@ -3750,6 +4181,7 @@
               uiState.editingCourseId = null;
               uiState.editingEventId = null;
               uiState.editingSpecId = null;
+              uiState.editingSocialId = null;
               uiState.selectedDate = '2026-11-30';
               uiState.selectedEventId = 'evt_1';
               document.getElementById('admin-reset-confirm').classList.add('hidden');
@@ -3773,6 +4205,7 @@
               uiState.editingCourseId = null;
               uiState.editingEventId = null;
               uiState.editingSpecId = null;
+              uiState.editingSocialId = null;
               uiState.selectedDate = '2026-11-30';
               uiState.selectedEventId = 'evt_1';
               document.getElementById('admin-reset-confirm').classList.add('hidden');
@@ -3944,6 +4377,94 @@
                 showToast('تم حفظ الموعد في التقويم');
               }
             }
+
+            // 7. Contact Numbers & Visibility Form
+            if (e.target.id === 'admin-contact-form') {
+              const rawWa = document.getElementById('adm-cnt-whatsapp').value.trim();
+              const rawPhone = document.getElementById('adm-cnt-phone').value.trim();
+              const rawEmail = document.getElementById('adm-cnt-email').value.trim();
+
+              const whatsapp = rawWa ? normalizePhoneDigits(rawWa, '') : '';
+              if (rawWa && !whatsapp) {
+                showToast('يرجى إدخال رقم واتساب صحيح (أرقام فقط مع رمز الدولة)');
+                return;
+              }
+              const phone = rawPhone ? normalizePhoneDigits(rawPhone, '') : '';
+              if (rawPhone && !phone) {
+                showToast('يرجى إدخال رقم هاتف صحيح');
+                return;
+              }
+              const email = rawEmail ? normalizeEmailValue(rawEmail, '') : '';
+              if (rawEmail && !email) {
+                showToast('يرجى إدخال بريد إلكتروني صحيح');
+                return;
+              }
+
+              coachState.contact = {
+                whatsapp,
+                phone,
+                showPhonePublic: Boolean(document.getElementById('adm-cnt-show-phone')?.checked),
+                showWhatsappBtn: Boolean(document.getElementById('adm-cnt-show-wa')?.checked),
+                email,
+                showEmailPublic: Boolean(document.getElementById('adm-cnt-show-email')?.checked),
+              };
+              if (await saveState()) {
+                renderAllPublic();
+                renderAdminTab();
+                showToast('تم حفظ أرقام التواصل وإعدادات الإظهار');
+              }
+            }
+
+            // 8. Social Media Account Form
+            if (e.target.id === 'admin-social-form') {
+              const platform = document.getElementById('adm-soc-platform').value;
+              const rawInput = document.getElementById('adm-soc-url').value.trim();
+              const rawLabel = sanitizeText(document.getElementById('adm-soc-label').value, 80);
+              const visible = Boolean(document.getElementById('adm-soc-visible')?.checked);
+
+              const normalizedUrl = normalizeSocialUrl(platform, rawInput);
+              if (!normalizedUrl) {
+                showToast('يرجى إدخال اسم حساب أو رابط https:// صحيح');
+                return;
+              }
+
+              const autoLabel =
+                rawLabel ||
+                (rawInput.startsWith('http')
+                  ? (SOCIAL_PLATFORM_META[platform]?.label || normalizedUrl)
+                  : rawInput.startsWith('@')
+                  ? rawInput
+                  : `@${rawInput.replace(/^\/+/, '')}`);
+
+              if (!Array.isArray(coachState.socialLinks)) coachState.socialLinks = [];
+              if (uiState.editingSocialId) {
+                const idx = coachState.socialLinks.findIndex((s) => s.id === uiState.editingSocialId);
+                if (idx !== -1) {
+                  coachState.socialLinks[idx] = {
+                    id: uiState.editingSocialId,
+                    platform,
+                    label: autoLabel,
+                    url: normalizedUrl,
+                    visible,
+                  };
+                }
+                uiState.editingSocialId = null;
+              } else {
+                coachState.socialLinks.push({
+                  id: generateId('soc'),
+                  platform,
+                  label: autoLabel,
+                  url: normalizedUrl,
+                  visible,
+                });
+              }
+
+              if (await saveState()) {
+                renderContactAndSocial();
+                renderAdminTab();
+                showToast('تم حفظ حساب التواصل الاجتماعي بنجاح');
+              }
+            }
           });
 
           // Admin Delegated Button Clicks
@@ -4070,6 +4591,45 @@
                 renderCalendar();
                 renderAdminTab();
                 showToast('تم حذف الموعد من التقويم');
+              }
+              return;
+            }
+
+            // Social Media toggle/edit/delete/cancel
+            const toggleSoc = e.target.closest('.adm-toggle-soc-btn');
+            if (toggleSoc) {
+              const id = toggleSoc.getAttribute('data-toggle-soc');
+              const item = (coachState.socialLinks || []).find((s) => s.id === id);
+              if (item) {
+                item.visible = item.visible === false;
+                if (await saveState()) {
+                  renderContactAndSocial();
+                  renderAdminTab();
+                  showToast(item.visible ? 'تم إظهار أيقونة الحساب للزوار' : 'تم إخفاء أيقونة الحساب عن الزوار');
+                }
+              }
+              return;
+            }
+            const editSoc = e.target.closest('.adm-edit-soc-btn');
+            if (editSoc) {
+              uiState.editingSocialId = editSoc.getAttribute('data-edit-soc');
+              renderAdminTab();
+              return;
+            }
+            if (e.target.id === 'adm-soc-cancel') {
+              uiState.editingSocialId = null;
+              renderAdminTab();
+              return;
+            }
+            const delSoc = e.target.closest('.adm-del-soc-btn');
+            if (delSoc) {
+              const id = delSoc.getAttribute('data-del-soc');
+              coachState.socialLinks = (coachState.socialLinks || []).filter((s) => s.id !== id);
+              if (uiState.editingSocialId === id) uiState.editingSocialId = null;
+              if (await saveState()) {
+                renderContactAndSocial();
+                renderAdminTab();
+                showToast('تم حذف حساب التواصل');
               }
             }
           });
@@ -4427,54 +4987,6 @@
           }
         }
 
-        // ---------- Subtle Hero Profile Parallax ----------
-        function initHeroParallax() {
-          const hero = document.getElementById('hero-section');
-          const img = document.getElementById('hero-profile-img');
-          const medallion = document.getElementById('hero-profile-medallion');
-          const halo = document.getElementById('hero-profile-halo');
-          if (!hero || !img) return;
-
-          const prefersReduced =
-            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (prefersReduced) {
-            img.style.transform = 'none';
-            if (medallion) medallion.style.transform = 'none';
-            if (halo) halo.style.transform = 'none';
-            return;
-          }
-
-          let rafId = null;
-          const update = () => {
-            rafId = null;
-            const rect = hero.getBoundingClientRect();
-            const heroHeight = Math.max(1, rect.height);
-            // Normalized scroll progress across the hero section (0 at top -> 1 as hero exits)
-            const scrolled = Math.min(1, Math.max(0, -rect.top / heroHeight));
-
-            const imgShiftY = (scrolled * 14).toFixed(2);
-            const medallionShiftY = (scrolled * -7).toFixed(2);
-            const haloShiftY = (scrolled * 11).toFixed(2);
-
-            img.style.transform = `translate3d(0, ${imgShiftY}px, 0) scale(1.06)`;
-            if (medallion) {
-              medallion.style.transform = `translate3d(0, ${medallionShiftY}px, 0)`;
-            }
-            if (halo) {
-              halo.style.transform = `translate3d(0, ${haloShiftY}px, 0) scale(${(1 + scrolled * 0.04).toFixed(3)})`;
-            }
-          };
-
-          const requestUpdate = () => {
-            if (rafId !== null) return;
-            rafId = requestAnimationFrame(update);
-          };
-
-          update();
-          window.addEventListener('scroll', requestUpdate, { passive: true });
-          window.addEventListener('resize', requestUpdate, { passive: true });
-        }
-
         // ---------- Reading Comfort Mode Toggle (نمط القراءة المريح) ----------
         function initReadingComfortToggle() {
           const STORAGE_KEY_COMFORT = 'noura_reading_comfort_v1';
@@ -4530,7 +5042,6 @@
           initReadingComfortToggle();
           initScrollReveal();
           initScrollProgress();
-          initHeroParallax();
           fetchServerContent();
         });
       })();
