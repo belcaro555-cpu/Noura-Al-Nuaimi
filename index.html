@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://wa.me https://api.netlify.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://wa.me https://api.netlify.com https://identity.netlify.com; frame-src 'self' https://identity.netlify.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#FAF7F2" />
@@ -71,6 +71,7 @@
     <!-- Locally Bundled Tailwind CSS & PWA Registration -->
     <link rel="stylesheet" href="/src/index.css" />
     <script type="module" src="/src/pwa-register.ts"></script>
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body class="bg-sand text-charcoal selection:bg-bronze/20 selection:text-charcoal">
     <!-- ==================== 1. STICKY HEADER ==================== -->
@@ -1411,6 +1412,9 @@
             <button type="button" data-open-privacy="true" class="py-1 font-medium text-charcoal/80 hover:text-bronze transition-colors">
               سياسة الخصوصية وحماية البيانات
             </button>
+            <a href="/admin/" class="text-[10px] opacity-50 hover:opacity-100 hover:text-bronze transition-opacity py-1">
+              لوحة الإدارة
+            </a>
           </div>
         </div>
       </div>
@@ -2227,25 +2231,118 @@
 
         let coachState = createDefaultState();
 
+        function unquoteYamlValue(raw) {
+          const val = String(raw || '').trim();
+          if (!val) return '';
+          if (val.startsWith('"') && val.endsWith('"') && val.length >= 2) {
+            return val
+              .slice(1, -1)
+              .replace(/\\n/g, '\n')
+              .replace(/\\"/g, '"')
+              .replace(/\\\\/g, '\\');
+          }
+          if (val.startsWith("'") && val.endsWith("'") && val.length >= 2) {
+            return val.slice(1, -1).replace(/''/g, "'");
+          }
+          return val;
+        }
+
+        function parseProgramsYaml(yamlText) {
+          if (typeof yamlText !== 'string' || !yamlText.trim()) return [];
+          const lines = yamlText.replace(/\r\n?/g, '\n').split('\n');
+          const items = [];
+          let inCourses = false;
+          let current = null;
+
+          for (const rawLine of lines) {
+            const trimmed = rawLine.trim();
+            if (!trimmed || trimmed.startsWith('#')) continue;
+
+            if (/^courses\s*:\s*$/.test(trimmed)) {
+              inCourses = true;
+              continue;
+            }
+
+            if (!inCourses) continue;
+
+            if (!/^\s/.test(rawLine) && !trimmed.startsWith('-')) {
+              break;
+            }
+
+            const itemMatch = rawLine.match(/^\s*-\s*(?:([A-Za-z0-9_]+)\s*:\s*(.*))?$/);
+            if (itemMatch) {
+              if (current) items.push(current);
+              current = {};
+              if (itemMatch[1]) {
+                current[itemMatch[1]] = unquoteYamlValue(itemMatch[2] || '');
+              }
+              continue;
+            }
+
+            const propMatch = rawLine.match(/^\s+([A-Za-z0-9_]+)\s*:\s*(.*)$/);
+            if (propMatch && current) {
+              current[propMatch[1]] = unquoteYamlValue(propMatch[2] || '');
+            }
+          }
+          if (current) items.push(current);
+
+          return items
+            .map((cr) => {
+              const title = sanitizeText(cr?.title, 160);
+              const description = sanitizeText(cr?.description, 450);
+              if (!title || !description) return null;
+              return {
+                id: sanitizeText(cr?.id || generateId('crs'), 40),
+                title,
+                type: sanitizeText(cr?.type || 'كورس', 40) || 'كورس',
+                duration: sanitizeText(cr?.duration, 100),
+                description,
+                registrationUrl: sanitizeUrl(cr?.registrationUrl || '#booking') || '#booking',
+              };
+            })
+            .filter(Boolean);
+        }
+
         async function loadSiteContent() {
           try {
-            const res = await fetch('./data/site-content.json', {
-              headers: { Accept: 'application/json' },
-              cache: 'no-cache',
-            });
-            if (!res.ok) {
-              throw new Error(`HTTP ${res.status}`);
+            const [siteRes, programsRes] = await Promise.allSettled([
+              fetch('./data/site-content.json', {
+                headers: { Accept: 'application/json' },
+                cache: 'no-cache',
+              }),
+              fetch('./data/programs.yaml', {
+                headers: { Accept: 'text/yaml, text/plain, */*' },
+                cache: 'no-cache',
+              }),
+            ]);
+
+            let nextRawState = null;
+            if (siteRes.status === 'fulfilled' && siteRes.value.ok) {
+              nextRawState = await siteRes.value.json();
             }
-            const data = await res.json();
-            coachState = normalizeClientState(data);
-            if (coachState.events.length) {
-              const firstEvt = coachState.events[0];
-              uiState.selectedDate = firstEvt.date;
-              uiState.selectedEventId = firstEvt.id;
-              const [y, m] = firstEvt.date.split('-').map(Number);
-              if (Number.isFinite(y) && Number.isFinite(m)) {
-                uiState.calYear = y;
-                uiState.calMonth = m - 1;
+
+            if (programsRes.status === 'fulfilled' && programsRes.value.ok) {
+              const yamlText = await programsRes.value.text();
+              const yamlCourses = parseProgramsYaml(yamlText);
+              if (yamlCourses.length) {
+                nextRawState = {
+                  ...(nextRawState && typeof nextRawState === 'object' ? nextRawState : {}),
+                  courses: yamlCourses,
+                };
+              }
+            }
+
+            if (nextRawState) {
+              coachState = normalizeClientState(nextRawState);
+              if (coachState.events.length) {
+                const firstEvt = coachState.events[0];
+                uiState.selectedDate = firstEvt.date;
+                uiState.selectedEventId = firstEvt.id;
+                const [y, m] = firstEvt.date.split('-').map(Number);
+                if (Number.isFinite(y) && Number.isFinite(m)) {
+                  uiState.calYear = y;
+                  uiState.calMonth = m - 1;
+                }
               }
             }
           } catch {
@@ -4491,6 +4588,17 @@
           bootstrapApp();
         }
       })();
+    </script>
+    <script>
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on('init', function (user) {
+          if (!user) {
+            window.netlifyIdentity.on('login', function () {
+              document.location.href = '/admin/';
+            });
+          }
+        });
+      }
     </script>
   </body>
 </html>

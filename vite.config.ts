@@ -236,16 +236,17 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,webp,svg,woff,woff2,json}'],
+          navigateFallbackDenylist: [/^\/admin/],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           runtimeCaching: [
             {
-              urlPattern: /\/data\/site-content\.json$/i,
+              urlPattern: /\/data\/(?:site-content\.json|programs\.yaml)$/i,
               handler: 'NetworkFirst',
               options: {
                 cacheName: 'site-content-cache',
                 networkTimeoutSeconds: 3,
                 expiration: {
-                  maxEntries: 5,
+                  maxEntries: 8,
                   maxAgeSeconds: 60 * 60 * 24 * 7,
                 },
                 cacheableResponse: {
@@ -305,6 +306,38 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Copy root CMS data files (e.g. data/programs.yaml) into dist/data/
+          const rootDataDir = path.resolve(rootDir, 'data');
+          const distDataDir = path.resolve(distDir, 'data');
+          if (fs.existsSync(distDir) && fs.existsSync(rootDataDir)) {
+            fs.mkdirSync(distDataDir, {recursive: true});
+            for (const fileName of fs.readdirSync(rootDataDir)) {
+              if (/\.(yaml|yml|json)$/i.test(fileName)) {
+                fs.copyFileSync(path.join(rootDataDir, fileName), path.join(distDataDir, fileName));
+              }
+            }
+          }
+        },
+      },
+      {
+        name: 'serve-root-cms-data',
+        configureServer(server) {
+          const rootDir = import.meta.dirname;
+          server.middlewares.use((req, res, next) => {
+            const reqPath = (req.url || '').split('?')[0];
+            if (!reqPath.startsWith('/data/') || !/\.(yaml|yml)$/i.test(reqPath)) {
+              return next();
+            }
+            const relName = path.basename(reqPath);
+            const dataDir = path.resolve(rootDir, 'data');
+            const targetPath = path.resolve(dataDir, relName);
+            if (!targetPath.startsWith(dataDir + path.sep) || !fs.existsSync(targetPath)) {
+              return next();
+            }
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/yaml; charset=utf-8');
+            res.end(fs.readFileSync(targetPath, 'utf8'));
+          });
         },
       },
     ],
