@@ -2,13 +2,191 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
+
+function escapeXml(value: string): string {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function normalizeBaseUrl(rawUrl: string): string {
+  const trimmed = String(rawUrl || '').trim().replace(/\/+$/, '');
+  if (/^https?:\/\/[a-z0-9.-]+(:\d+)?(\/.*)?$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return 'https://noura-alnuaimi.ae';
+}
+
+function readSeoContext(rootDir: string): {siteUrl: string; lastmod: string; coachName: string} {
+  const contentPath = path.resolve(rootDir, 'public/data/site-content.json');
+  const indexPath = path.resolve(rootDir, 'index.html');
+  let siteUrlFromJson = '';
+  let coachName = 'د. نورة النعيمي';
+  let latestMtimeMs = Date.now();
+
+  try {
+    const statIndex = fs.statSync(indexPath);
+    latestMtimeMs = statIndex.mtimeMs;
+  } catch {
+    // Ignore missing index stat
+  }
+
+  try {
+    const statContent = fs.statSync(contentPath);
+    if (statContent.mtimeMs > latestMtimeMs) {
+      latestMtimeMs = statContent.mtimeMs;
+    }
+    const parsed = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
+    if (typeof parsed?.seo?.siteUrl === 'string') {
+      siteUrlFromJson = parsed.seo.siteUrl;
+    }
+    if (typeof parsed?.profile?.name === 'string' && parsed.profile.name.trim()) {
+      coachName = parsed.profile.name.trim();
+    }
+  } catch {
+    // Fallback cleanly if site-content.json cannot be parsed
+  }
+
+  const envUrl = process.env.SITE_URL || process.env.URL || process.env.DEPLOY_PRIME_URL || '';
+  const resolvedUrl = normalizeBaseUrl(envUrl || siteUrlFromJson);
+  const lastmod = new Date(latestMtimeMs).toISOString().slice(0, 10);
+
+  return {siteUrl: resolvedUrl, lastmod, coachName};
+}
+
+function buildSitemapXml(baseUrl: string, lastmod: string, coachName: string): string {
+  const cleanBase = normalizeBaseUrl(baseUrl);
+  const images = [
+    {
+      loc: `${cleanBase}/assets/aistudio/noura_pic_profile_616a1ba1.png`,
+      title: `الصورة الشخصية الرسمية — ${coachName}`,
+      caption: `${coachName}، لايف كوتش ومستشارة أسرية ومرشدة مهارات حياتية في الإمارات`,
+    },
+    {
+      loc: `${cleanBase}/src/assets/images/coaching_atelier_1795859256097.jpg`,
+      title: `مساحة جلسات الكوتشينج والتأمل — ${coachName}`,
+      caption: `بيئة هادئة مخصصة لجلسات الكوتشينج الفردية والإرشاد الأسري والتأمل الواعي`,
+    },
+    {
+      loc: `${cleanBase}/src/assets/images/workshop_gathering_1795859257139.jpg`,
+      title: `ورش العمل والدورات التدريبية — ${coachName}`,
+      caption: `ورشة عمل تدريبية تفاعلية لتطوير المهارات الحياتية والتواصل الأسري والذكاء العاطفي`,
+    },
+    {
+      loc: `${cleanBase}/assets/aistudio/logo_7527b24b.jpeg`,
+      title: `الشعار الرسمي — ${coachName}`,
+      caption: `الشعار الرسمي لمنصة ${coachName} للاستشارات الأسرية والكوتشينج`,
+    },
+  ];
+
+  const imageXml = images
+    .map(
+      (img) => `    <image:image>
+      <image:loc>${escapeXml(img.loc)}</image:loc>
+      <image:title>${escapeXml(img.title)}</image:title>
+      <image:caption>${escapeXml(img.caption)}</image:caption>
+    </image:image>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>${escapeXml(cleanBase)}/</loc>
+    <lastmod>${escapeXml(lastmod)}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+${imageXml}
+  </url>
+</urlset>
+`;
+}
+
+function buildRobotsTxt(baseUrl: string): string {
+  const cleanBase = normalizeBaseUrl(baseUrl);
+  return `User-agent: *
+Allow: /
+
+Sitemap: ${cleanBase}/sitemap.xml
+`;
+}
+
+function dynamicSitemapPlugin(): Plugin {
+  const rootDir = import.meta.dirname;
+  const writePublicSeoFiles = () => {
+    const publicDir = path.resolve(rootDir, 'public');
+    if (!fs.existsSync(publicDir)) return;
+    const {siteUrl, lastmod, coachName} = readSeoContext(rootDir);
+    fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), buildSitemapXml(siteUrl, lastmod, coachName), 'utf8');
+    fs.writeFileSync(path.join(publicDir, 'robots.txt'), buildRobotsTxt(siteUrl), 'utf8');
+  };
+
+  return {
+    name: 'dynamic-sitemap-generator',
+    buildStart() {
+      writePublicSeoFiles();
+    },
+    configureServer(server) {
+      writePublicSeoFiles();
+      server.middlewares.use((req, res, next) => {
+        const reqPath = (req.url || '').split('?')[0];
+        if (reqPath !== '/sitemap.xml' && reqPath !== '/robots.txt') {
+          return next();
+        }
+        const {lastmod, coachName} = readSeoContext(rootDir);
+        const host = req.headers.host || 'localhost:3000';
+        const protoHeader = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+        const proto = protoHeader === 'https' || protoHeader === 'http' ? protoHeader : 'http';
+        const liveBaseUrl = `${proto}://${host}`;
+        if (reqPath === '/sitemap.xml') {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+          res.end(buildSitemapXml(liveBaseUrl, lastmod, coachName));
+          return;
+        }
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.end(buildRobotsTxt(liveBaseUrl));
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const reqPath = (req.url || '').split('?')[0];
+        if (reqPath !== '/sitemap.xml' && reqPath !== '/robots.txt') {
+          return next();
+        }
+        const {lastmod, coachName} = readSeoContext(rootDir);
+        const host = req.headers.host || 'localhost:3000';
+        const protoHeader = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+        const proto = protoHeader === 'https' || protoHeader === 'http' ? protoHeader : 'http';
+        const liveBaseUrl = `${proto}://${host}`;
+        if (reqPath === '/sitemap.xml') {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+          res.end(buildSitemapXml(liveBaseUrl, lastmod, coachName));
+          return;
+        }
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.end(buildRobotsTxt(liveBaseUrl));
+      });
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     base: './',
     plugins: [
+      dynamicSitemapPlugin(),
       react(),
       tailwindcss(),
       VitePWA({

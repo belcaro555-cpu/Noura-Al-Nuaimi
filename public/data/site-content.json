@@ -6,8 +6,12 @@
       "contact.whatsapp": "رقم الواتساب الرسمي بصيغة دولية بدون علامة + (مثال: 971501388878)",
       "contact.showPhonePublic": "true لإظهار رقم الهاتف نصياً في التذييل، false لإبقائه مخفياً",
       "socialLinks": "الحسابات المعتمدة فقط؛ غيّر visible إلى false لإخفاء أي أيقونة مؤقتاً",
-      "events.courseId": "معرّف الكورس المرتبط من قائمة courses (أو اتركه فارغاً)"
+      "events.courseId": "معرّف الكورس المرتبط من قائمة courses (أو اتركه فارغاً)",
+      "seo.siteUrl": "رابط النطاق الرسمي عند النشر (مثال: https://noura-alnuaimi.ae)، وإلا يُقرأ تلقائياً من بيئة الاستضافة لتوليد sitemap.xml"
     }
+  },
+  "seo": {
+    "siteUrl": ""
   },
   "profile": {
     "name": "د. نورة النعيمي",
