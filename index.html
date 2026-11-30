@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://wa.me https://api.netlify.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#FAF7F2" />
@@ -1106,11 +1106,22 @@
                   أكمل البيانات التالية وسيظهر لك ملخص التأكيد الفوري مع خيار إرساله مباشرة عبر واتساب.
                 </p>
 
-                <form id="booking-form" novalidate class="space-y-4">
+                <form
+                  id="booking-form"
+                  name="booking-form"
+                  method="POST"
+                  data-netlify="true"
+                  netlify-honeypot="bot-field"
+                  aria-label="نموذج طلب حجز جلسة أو برنامج تدريبي"
+                  novalidate
+                  class="space-y-4"
+                >
+                  <input type="hidden" name="form-name" value="booking-form" />
+                  <input type="hidden" id="booking-ref-code" name="refCode" value="" />
                   <!-- Honeypot field against automated bot spam -->
                   <div class="hidden" aria-hidden="true">
-                    <label for="booking-website-hp">الموقع الإلكتروني</label>
-                    <input id="booking-website-hp" name="website" type="text" tabindex="-1" autocomplete="off" />
+                    <label for="booking-bot-field">لا تملأ هذا الحقل إذا كنت بشرياً</label>
+                    <input id="booking-bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off" />
                   </div>
                   <div dir="rtl" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="order-1">
@@ -1123,9 +1134,15 @@
                         type="text"
                         autocomplete="name"
                         required
+                        aria-required="true"
+                        aria-label="الاسم الكامل"
+                        aria-describedby="booking-name-hint booking-error"
+                        minlength="2"
+                        maxlength="100"
                         placeholder="مثال: سارة المنصوري"
                         class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
                       />
+                      <span id="booking-name-hint" class="sr-only">أدخل الاسم الكامل من حرفين على الأقل دون روابط</span>
                     </div>
                     <div class="order-2">
                       <label for="booking-phone" class="block text-xs font-semibold text-charcoal mb-1.5">
@@ -1139,9 +1156,14 @@
                         autocomplete="tel"
                         dir="ltr"
                         required
+                        aria-required="true"
+                        aria-label="رقم الجوال أو واتساب"
+                        aria-describedby="booking-phone-hint booking-error"
+                        maxlength="40"
                         placeholder="+971 50 000 0000"
                         class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm text-left focus:outline-none focus:border-bronze focus:bg-white transition-colors tabular-nums"
                       />
+                      <span id="booking-phone-hint" class="sr-only">أدخل رقم هاتف صحيح بالصيغة الدولية أو المحلية من 7 إلى 15 رقماً</span>
                     </div>
                   </div>
 
@@ -1167,6 +1189,9 @@
                       id="booking-type"
                       name="sessionType"
                       required
+                      aria-required="true"
+                      aria-label="نوع الجلسة أو التخصص أو البرنامج"
+                      aria-describedby="booking-prefill-hint booking-error"
                       class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
                     >
                       <!-- Populated dynamically -->
@@ -1185,8 +1210,12 @@
                         type="date"
                         value="2026-12-02"
                         required
+                        aria-required="true"
+                        aria-label="التاريخ المفضل للجلسة"
+                        aria-describedby="booking-date-hint booking-error"
                         class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors tabular-nums"
                       />
+                      <span id="booking-date-hint" class="sr-only">اختر تاريخاً صالحاً من التقويم</span>
                     </div>
                     <div>
                       <label for="booking-time" class="block text-xs font-semibold text-charcoal mb-1.5">
@@ -1196,12 +1225,16 @@
                         id="booking-time"
                         name="time"
                         required
+                        aria-required="true"
+                        aria-label="الفترة أو الوقت المفضل"
+                        aria-describedby="booking-time-hint booking-error"
                         class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
                       >
                         <option value="الفترة الصباحية (10:00 ص - 1:00 م)">الفترة الصباحية (10:00 ص - 1:00 م)</option>
                         <option value="فترة الظهيرة (2:00 م - 4:30 م)">فترة الظهيرة (2:00 م - 4:30 م)</option>
                         <option value="الفترة المسائية (5:00 م - 8:30 م)">الفترة المسائية (5:00 م - 8:30 م)</option>
                       </select>
+                      <span id="booking-time-hint" class="sr-only">اختر الفترة الزمنية المناسبة</span>
                     </div>
                   </div>
 
@@ -1213,30 +1246,39 @@
                       id="booking-notes"
                       name="notes"
                       rows="3"
+                      maxlength="400"
+                      aria-label="نبذة مختصرة عن هدفك من الجلسة"
+                      aria-describedby="booking-notes-hint"
                       placeholder="شاركينا باختصار ما ترغبين بالعمل عليه أو إذا كنتِ تفضلين الحضور الفعلي أو أونلاين..."
                       class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors resize-none"
                     ></textarea>
+                    <span id="booking-notes-hint" class="sr-only">حقل اختياري لكتابة ملاحظات إضافية حتى 400 حرف</span>
                   </div>
 
-                  <p id="booking-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"></p>
+                  <p id="booking-error" role="alert" aria-live="polite" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"></p>
 
                   <div class="pt-2 space-y-2.5">
                     <button
                       type="submit"
-                      class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
+                      id="booking-submit-btn"
+                      class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
                     >
-                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <svg id="booking-submit-icon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
                         <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
                       </svg>
-                      <span>إرسال بيانات الحجز عبر واتساب</span>
+                      <svg id="booking-submit-spinner" class="hidden w-4 h-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                        <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+                      </svg>
+                      <span id="booking-submit-label">إرسال بيانات الحجز عبر واتساب</span>
                     </button>
                     <p class="flex flex-wrap items-center gap-1.5 text-xs text-charcoal/65 leading-relaxed">
                       <svg class="w-3.5 h-3.5 text-botanical shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                       </svg>
-                      <span>خصوصية وسرية تامة · تُعالج بياناتك محلياً في متصفحك فقط دون حفظها على خوادم خارجية.</span>
+                      <span>خصوصية وسرية تامة · يُسجَّل طلبكِ بأمان في نظام الحجوزات مع تجهيز رسالة واتساب الفورية.</span>
                       <button type="button" data-open-privacy="true" class="text-bronze hover:underline font-semibold whitespace-nowrap">
                         سياسة الخصوصية
                       </button>
@@ -1628,7 +1670,7 @@
               <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
-            <span>يُجهّز هذا النص محلياً داخل متصفحك فقط دون تخزين بياناتك في أي خادم خارجي.</span>
+            <span>تُستخدم بياناتكِ لتنسيق هذا الطلب عبر نموذج الموقع ورسالة واتساب المباشرة دون مشاركتها مع أي أطراف غير معلنة.</span>
           </p>
 
           <p id="wa-confirm-disabled-note" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
@@ -1699,8 +1741,8 @@
           </p>
           <div class="space-y-3 bg-sand rounded-xl p-4 border border-charcoal/10">
             <div>
-              <h4 class="font-display font-bold text-charcoal mb-1">١. معالجة بيانات نموذج الحجز محلياً</h4>
-              <p>البيانات التي تدخلها في نموذج الحجز (الاسم، رقم الهاتف، نوع الجلسة، الموعد، والملاحظات) تُعالج محلياً داخل متصفحك فقط لإنشاء نص رسالة واتساب المباشرة، ولا يتم إرسالها أو تخزينها في قواعد بيانات خارجية أو تمريرها عبر عنوان الرابط.</p>
+              <h4 class="font-display font-bold text-charcoal mb-1">١. معالجة بيانات نموذج الحجز</h4>
+              <p>البيانات التي تدخلينها في نموذج الحجز (الاسم، رقم الهاتف، نوع الجلسة، الموعد، والملاحظات) تُستخدم حصرياً لتسجيل طلب الحجز عبر نماذج استضافة الموقع الآمنة (Netlify Forms) وتجهيز نص رسالة واتساب المباشرة لتنسيق موعدكِ، دون تمريرها عبر عنوان الرابط أو مشاركتها مع أطراف تسويقية.</p>
             </div>
             <div>
               <h4 class="font-display font-bold text-charcoal mb-1">٢. سرية الاستشارات والجلسات</h4>
@@ -1742,9 +1784,32 @@
     </div>
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
-    <script>
+    <script type="module">
       (function () {
         'use strict';
+
+        // ---------- Production Share URL (Single Source of Truth) ----------
+        const DEFAULT_SITE_URL = 'https://nouraalnuaimi.netlify.app';
+        const RAW_SITE_URL = (import.meta.env && import.meta.env.VITE_SITE_URL) || DEFAULT_SITE_URL;
+
+        function normalizeShareUrl(url) {
+          try {
+            const raw = String(url || '').trim();
+            const parsed = new URL(raw || DEFAULT_SITE_URL);
+            const hostname = (parsed.hostname || '').toLowerCase();
+            if (hostname === 'netlify.app' || hostname.endsWith('.netlify.app')) {
+              const cleanPath = parsed.pathname === '/' ? '' : parsed.pathname.replace(/\/+$/, '');
+              const cleanHash = parsed.hash && /^#[A-Za-z0-9_-]{1,80}$/.test(parsed.hash) ? parsed.hash : '';
+              const pathPart = cleanPath || (cleanHash && !parsed.search ? '/' : '');
+              return `${parsed.protocol}//${parsed.host}${pathPart}${parsed.search}${cleanHash}`;
+            }
+          } catch {
+            // Fall back to default production URL below
+          }
+          return DEFAULT_SITE_URL;
+        }
+
+        const SITE_URL = normalizeShareUrl(RAW_SITE_URL);
 
         // ---------- Input Sanitization & Safe Rendering Helpers ----------
         function sanitizeText(value, maxLen = 600) {
@@ -1836,61 +1901,51 @@
         const SOCIAL_PLATFORM_META = {
           instagram: {
             label: 'إنستغرام',
-            hint: '@noura_198024 أو https://instagram.com/...',
             colorClass: 'text-[#C13584]',
             svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
           },
           snapchat: {
             label: 'سناب شات',
-            hint: 'اسم المستخدم أو https://snapchat.com/add/...',
             colorClass: 'text-[#D4A017]',
             svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.8 0-4.8 2-4.8 4.8 0 1.2.2 2.4.2 3-.6.3-1.5.2-1.9.7-.4.4 0 1.2.9 1.5.5.2.8.5.4 1.3-.7 1.3-2 2.3-3.5 2.8-.6.2-.5.9.1 1.1 1.2.4 2.1.6 2.7 1.2.5.6.6 1.3 1.4 1.4.9.1 1.7-.4 2.7-.4s1.8.4 2.8.4 1.8-.5 2.7-.4c1 .1 1.8.5 2.7.4.8-.1.9-.8 1.4-1.4.6-.6 1.5-.8 2.7-1.2.6-.2.7-.9.1-1.1-1.5-.5-2.8-1.5-3.5-2.8-.4-.8-.1-1.1.4-1.3.9-.3 1.3-1.1.9-1.5-.4-.5-1.3-.4-1.9-.7 0-.6.2-1.8.2-3C16.8 5 14.8 3 12 3Z"/></svg>`,
           },
           tiktok: {
             label: 'تيك توك',
-            hint: '@username أو https://tiktok.com/@...',
             colorClass: 'text-charcoal',
             svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>`,
           },
           x: {
             label: 'منصة X',
-            hint: '@username أو https://x.com/...',
             colorClass: 'text-charcoal',
             svg: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
           },
           youtube: {
             label: 'يوتيوب',
-            hint: '@channel أو https://youtube.com/...',
             colorClass: 'text-[#CC181E]',
             svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/></svg>`,
           },
           linkedin: {
             label: 'لينكدإن',
-            hint: 'username أو https://linkedin.com/in/...',
             colorClass: 'text-[#0A66C2]',
             svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`,
           },
           telegram: {
             label: 'تيليجرام',
-            hint: '@username أو https://t.me/...',
             colorClass: 'text-[#229ED9]',
             svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`,
           },
           threads: {
             label: 'ثريدز',
-            hint: '@username أو https://threads.net/@...',
             colorClass: 'text-charcoal',
             svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-3.2 5.9"/><path d="M15.5 12a3.5 3.5 0 1 1-3.5-3.5c2 0 3.5 1.3 3.5 3.5v1.3a2.2 2.2 0 0 0 4.3.7c.2-.6.2-1.3.2-2"/></svg>`,
           },
           facebook: {
             label: 'فيسبوك',
-            hint: 'username أو https://facebook.com/...',
             colorClass: 'text-[#1877F2]',
             svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,
           },
           website: {
             label: 'رابط إلكتروني',
-            hint: 'https://example.com',
             colorClass: 'text-botanical',
             svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
           },
@@ -1991,14 +2046,6 @@
           }
         }
 
-        // Purge legacy browser-local admin auth/content keys on startup for clean security hygiene
-        try {
-          window.localStorage.removeItem('noura_coach_lock_v1');
-          window.localStorage.removeItem('noura_coach_state_v2');
-        } catch {
-          // Ignore storage access errors
-        }
-
         // ---------- Structural Empty State (Single Source of Truth: public/data/site-content.json) ----------
         function createDefaultState() {
           return {
@@ -2027,7 +2074,7 @@
           };
         }
 
-        // ---------- Normalize & Sync State (Server + Static Host Fallback) ----------
+        // ---------- Normalize & Sync State (site-content.json) ----------
         function normalizeClientState(parsed) {
           const fallback = createDefaultState();
           if (!parsed || typeof parsed !== 'object') return fallback;
@@ -2406,15 +2453,8 @@
 
         function getSharePageUrl(anchor) {
           const hash = anchor && /^#[A-Za-z0-9_-]{1,80}$/.test(anchor) ? anchor : '#programs';
-          try {
-            const base = window.location.href.split('#')[0];
-            if (/^https?:\/\//i.test(base)) {
-              return base + hash;
-            }
-          } catch {
-            // Ignore location access errors
-          }
-          return '';
+          const base = normalizeShareUrl(SITE_URL);
+          return normalizeShareUrl(`${base}/${hash}`);
         }
 
         function buildCourseShareUrls(course) {
@@ -2423,7 +2463,7 @@
           const shareMeta = course.duration ? ` (${course.duration})` : '';
           const shareText = `${shareTitle}${shareMeta} — مع ${coachName}`;
           const pageUrl = getSharePageUrl('#programs');
-          const fullMessage = pageUrl ? `${shareText}\n${pageUrl}` : shareText;
+          const fullMessage = `${shareText}\n${pageUrl || `${SITE_URL}/#programs`}`;
 
           return {
             whatsapp: `https://wa.me/?text=${encodeURIComponent(fullMessage)}`,
@@ -2459,7 +2499,7 @@
           const tagline = coachState.profile.tagline || 'لايف كوتش ومستشارة أسرية ومهارات حياتية';
           const siteText = `الموقع الرسمي للدكتورة ${coachName.replace(/^د\.\s*/, '')} — ${tagline}`;
           const siteUrl = getSharePageUrl('#top');
-          const fullMsg = siteUrl ? `${siteText}\n${siteUrl}` : siteText;
+          const fullMsg = `${siteText}\n${siteUrl || SITE_URL}`;
 
           const waEl = document.getElementById('site-share-wa');
           if (waEl) waEl.setAttribute('href', `https://wa.me/?text=${encodeURIComponent(fullMsg)}`);
@@ -3338,7 +3378,7 @@
             setFloatingShareMenuOpen(willOpen);
           });
           document.getElementById('site-share-copy')?.addEventListener('click', async () => {
-            const urlToCopy = getSharePageUrl('#top') || window.location.href;
+            const urlToCopy = normalizeShareUrl(getSharePageUrl('#top') || SITE_URL);
             const copied = await copyTextWithFallback(urlToCopy);
             if (copied) {
               showToast('تم نسخ رابط الموقع بنجاح — جاهز للمشاركة');
@@ -3566,6 +3606,10 @@
           const bookingTypeSelect = document.getElementById('booking-type');
           const bookingDateEl = document.getElementById('booking-date');
           const bookingTimeEl = document.getElementById('booking-time');
+          const bookingSubmitBtn = document.getElementById('booking-submit-btn');
+          const bookingSubmitLabel = document.getElementById('booking-submit-label');
+          const bookingSubmitIcon = document.getElementById('booking-submit-icon');
+          const bookingSubmitSpinner = document.getElementById('booking-submit-spinner');
           const waConfirmModal = document.getElementById('wa-confirm-modal');
           const waConfirmPreview = document.getElementById('wa-confirm-preview');
           const waConfirmRefBadge = document.getElementById('wa-confirm-ref-badge');
@@ -3573,8 +3617,27 @@
           const waConfirmDisabledNote = document.getElementById('wa-confirm-disabled-note');
           const privacyModal = document.getElementById('privacy-policy-modal');
 
+          const DEFAULT_BOOKING_SUBMIT_LABEL = 'إرسال بيانات الحجز عبر واتساب';
+          let isBookingSubmitting = false;
           let lastBookingSummaryText = '';
           let lastBookingRefCode = '';
+
+          function setBookingSubmitting(loading) {
+            isBookingSubmitting = Boolean(loading);
+            if (bookingSubmitBtn) {
+              bookingSubmitBtn.disabled = isBookingSubmitting;
+              if (isBookingSubmitting) {
+                bookingSubmitBtn.setAttribute('aria-busy', 'true');
+              } else {
+                bookingSubmitBtn.removeAttribute('aria-busy');
+              }
+            }
+            if (bookingSubmitLabel) {
+              bookingSubmitLabel.textContent = isBookingSubmitting ? 'جاري المعالجة...' : DEFAULT_BOOKING_SUBMIT_LABEL;
+            }
+            bookingSubmitIcon?.classList.toggle('hidden', isBookingSubmitting);
+            bookingSubmitSpinner?.classList.toggle('hidden', !isBookingSubmitting);
+          }
 
           function buildBookingWhatsAppMessage({ coachName, refCode, name, phoneDisplay, sessionType, eventMode, date, timeLabel, notes }) {
             const lines = [
@@ -3683,15 +3746,23 @@
             updateBookingPrefillHint(evDate, evTime);
           });
 
-          bookingForm?.addEventListener('submit', (e) => {
+          bookingForm?.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const honeypotVal = document.getElementById('booking-website-hp')?.value || '';
+            if (isBookingSubmitting) return;
+
+            const honeypotVal = document.getElementById('booking-bot-field')?.value || '';
             if (honeypotVal.trim()) {
               return;
             }
 
             const nameInput = document.getElementById('booking-name');
             const phoneInput = document.getElementById('booking-phone');
+            const refInput = document.getElementById('booking-ref-code');
+
+            [nameInput, phoneInput, bookingTypeSelect, bookingDateEl, bookingTimeEl].forEach((field) => {
+              field?.removeAttribute('aria-invalid');
+            });
+
             const name = sanitizeWhatsAppInput(nameInput?.value || '', 100);
             const rawPhone = sanitizeText(phoneInput?.value || '', 40);
             const parsedPhone = normalizeBookingPhone(rawPhone);
@@ -3703,6 +3774,7 @@
             if (!name || name.length < 2) {
               bookingErr.textContent = 'يرجى كتابة الاسم الكامل بشكل صحيح (دون روابط أو رموز غير صالحة).';
               bookingErr.classList.remove('hidden');
+              nameInput?.setAttribute('aria-invalid', 'true');
               nameInput?.focus();
               return;
             }
@@ -3710,50 +3782,97 @@
             if (!parsedPhone) {
               bookingErr.textContent = 'يرجى إدخال رقم جوال أو واتساب صحيح (أرقام فقط من 7 إلى 15 رقماً، مثال: 971501234567+).';
               bookingErr.classList.remove('hidden');
+              phoneInput?.setAttribute('aria-invalid', 'true');
               phoneInput?.focus();
               return;
             }
 
-            if (!sessionType || !isValidIsoDate(date)) {
-              bookingErr.textContent = 'يرجى اختيار نوع الجلسة وتاريخ صحيح من التقويم.';
+            if (!sessionType) {
+              bookingErr.textContent = 'يرجى اختيار نوع الجلسة أو البرنامج المطلوب.';
               bookingErr.classList.remove('hidden');
+              bookingTypeSelect?.setAttribute('aria-invalid', 'true');
+              bookingTypeSelect?.focus();
+              return;
+            }
+
+            if (!isValidIsoDate(date)) {
+              bookingErr.textContent = 'يرجى اختيار تاريخ صحيح من التقويم.';
+              bookingErr.classList.remove('hidden');
+              bookingDateEl?.setAttribute('aria-invalid', 'true');
               bookingDateEl?.focus();
               return;
             }
 
             bookingErr.classList.add('hidden');
-            const refCode = 'NR-' + Math.floor(1000 + Math.random() * 9000);
-            const selectedOpt = bookingTypeSelect?.selectedOptions?.[0];
-            const eventMode = sanitizeWhatsAppInput(selectedOpt?.dataset?.eventMode || '', 40);
-            const eventScheduledTime = sanitizeWhatsAppInput(selectedOpt?.dataset?.eventTime || '', 80);
-            const coachName = sanitizeWhatsAppInput(coachState.profile?.name || 'د. نورة النعيمي', 100) || 'د. نورة النعيمي';
-            const timeLabel = eventScheduledTime || time;
+            setBookingSubmitting(true);
 
-            document.getElementById('confirm-ref').textContent = `رقم الطلب: ${refCode}`;
-            document.getElementById('confirm-details').innerHTML = `
-              <p><strong>الاسم:</strong> ${escapeHtml(name)}</p>
-              <p><strong>رقم التواصل:</strong> <span dir="ltr" class="inline-block tabular-nums">${escapeHtml(parsedPhone.display)}</span></p>
-              <p><strong>البرنامج / الجلسة:</strong> ${escapeHtml(sessionType)}</p>
-              ${eventMode ? `<p><strong>آلية الحضور:</strong> ${escapeHtml(eventMode)}</p>` : ''}
-              <p><strong>الموعد المقترح:</strong> <span class="tabular-nums">${escapeHtml(formatArabicDate(date))}</span> — ${escapeHtml(timeLabel)}</p>
-              ${notes ? `<p><strong>ملاحظات:</strong> ${escapeHtml(notes)}</p>` : ''}
-            `;
+            try {
+              const refCode = 'NR-' + Math.floor(1000 + Math.random() * 9000);
+              if (refInput) refInput.value = refCode;
 
-            lastBookingRefCode = refCode;
-            lastBookingSummaryText = buildBookingWhatsAppMessage({
-              coachName,
-              refCode,
-              name,
-              phoneDisplay: parsedPhone.display,
-              sessionType,
-              eventMode,
-              date,
-              timeLabel,
-              notes,
-            });
+              const selectedOpt = bookingTypeSelect?.selectedOptions?.[0];
+              const eventMode = sanitizeWhatsAppInput(selectedOpt?.dataset?.eventMode || '', 40);
+              const eventScheduledTime = sanitizeWhatsAppInput(selectedOpt?.dataset?.eventTime || '', 80);
+              const coachName = sanitizeWhatsAppInput(coachState.profile?.name || 'د. نورة النعيمي', 100) || 'د. نورة النعيمي';
+              const timeLabel = eventScheduledTime || time;
 
-            bookingConfirm.classList.remove('hidden');
-            openWaConfirmModal();
+              // Submit validated booking payload to Netlify Forms while button shows loading state
+              try {
+                const netlifyPayload = new URLSearchParams({
+                  'form-name': 'booking-form',
+                  'bot-field': '',
+                  refCode,
+                  name,
+                  phone: parsedPhone.display,
+                  sessionType,
+                  date,
+                  time: timeLabel,
+                  notes,
+                });
+                const controller = typeof AbortController === 'function' ? new AbortController() : null;
+                const timeoutId = controller ? window.setTimeout(() => controller.abort(), 3000) : null;
+                try {
+                  await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: netlifyPayload.toString(),
+                    signal: controller ? controller.signal : undefined,
+                  });
+                } finally {
+                  if (timeoutId !== null) window.clearTimeout(timeoutId);
+                }
+              } catch {
+                // Non-blocking fallback: WhatsApp confirmation remains immediately available
+              }
+
+              document.getElementById('confirm-ref').textContent = `رقم الطلب: ${refCode}`;
+              document.getElementById('confirm-details').innerHTML = `
+                <p><strong>الاسم:</strong> ${escapeHtml(name)}</p>
+                <p><strong>رقم التواصل:</strong> <span dir="ltr" class="inline-block tabular-nums">${escapeHtml(parsedPhone.display)}</span></p>
+                <p><strong>البرنامج / الجلسة:</strong> ${escapeHtml(sessionType)}</p>
+                ${eventMode ? `<p><strong>آلية الحضور:</strong> ${escapeHtml(eventMode)}</p>` : ''}
+                <p><strong>الموعد المقترح:</strong> <span class="tabular-nums">${escapeHtml(formatArabicDate(date))}</span> — ${escapeHtml(timeLabel)}</p>
+                ${notes ? `<p><strong>ملاحظات:</strong> ${escapeHtml(notes)}</p>` : ''}
+              `;
+
+              lastBookingRefCode = refCode;
+              lastBookingSummaryText = buildBookingWhatsAppMessage({
+                coachName,
+                refCode,
+                name,
+                phoneDisplay: parsedPhone.display,
+                sessionType,
+                eventMode,
+                date,
+                timeLabel,
+                notes,
+              });
+
+              bookingConfirm.classList.remove('hidden');
+              openWaConfirmModal();
+            } finally {
+              setBookingSubmitting(false);
+            }
           });
 
           document.getElementById('confirm-whatsapp-btn')?.addEventListener('click', () => {
@@ -4353,7 +4472,7 @@
         }
 
         // ---------- Initialize Application ----------
-        document.addEventListener('DOMContentLoaded', () => {
+        function bootstrapApp() {
           const bookingDateInput = document.getElementById('booking-date');
           if (bookingDateInput) bookingDateInput.value = getDefaultBookingDate();
 
@@ -4365,7 +4484,12 @@
           initScrollProgress();
           initPWAInstallAndOffline();
           loadSiteContent();
-        });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', bootstrapApp);
+        } else {
+          bootstrapApp();
+        }
       })();
     </script>
   </body>
