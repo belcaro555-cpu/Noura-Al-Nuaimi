@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://wa.me https://api.netlify.com https://identity.netlify.com; frame-src 'self' https://identity.netlify.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://wa.me https://api.netlify.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#FAF7F2" />
@@ -71,7 +71,6 @@
     <!-- Locally Bundled Tailwind CSS & PWA Registration -->
     <link rel="stylesheet" href="/src/index.css" />
     <script type="module" src="/src/pwa-register.ts"></script>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body class="bg-sand text-charcoal selection:bg-bronze/20 selection:text-charcoal">
     <!-- ==================== 1. STICKY HEADER ==================== -->
@@ -1412,9 +1411,6 @@
             <button type="button" data-open-privacy="true" class="py-1 font-medium text-charcoal/80 hover:text-bronze transition-colors">
               سياسة الخصوصية وحماية البيانات
             </button>
-            <a href="/admin/" class="text-[10px] opacity-50 hover:opacity-100 hover:text-bronze transition-opacity py-1">
-              لوحة الإدارة
-            </a>
           </div>
         </div>
       </div>
@@ -1787,6 +1783,223 @@
       <span id="toast-message"></span>
     </div>
 
+    <!-- ==================== EMBEDDED FALLBACK DATA (Resilient Offline/Static Fallback) ==================== -->
+    <script id="embedded-site-content" type="application/json">
+      {
+        "profile": {
+          "name": "د. نورة النعيمي",
+          "brandTitle": "د. نورة النعيمي - لايف كوتش",
+          "tagline": "لايف كوتش · مستشار أسري ومرشد مهارات حياتية · متحدثة تحفيزية",
+          "heroHeadline": "مساحة آمنة للوضوح، استعادة السكينة الداخلية، وصناعة توازنٍ يليق بحياتك",
+          "heroSubheadline": "أرافقكِ وأرافقك عبر جلسات كوتشينج فردية وورش عمل تفاعلية لاكتشاف البوصلة الذاتية، ترسيخ الثقة بالنفس، وبناء علاقات أسرية وحياتية أكثر وعيًا وهدوءًا عبر جلسات حضورية وأونلاين.",
+          "bio": "أؤمن بأن لكل إنسان طاقته الهادئة وقدرته الفطرية على إعادة ترتيب أولوياته حين يجد مساحة صادقة للإصغاء والتوجيه الواعي. أعمل كمدربة حياة ومستشارة أسرية ومرشدة مهارات حياتية لمساعدة الأفراد والأسر على تجاوز التشتت اليومي وبناء حياة تنسجم مع قيمهم الحقيقية.\n\nتجمع مسيرتي بين الاعتماد الأكاديمي والمهني الدولي في الإرشاد الأسري والصحة النفسية وتدريب المدربين، وبين الخبرة الميدانية في تقديم البرامج التطويرية للجهات والمؤسسات الحكومية؛ حيث حظيت بتكريمات وشهادات تقدير رسمية من جهات مرموقة مثل المكتب الخاص لسمو الشيخ عمر بن زايد آل نهيان، وحكومة الفجيرة (بلدية دبا)، والبورد الألماني للتدريب والاستشارات."
+        },
+        "contact": {
+          "whatsapp": "971501388878",
+          "phone": "971501388878",
+          "showPhonePublic": false,
+          "showWhatsappBtn": true,
+          "email": "noura19999@gmail.com",
+          "showEmailPublic": true
+        },
+        "socialLinks": [
+          {
+            "id": "soc_1",
+            "platform": "instagram",
+            "label": "@noura_198024",
+            "url": "https://www.instagram.com/noura_198024",
+            "visible": true
+          }
+        ],
+        "skills": [
+          "الاستماع العميق والحضور الإنساني",
+          "الإرشاد الأسري والحياتي المتوازن",
+          "الحوار البنّاء وتجاوز العادات السلبية",
+          "التخطيط الشخصي وترتيب الأولويات",
+          "تدريب وتطوير القدرات والكفاءات",
+          "الإلقاء التحفيزي وإدارة ورش العمل التفاعلية"
+        ],
+        "specializations": [
+          {
+            "id": "spec_1",
+            "title": "التوازن الحياتي والأسري",
+            "description": "بناء انسجام عملي بين الأدوار الأسرية والمسؤوليات اليومية والعناية بالذات، مع تطوير لغة حوار هادئة وداعمة داخل الأسرة.",
+            "focus": "العلاقات · الاستقرار الأسري · الوعي التربوي"
+          },
+          {
+            "id": "spec_2",
+            "title": "وضوح الرؤية واتخاذ القرار",
+            "description": "تجاوز الحيرة والتردد عبر جلسات استكشاف منهجية تساعدك على تحديد ما تريده بصدق وصياغة قراراتك بثقة واتزان.",
+            "focus": "البوصلة الشخصية · الوضوح · الثقة بالقرار"
+          },
+          {
+            "id": "spec_3",
+            "title": "إدارة الذات وبناء العادات",
+            "description": "استبدال العادات المستنزفة للوقت والطاقة بروتين يومي مرن ومستدام يعزز الانضباط الهادئ والإنتاجية دون إرهاق.",
+            "focus": "إدارة الوقت · العادات الواعية · المرونة النفسية"
+          },
+          {
+            "id": "spec_4",
+            "title": "الذكاء العاطفي والتواصل الفعال",
+            "description": "فهم المشاعر وإدارتها بوعي، ووضع حدود صحية محترمة، والتعبير عن الذات بوضوح وهدوء في مختلف المواقف الحياتية.",
+            "focus": "الوعي العاطفي · الحدود الصحية · فن التواصل"
+          }
+        ],
+        "certificates": [
+          {
+            "id": "cert_1",
+            "title": "الدبلومة المهنية: المستشار الأسري والتربوي",
+            "issuer": "المعهد العربي للدراسات (اتحاد المعلمين العرب) & IADS",
+            "year": "2020",
+            "imageUrl": "",
+            "description": "تأهيل تخصصي متعمق في منهجيات الإرشاد الأسري والتربوي، تعزيز استقرار الأسرة، وإدارة الحوار الواعي بين أفرادها."
+          },
+          {
+            "id": "cert_2",
+            "title": "الماجستير المصغّر في التدريب والتوجيه (Mini Master)",
+            "issuer": "المعهد العربي للدراسات (اتحاد المعلمين العرب) & IADS",
+            "year": "2020",
+            "imageUrl": "",
+            "description": "اعتماد متقدم في قيادة رحلات التوجيه الشخصي (Mentoring)، وصياغة تجارب تدريبية ملهمة تصنع أثراً حقيقياً."
+          },
+          {
+            "id": "cert_3",
+            "title": "دبلوم الصحة النفسية والتوازن الداخلي",
+            "issuer": "الأكاديمية العالمية لعلوم التنمية (IADS) & اتحاد المعلمين العرب",
+            "year": "2020",
+            "imageUrl": "",
+            "description": "تأهيل تطبيقي في دعم السلامة النفسية، إدارة ضغوط الحياة بوعي، وتعزيز المرونة والصلابة النفسية للأفراد والأسر."
+          },
+          {
+            "id": "cert_4",
+            "title": "مدرب دولي معتمد — البورد الألماني & Knowledge Hub",
+            "issuer": "البورد الألماني للاستشارات والتدريب · معهد Knowledge Hub",
+            "year": "2025",
+            "imageUrl": "",
+            "description": "اعتماد وممثل دولي في تصميم الحقائب التدريبية وتيسير البرامج التطويرية والورش التفاعلية وفق معايير الجودة الدولية."
+          },
+          {
+            "id": "cert_5",
+            "title": "إعداد وتأهيل المدرب الدولي المحترف",
+            "issuer": "مؤسسة رواد الأعمال (ACTVET) & الأكاديمية العالمية لعلوم التنمية",
+            "year": "2020",
+            "imageUrl": "",
+            "description": "اعتماد مهني متكامل في فنون الإلقاء التحفيزي، قيادة المجموعات التفاعلية، وتصميم البرامج التدريبية عالية الأثر."
+          },
+          {
+            "id": "cert_6",
+            "title": "التطوير المستمر في الذكاء العاطفي والدعم النفسي",
+            "issuer": "أكاديمية 3MIA · مركز ذات الدولي · الفاروق الدولية",
+            "year": "2026",
+            "imageUrl": "",
+            "description": "مسار متجدد من المشاركات العلمية والتخصصية في الذكاء العاطفي، القيادة التربوية، الحوار الواعي، وبرامج التوعية النفسية."
+          }
+        ],
+        "courses": [
+          {
+            "id": "crs_1",
+            "title": "رحلة التوازن الأسري والحياتي",
+            "type": "كورس",
+            "duration": "برنامج تطبيقي · حضوري وأونلاين",
+            "description": "برنامج متكامل لإعادة ترتيب أولويات الحياة، تخفيف العبء الذهني، وبناء لغة تفاهم دافئة ومستقرة داخل الأسرة.",
+            "registrationUrl": "#booking"
+          },
+          {
+            "id": "crs_2",
+            "title": "هندسة العادات وبناء الانضباط الهادئ",
+            "type": "ورشة",
+            "duration": "ورشة تفاعلية مركّزة",
+            "description": "ورشة عملية لاكتشاف العادات المستنزفة واستبدالها بخطوات يومية بسيطة قابلة للاستمرار في إدارة الوقت والذات.",
+            "registrationUrl": "#booking"
+          },
+          {
+            "id": "crs_3",
+            "title": "الذكاء العاطفي وفن الحوار الواعي",
+            "type": "كورس",
+            "duration": "برنامج عملي · حضوري وأونلاين",
+            "description": "تدريب تفاعلي على قراءة المشاعر، وضع الحدود الصحية بلطف وحزم، وإدارة المواقف الصعبة بثبات ووعي.",
+            "registrationUrl": "#booking"
+          },
+          {
+            "id": "crs_4",
+            "title": "جلسة وضوح الرؤية واتخاذ القرار",
+            "type": "جلسة",
+            "duration": "جلسة كوتشينج فردية مخصّصة",
+            "description": "مساحة خاصة لتفكيك التشتت أمام قرار مصيري أو مرحلة انتقالية وصياغة خطة عمل واضحة بخطوات واثقة.",
+            "registrationUrl": "#booking"
+          },
+          {
+            "id": "crs_5",
+            "title": "صناعة التميز وتمكين الكفاءات",
+            "type": "برنامج",
+            "duration": "برنامج تطويري للمؤسسات والقيادات",
+            "description": "برنامج احترافي مُقدَّم للجهات والمؤسسات لصناعة ثقافة التميز، رفع جاهزية الكفاءات، وتحفيز الأداء المستدام.",
+            "registrationUrl": "#booking"
+          },
+          {
+            "id": "crs_6",
+            "title": "السعادة الوظيفية واستدامة الأعمال",
+            "type": "ورشة",
+            "duration": "ورشة مؤسسية · حضوري وعن بُعد",
+            "description": "ورشة ملهمة تربط بين الرفاه النفسي وجودة الحياة المهنية وبين استدامة العطاء والإنتاجية داخل بيئات العمل.",
+            "registrationUrl": "#booking"
+          }
+        ],
+        "events": [
+          {
+            "id": "evt_1",
+            "title": "ورشة: استعادة السكينة وإدارة الأولويات",
+            "type": "ورشة",
+            "date": "2026-11-30",
+            "time": "5:30 مساءً - 8:00 مساءً",
+            "mode": "حضوري",
+            "notes": "ورشة تفاعلية تتضمن تمارين كتابية لترتيب دائرة الحياة وصناعة خطة شهرية هادئة.",
+            "courseId": ""
+          },
+          {
+            "id": "evt_2",
+            "title": "كورس: لغة الحوار الأسري والذكاء العاطفي",
+            "type": "كورس",
+            "date": "2026-12-05",
+            "time": "6:00 مساءً - 8:00 مساءً",
+            "mode": "أونلاين",
+            "notes": "اللقاء الافتتاحي للدفعة الجديدة عبر بث تفاعلي مباشر مع تطبيقات أسبوعية.",
+            "courseId": "crs_3"
+          },
+          {
+            "id": "evt_3",
+            "title": "إيفنت: أمسية السكينة والوضوح الذاتي",
+            "type": "إيفنت",
+            "date": "2026-12-12",
+            "time": "7:00 مساءً - 9:00 مساءً",
+            "mode": "حضوري",
+            "notes": "لقاء ملهم مفتوح للحوار حول تجاوز الضغوط اليومية وبناء السلام الداخلي.",
+            "courseId": ""
+          },
+          {
+            "id": "evt_4",
+            "title": "جلسة جماعية: تخطيط العام الجديد بوعي واتزان",
+            "type": "جلسة جماعية",
+            "date": "2026-12-19",
+            "time": "11:00 صباحاً - 1:00 ظهراً",
+            "mode": "أونلاين",
+            "notes": "مراجعة هادئة لإنجازات العام وصياغة أهداف متوازنة للعام المقبل بعيداً عن المثالية المرهقة.",
+            "courseId": ""
+          },
+          {
+            "id": "evt_5",
+            "title": "ورشة: كسر العادات السلبية وبناء الروتين المرن",
+            "type": "ورشة",
+            "date": "2026-12-26",
+            "time": "5:00 مساءً - 7:30 مساءً",
+            "mode": "حضوري",
+            "notes": "تطبيق عملي على تقنيات تغيير العادات وبناء الالتزام الذاتي.",
+            "courseId": "crs_2"
+          }
+        ]
+      }
+    </script>
+
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script type="module">
       (function () {
@@ -2050,9 +2263,9 @@
           }
         }
 
-        // ---------- Structural Empty State (Single Source of Truth: public/data/site-content.json) ----------
+        // ---------- Embedded HTML Fallback State (Used if Netlify Blobs API is unreachable) ----------
         function createDefaultState() {
-          return {
+          const empty = {
             profile: {
               name: 'د. نورة النعيمي',
               brandTitle: 'د. نورة النعيمي - لايف كوتش',
@@ -2076,6 +2289,27 @@
             courses: [],
             events: [],
           };
+          try {
+            const rawEl = document.getElementById('embedded-site-content');
+            if (rawEl && rawEl.textContent) {
+              const parsed = JSON.parse(rawEl.textContent);
+              if (parsed && typeof parsed === 'object') {
+                return {
+                  profile: { ...empty.profile, ...(parsed.profile || {}) },
+                  contact: { ...empty.contact, ...(parsed.contact || {}) },
+                  socialLinks: Array.isArray(parsed.socialLinks) ? parsed.socialLinks : [],
+                  skills: Array.isArray(parsed.skills) ? parsed.skills : [],
+                  specializations: Array.isArray(parsed.specializations) ? parsed.specializations : [],
+                  certificates: Array.isArray(parsed.certificates) ? parsed.certificates : [],
+                  courses: Array.isArray(parsed.courses) ? parsed.courses : [],
+                  events: Array.isArray(parsed.events) ? parsed.events : [],
+                };
+              }
+            }
+          } catch {
+            // Fall back to structural empty object
+          }
+          return empty;
         }
 
         // ---------- Normalize & Sync State (site-content.json) ----------
@@ -2229,124 +2463,92 @@
           };
         }
 
-        let coachState = createDefaultState();
+        let coachState = normalizeClientState(createDefaultState());
 
-        function unquoteYamlValue(raw) {
-          const val = String(raw || '').trim();
-          if (!val) return '';
-          if (val.startsWith('"') && val.endsWith('"') && val.length >= 2) {
-            return val
-              .slice(1, -1)
-              .replace(/\\n/g, '\n')
-              .replace(/\\"/g, '"')
-              .replace(/\\\\/g, '\\');
+        async function fetchAdminApiSlice(type) {
+          const controller = typeof AbortController === 'function' ? new AbortController() : null;
+          const timeoutId = controller ? window.setTimeout(() => controller.abort(), 4500) : null;
+          try {
+            const res = await fetch(`/.netlify/functions/admin-api?type=${encodeURIComponent(type)}`, {
+              headers: { Accept: 'application/json' },
+              cache: 'no-store',
+              signal: controller ? controller.signal : undefined,
+            });
+            if (!res.ok) return null;
+            const payload = await res.json();
+            if (!payload || payload.ok === false) return null;
+            return Object.prototype.hasOwnProperty.call(payload, 'data') ? payload.data : payload;
+          } catch {
+            return null;
+          } finally {
+            if (timeoutId !== null) window.clearTimeout(timeoutId);
           }
-          if (val.startsWith("'") && val.endsWith("'") && val.length >= 2) {
-            return val.slice(1, -1).replace(/''/g, "'");
-          }
-          return val;
-        }
-
-        function parseProgramsYaml(yamlText) {
-          if (typeof yamlText !== 'string' || !yamlText.trim()) return [];
-          const lines = yamlText.replace(/\r\n?/g, '\n').split('\n');
-          const items = [];
-          let inCourses = false;
-          let current = null;
-
-          for (const rawLine of lines) {
-            const trimmed = rawLine.trim();
-            if (!trimmed || trimmed.startsWith('#')) continue;
-
-            if (/^courses\s*:\s*$/.test(trimmed)) {
-              inCourses = true;
-              continue;
-            }
-
-            if (!inCourses) continue;
-
-            if (!/^\s/.test(rawLine) && !trimmed.startsWith('-')) {
-              break;
-            }
-
-            const itemMatch = rawLine.match(/^\s*-\s*(?:([A-Za-z0-9_]+)\s*:\s*(.*))?$/);
-            if (itemMatch) {
-              if (current) items.push(current);
-              current = {};
-              if (itemMatch[1]) {
-                current[itemMatch[1]] = unquoteYamlValue(itemMatch[2] || '');
-              }
-              continue;
-            }
-
-            const propMatch = rawLine.match(/^\s+([A-Za-z0-9_]+)\s*:\s*(.*)$/);
-            if (propMatch && current) {
-              current[propMatch[1]] = unquoteYamlValue(propMatch[2] || '');
-            }
-          }
-          if (current) items.push(current);
-
-          return items
-            .map((cr) => {
-              const title = sanitizeText(cr?.title, 160);
-              const description = sanitizeText(cr?.description, 450);
-              if (!title || !description) return null;
-              return {
-                id: sanitizeText(cr?.id || generateId('crs'), 40),
-                title,
-                type: sanitizeText(cr?.type || 'كورس', 40) || 'كورس',
-                duration: sanitizeText(cr?.duration, 100),
-                description,
-                registrationUrl: sanitizeUrl(cr?.registrationUrl || '#booking') || '#booking',
-              };
-            })
-            .filter(Boolean);
         }
 
         async function loadSiteContent() {
+          // Render immediately from embedded HTML fallback so UI never stalls or breaks
+          renderAllPublic();
+
           try {
-            const [siteRes, programsRes] = await Promise.allSettled([
-              fetch('./data/site-content.json', {
-                headers: { Accept: 'application/json' },
-                cache: 'no-cache',
-              }),
-              fetch('./data/programs.yaml', {
-                headers: { Accept: 'text/yaml, text/plain, */*' },
-                cache: 'no-cache',
-              }),
+            const [programsRes, eventsRes, textsRes, contactRes] = await Promise.all([
+              fetchAdminApiSlice('programs'),
+              fetchAdminApiSlice('events'),
+              fetchAdminApiSlice('texts'),
+              fetchAdminApiSlice('contact'),
             ]);
 
-            let nextRawState = null;
-            if (siteRes.status === 'fulfilled' && siteRes.value.ok) {
-              nextRawState = await siteRes.value.json();
-            }
+            const hasAnyApiSlice = Boolean(programsRes || eventsRes || textsRes || contactRes);
+            const merged = createDefaultState();
 
-            if (programsRes.status === 'fulfilled' && programsRes.value.ok) {
-              const yamlText = await programsRes.value.text();
-              const yamlCourses = parseProgramsYaml(yamlText);
-              if (yamlCourses.length) {
-                nextRawState = {
-                  ...(nextRawState && typeof nextRawState === 'object' ? nextRawState : {}),
-                  courses: yamlCourses,
-                };
+            if (hasAnyApiSlice) {
+              if (Array.isArray(programsRes)) {
+                merged.courses = programsRes;
+              }
+              if (Array.isArray(eventsRes)) {
+                merged.events = eventsRes;
+              }
+              if (textsRes && typeof textsRes === 'object' && !Array.isArray(textsRes)) {
+                if (textsRes.profile && typeof textsRes.profile === 'object') merged.profile = textsRes.profile;
+                if (Array.isArray(textsRes.skills)) merged.skills = textsRes.skills;
+                if (Array.isArray(textsRes.specializations)) merged.specializations = textsRes.specializations;
+                if (Array.isArray(textsRes.certificates)) merged.certificates = textsRes.certificates;
+              }
+              if (contactRes && typeof contactRes === 'object' && !Array.isArray(contactRes)) {
+                const { socialLinks, ...contactFields } = contactRes;
+                merged.contact = { ...merged.contact, ...contactFields };
+                if (Array.isArray(socialLinks)) {
+                  merged.socialLinks = socialLinks;
+                }
+              }
+              coachState = normalizeClientState(merged);
+            } else {
+              // Secondary static fallback if Netlify Functions are unavailable (e.g. local Vite dev)
+              try {
+                const res = await fetch('./data/site-content.json', {
+                  headers: { Accept: 'application/json' },
+                  cache: 'no-cache',
+                });
+                if (res.ok) {
+                  const jsonData = await res.json();
+                  coachState = normalizeClientState(jsonData);
+                }
+              } catch {
+                // Keep embedded HTML fallback already in coachState
               }
             }
 
-            if (nextRawState) {
-              coachState = normalizeClientState(nextRawState);
-              if (coachState.events.length) {
-                const firstEvt = coachState.events[0];
-                uiState.selectedDate = firstEvt.date;
-                uiState.selectedEventId = firstEvt.id;
-                const [y, m] = firstEvt.date.split('-').map(Number);
-                if (Number.isFinite(y) && Number.isFinite(m)) {
-                  uiState.calYear = y;
-                  uiState.calMonth = m - 1;
-                }
+            if (coachState.events.length) {
+              const firstEvt = coachState.events[0];
+              uiState.selectedDate = firstEvt.date;
+              uiState.selectedEventId = firstEvt.id;
+              const [y, m] = firstEvt.date.split('-').map(Number);
+              if (Number.isFinite(y) && Number.isFinite(m)) {
+                uiState.calYear = y;
+                uiState.calMonth = m - 1;
               }
             }
           } catch {
-            // Keep clean structural fallback without throwing uncaught rejections
+            // Keep clean embedded HTML fallback without throwing uncaught rejections
           } finally {
             renderAllPublic();
           }
@@ -2632,11 +2834,11 @@
           }
 
           try {
-            const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+            const canonicalUrl = `${SITE_URL}/`;
             document.getElementById('canonical-link')?.setAttribute('href', canonicalUrl);
             document.getElementById('og-url-meta')?.setAttribute('content', canonicalUrl);
           } catch {
-            // Ignore location access errors
+            // Ignore canonical update errors
           }
 
           if (bioContainer && p.bio) {
@@ -4588,17 +4790,6 @@
           bootstrapApp();
         }
       })();
-    </script>
-    <script>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on('init', function (user) {
-          if (!user) {
-            window.netlifyIdentity.on('login', function () {
-              document.location.href = '/admin/';
-            });
-          }
-        });
-      }
     </script>
   </body>
 </html>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "../index.html";
+@source "../admin.html";
 
 @theme {
   --color-cream: #F5EFE6;
