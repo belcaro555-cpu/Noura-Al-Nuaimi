@@ -1079,6 +1079,11 @@
                 </p>
 
                 <form id="booking-form" novalidate class="space-y-4">
+                  <!-- Honeypot field against automated bot spam -->
+                  <div class="hidden" aria-hidden="true">
+                    <label for="booking-website-hp">الموقع الإلكتروني</label>
+                    <input id="booking-website-hp" name="website" type="text" tabindex="-1" autocomplete="off" />
+                  </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label for="booking-name" class="block text-xs font-semibold text-charcoal mb-1.5">
@@ -1190,16 +1195,23 @@
                   <div class="pt-2 space-y-2.5">
                     <button
                       type="submit"
-                      class="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
+                      class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-bronze hover:bg-bronze-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
                     >
-                      تأكيد طلب الحجز
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                      </svg>
+                      <span>إرسال بيانات الحجز عبر واتساب</span>
                     </button>
-                    <p class="flex items-center gap-1.5 text-xs text-charcoal/65 leading-relaxed">
+                    <p class="flex flex-wrap items-center gap-1.5 text-xs text-charcoal/65 leading-relaxed">
                       <svg class="w-3.5 h-3.5 text-botanical shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                       </svg>
-                      <span>خصوصية وسرية تامة · إرسال الطلب مجاني ولا يترتب عليه أي التزام مالي مسبق.</span>
+                      <span>خصوصية وسرية تامة · تُعالج بياناتك محلياً في متصفحك فقط دون حفظها على خوادم خارجية.</span>
+                      <button type="button" data-open-privacy="true" class="text-bronze hover:underline font-semibold whitespace-nowrap">
+                        سياسة الخصوصية
+                      </button>
                     </p>
                   </div>
                 </form>
@@ -1220,21 +1232,19 @@
                     </div>
                     <div id="confirm-details" class="text-sm text-charcoal/85 space-y-1.5 leading-relaxed"></div>
                     <div class="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
-                      <a
-                        id="confirm-whatsapp-link"
-                        href="https://wa.me/971501388878"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        type="button"
+                        id="confirm-whatsapp-btn"
                         class="inline-flex items-center justify-center min-h-[44px] gap-2 px-5 py-2.5 rounded-lg bg-botanical hover:bg-sage text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
                       >
-                        <span>إرسال التأكيد عبر واتساب</span>
-                      </a>
+                        <span>مراجعة وإرسال عبر واتساب</span>
+                      </button>
                       <button
                         type="button"
                         id="confirm-copy-btn"
                         class="min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-charcoal/20 text-xs sm:text-sm font-semibold text-charcoal hover:border-bronze transition-colors whitespace-nowrap"
                       >
-                        نسخ ملخص الحجز
+                        نسخ نص الرسالة
                       </button>
                       <button
                         type="button"
@@ -1328,6 +1338,9 @@
             <a href="#faq" class="py-1 hover:text-bronze transition-colors">الأسئلة الشائعة</a>
             <a href="#calendar" class="py-1 hover:text-bronze transition-colors">التقويم</a>
             <a href="#booking" class="py-1 hover:text-bronze transition-colors">احجز جلسة</a>
+            <button type="button" data-open-privacy="true" class="py-1 font-medium text-charcoal/80 hover:text-bronze transition-colors">
+              سياسة الخصوصية وحماية البيانات
+            </button>
           </div>
         </div>
       </div>
@@ -1540,179 +1553,147 @@
       </div>
     </div>
 
-    <!-- ==================== ADMIN DASHBOARD DRAWER / MODAL (لوحة التحكم) ==================== -->
+    <!-- WhatsApp Booking Confirmation Modal -->
     <div
-      id="admin-modal"
+      id="wa-confirm-modal"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="admin-modal-title"
-      class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-sm flex justify-end"
+      aria-labelledby="wa-confirm-title"
+      class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
     >
-      <div class="bg-sand w-full max-w-4xl h-full overflow-y-auto border-r border-charcoal/15 shadow-2xl flex flex-col">
-        <!-- Admin Header -->
-        <div class="sticky top-0 z-20 bg-white border-b border-charcoal/10 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 id="admin-modal-title" class="font-display font-bold text-lg sm:text-xl text-charcoal">
-              لوحة التحكم وإدارة المحتوى
-            </h2>
-            <p id="admin-mode-subtitle" class="text-xs text-charcoal/65 mt-0.5">
-              إدارة محمية — تُحفظ التعديلات على الخادم وتنعكس مباشرة لجميع الزوار.
+      <div class="w-full max-w-lg rounded-2xl bg-white border border-charcoal/10 shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-charcoal/10 bg-cream/70">
+          <div class="min-w-0">
+            <h3 id="wa-confirm-title" class="font-display font-bold text-base sm:text-lg text-charcoal">
+              تأكيد إرسال بيانات الحجز عبر واتساب
+            </h3>
+            <p class="text-xs text-charcoal/70 mt-0.5">
+              راجع نص الرسالة المخصص قبل فتح محادثة واتساب الرسمية
             </p>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- Logout -->
-            <button
-              type="button"
-              id="admin-logout-btn"
-              class="hidden min-h-[40px] px-3 py-2 rounded-lg border border-charcoal/15 bg-sand text-xs font-semibold text-charcoal hover:border-bronze transition-colors whitespace-nowrap"
-            >
-              تسجيل الخروج
-            </button>
-
-            <!-- Restore Defaults -->
-            <button
-              type="button"
-              id="admin-reset-btn"
-              class="hidden min-h-[40px] px-3 py-2 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100 transition-colors whitespace-nowrap"
-            >
-              استعادة البيانات الافتراضية
-            </button>
-
-            <button
-              type="button"
-              id="admin-close-btn"
-              aria-label="إغلاق لوحة التحكم"
-              class="w-11 h-11 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze flex items-center justify-center transition-colors shrink-0"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
+          <button
+            type="button"
+            id="wa-confirm-close-btn"
+            aria-label="إغلاق نافذة التأكيد"
+            class="w-10 h-10 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze flex items-center justify-center shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
-        <!-- Inline Reset Confirmation Banner -->
-        <div id="admin-reset-confirm" class="hidden bg-red-50 border-b border-red-200 px-5 sm:px-7 py-3 flex flex-wrap items-center justify-between gap-3">
-          <p class="text-xs sm:text-sm font-medium text-red-800">
-            هل تريد بالتأكيد استعادة كافة البيانات الافتراضية وحذف التعديلات الحالية؟
+        <div class="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-botanical">نص رسالة الحجز الجاهز للإرسال:</span>
+              <span id="wa-confirm-ref-badge" class="text-xs font-bold text-navy tabular-nums"></span>
+            </div>
+            <pre
+              id="wa-confirm-preview"
+              class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-charcoal leading-relaxed bg-sand rounded-xl p-4 border border-charcoal/10 text-right"
+            ></pre>
+          </div>
+
+          <p class="flex items-start gap-2 text-xs text-charcoal/70 bg-cream/60 rounded-xl px-3.5 py-2.5 border border-charcoal/10 leading-relaxed">
+            <svg class="w-4 h-4 text-botanical shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>يُجهّز هذا النص محلياً داخل متصفحك فقط دون تخزين بياناتك في أي خادم خارجي.</span>
           </p>
-          <div class="flex items-center gap-2">
-            <button type="button" id="admin-reset-confirm-yes" class="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-red-700 text-white text-xs font-semibold hover:bg-red-800">
-              نعم، استعادة الافتراضي
-            </button>
-            <button type="button" id="admin-reset-confirm-no" class="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-charcoal/20 bg-white text-xs font-semibold text-charcoal">
-              إلغاء
-            </button>
-          </div>
-        </div>
 
-        <!-- Server-Verified Authentication Gate (No client-side secrets) -->
-        <div id="admin-auth-gate" class="hidden flex-1 p-4 sm:p-10 flex items-center justify-center">
-          <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-8 max-w-md w-full space-y-5">
-            <div id="admin-auth-loading" class="text-center py-4 text-sm text-charcoal/70">
-              جاري التحقق من حالة الجلسة...
-            </div>
+          <p id="wa-confirm-disabled-note" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
+            تم تعطيل التحويل التلقائي إلى واتساب حالياً؛ يمكنك نسخ نص الرسالة أدناه للتواصل المباشر.
+          </p>
 
-            <div
-              id="admin-static-notice"
-              class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 leading-relaxed"
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+            <a
+              id="wa-confirm-send-link"
+              href="https://wa.me/971501388878"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-lg bg-botanical hover:bg-sage text-white text-sm font-semibold transition-colors whitespace-nowrap"
             >
-              وضع الاستضافة الثابتة (Static): يتم حفظ التعديلات ورمز الدخول محلياً في هذا المتصفح فقط (<span dir="ltr" class="font-mono">localStorage</span>) كأداة تنظيمية للواجهة، ولا يغني عن حماية الخادم في النشر العام.
-            </div>
-
-            <!-- Login Form -->
-            <form id="admin-login-form" class="hidden space-y-4">
-              <div>
-                <h3 class="font-display font-bold text-lg text-charcoal">الدخول إلى لوحة الإدارة</h3>
-                <p class="text-sm text-charcoal/70 mt-1">
-                  يرجى إدخال كلمة المرور الخاصة بإدارة الموقع.
-                </p>
-              </div>
-              <div>
-                <label for="admin-login-password" class="block text-xs font-semibold text-charcoal mb-1.5">كلمة المرور</label>
-                <input
-                  type="password"
-                  id="admin-login-password"
-                  autocomplete="current-password"
-                  required
-                  placeholder="••••••••"
-                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze"
-                />
-              </div>
-              <p id="admin-login-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
-              <button type="submit" id="admin-login-submit" class="w-full min-h-[46px] py-2.5 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-navy/90 transition-colors">
-                تسجيل الدخول
-              </button>
-            </form>
-
-            <!-- First-Run Setup Form -->
-            <form id="admin-setup-form" class="hidden space-y-4">
-              <div>
-                <h3 class="font-display font-bold text-lg text-charcoal">إعداد كلمة مرور الإدارة لأول مرة</h3>
-                <p id="admin-setup-hint" class="text-sm text-charcoal/70 mt-1 leading-relaxed">
-                  لم يتم تعيين كلمة مرور بعد. اختر كلمة مرور قوية (8 أحرف على الأقل) لحماية لوحة التحكم، وسيتم تشفيرها وحفظها بأمان.
-                </p>
-              </div>
-              <div>
-                <label for="admin-setup-password" class="block text-xs font-semibold text-charcoal mb-1.5">كلمة المرور الجديدة</label>
-                <input
-                  type="password"
-                  id="admin-setup-password"
-                  autocomplete="new-password"
-                  minlength="8"
-                  required
-                  placeholder="8 أحرف على الأقل"
-                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze"
-                />
-              </div>
-              <div>
-                <label for="admin-setup-confirm" class="block text-xs font-semibold text-charcoal mb-1.5">تأكيد كلمة المرور</label>
-                <input
-                  type="password"
-                  id="admin-setup-confirm"
-                  autocomplete="new-password"
-                  minlength="8"
-                  required
-                  placeholder="أعد كتابة كلمة المرور"
-                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze"
-                />
-              </div>
-              <p id="admin-setup-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
-              <button type="submit" id="admin-setup-submit" class="w-full min-h-[46px] py-2.5 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-sm font-semibold transition-colors">
-                حفظ كلمة المرور والدخول
-              </button>
-            </form>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+              </svg>
+              <span>تأكيد وفتح واتساب الآن</span>
+            </a>
+            <button
+              type="button"
+              id="wa-confirm-copy-btn"
+              class="min-h-[46px] px-4 py-2.5 rounded-lg border border-charcoal/20 bg-white hover:border-bronze text-charcoal text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              نسخ النص
+            </button>
+            <button
+              type="button"
+              id="wa-confirm-cancel-btn"
+              class="min-h-[46px] px-4 py-2.5 rounded-lg border border-charcoal/15 bg-sand hover:bg-cream text-charcoal/80 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap"
+            >
+              تعديل البيانات
+            </button>
           </div>
         </div>
+      </div>
+    </div>
 
-        <!-- Admin Workspace (Tabs + Content) -->
-        <div id="admin-workspace" class="flex-1 flex flex-col">
-          <!-- 5 Tabs Navigation (Single swipeable row on mobile) -->
-          <div class="bg-cream/80 border-b border-charcoal/10 px-4 sm:px-7 py-2.5 sm:py-3">
-            <div role="tablist" aria-label="أقسام لوحة التحكم" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-2 pb-0.5">
-              <button type="button" role="tab" data-admin-tab="profile" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors">
-                1. البيانات والمهارات
-              </button>
-              <button type="button" role="tab" data-admin-tab="certificates" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
-                2. الشهادات
-              </button>
-              <button type="button" role="tab" data-admin-tab="courses" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
-                3. الكورسات والورش
-              </button>
-              <button type="button" role="tab" data-admin-tab="calendar" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
-                4. التقويم والمواعيد
-              </button>
-              <button type="button" role="tab" data-admin-tab="contact" class="admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors">
-                5. التواصل والسوشيال ميديا
-              </button>
+    <!-- Privacy Policy Modal (UAE Personal Data Protection Compliant) -->
+    <div
+      id="privacy-policy-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacy-policy-title"
+      class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+    >
+      <div class="w-full max-w-xl rounded-2xl bg-white border border-charcoal/10 shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-charcoal/10 bg-cream/70">
+          <h3 id="privacy-policy-title" class="font-display font-bold text-base sm:text-lg text-charcoal">
+            سياسة الخصوصية وحماية البيانات الشخصية
+          </h3>
+          <button
+            type="button"
+            id="privacy-policy-close-btn"
+            aria-label="إغلاق سياسة الخصوصية"
+            class="w-10 h-10 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze flex items-center justify-center shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 text-xs sm:text-sm text-charcoal/85 leading-relaxed max-h-[75vh] overflow-y-auto">
+          <p class="font-medium text-charcoal">
+            تلتزم منصة د. نورة النعيمي بحماية خصوصية الزوار والمستفيدين من جلسات الكوتشينج والإرشاد الأسري وفق مبادئ قانون حماية البيانات الشخصية في دولة الإمارات العربية المتحدة.
+          </p>
+          <div class="space-y-3 bg-sand rounded-xl p-4 border border-charcoal/10">
+            <div>
+              <h4 class="font-display font-bold text-charcoal mb-1">١. معالجة بيانات نموذج الحجز محلياً</h4>
+              <p>البيانات التي تدخلها في نموذج الحجز (الاسم، رقم الهاتف، نوع الجلسة، الموعد، والملاحظات) تُعالج محلياً داخل متصفحك فقط لإنشاء نص رسالة واتساب المباشرة، ولا يتم إرسالها أو تخزينها في قواعد بيانات خارجية أو تمريرها عبر عنوان الرابط.</p>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-charcoal mb-1">٢. سرية الاستشارات والجلسات</h4>
+              <p>تخضع جميع المراسلات والاستشارات الأسرية والشخصية للسرية المهنية التامة، ولا يُشارك أي محتوى مع أطراف ثالثة تحت أي ظرف.</p>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-charcoal mb-1">٣. التفضيلات المحلية وملفات الارتباط</h4>
+              <p>لا يستخدم الموقع ملفات تعريف ارتباط تسويقية أو إعلانية؛ تُستخدم ذاكرة المتصفح فقط لحفظ تفضيلك للوضع المسائي أو نمط القراءة المريح عند تفعيله.</p>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-charcoal mb-1">٤. حقوقك في تعديل أو حذف البيانات</h4>
+              <p>عند تواصلك عبر واتساب أو البريد الإلكتروني الرسمي، يمكنك في أي وقت طلب حذف سجل محادثتك أو بيانات التنسيق الخاصة بك مباشرة.</p>
             </div>
           </div>
-
-          <!-- Tab Panels Container -->
-          <div id="admin-tab-content" class="p-4 sm:p-7 space-y-6 sm:space-y-8 flex-1">
-            <!-- Dynamically rendered by JS -->
-          </div>
+          <button
+            type="button"
+            id="privacy-policy-done-btn"
+            class="w-full min-h-[44px] rounded-lg bg-navy hover:bg-navy/90 text-white text-sm font-semibold transition-colors"
+          >
+            إغلاق
+          </button>
         </div>
       </div>
     </div>
@@ -1737,16 +1718,6 @@
       (function () {
         'use strict';
 
-        const WHATSAPP_NUMBER = '971501388878';
-        const STORAGE_KEY = 'noura_coach_state_v2';
-        const AUTH_LOCAL_KEY = 'noura_coach_lock_v1';
-
-        // Bearer session token stored strictly in JS memory (never in localStorage/sessionStorage)
-        let adminToken = null;
-        // Runtime mode: true when Express /api/* JSON backend responds, false on pure static hosts (Netlify/Vercel/GitHub Pages)
-        let backendAvailable = null;
-        let localStaticUnlocked = false;
-
         // ---------- Input Sanitization & Safe Rendering Helpers ----------
         function sanitizeText(value, maxLen = 600) {
           if (typeof value !== 'string') return '';
@@ -1755,6 +1726,46 @@
             .replace(/[<>]/g, '')
             .trim()
             .slice(0, maxLen);
+        }
+
+        function sanitizeWhatsAppInput(value, maxLen = 400) {
+          if (typeof value !== 'string') return '';
+          return value
+            .replace(/[\u0000-\u001F\u007F]/g, (ch) => (ch === '\n' ? ' ' : ' '))
+            .replace(/[<>`*~_]/g, '')
+            .replace(/\b(?:https?|ftp):\/\/\S*/gi, '')
+            .replace(/\b(?:www\.|wa\.me\/|t\.me\/|bit\.ly\/|tinyurl\.com\/)\S*/gi, '')
+            .replace(/\b[a-z0-9-]+\.(?:com|net|org|io|me|ly|co|ae|app|dev|xyz|info)(?:\/\S*)?/gi, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, maxLen);
+        }
+
+        function isValidIsoDate(dateStr) {
+          if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+          const [y, m, d] = dateStr.split('-').map(Number);
+          if (y < 2020 || y > 2040 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+          const dt = new Date(Date.UTC(y, m - 1, d));
+          return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+        }
+
+        function normalizeArabicDigits(str) {
+          return String(str || '')
+            .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+            .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+        }
+
+        function normalizeBookingPhone(rawValue) {
+          const ascii = normalizeArabicDigits(rawValue).trim();
+          if (!ascii || !/^[+\d\s\-().]+$/.test(ascii)) return null;
+          let digits = ascii.replace(/\D/g, '');
+          if (digits.startsWith('00')) digits = digits.slice(2);
+          if (digits.length < 7 || digits.length > 15) return null;
+          if (/^(\d)\1{6,}$/.test(digits)) return null;
+          return {
+            display: ascii.replace(/\s+/g, ' '),
+            digits,
+          };
         }
 
         function sanitizeUrl(value) {
@@ -1908,7 +1919,7 @@
             case 'facebook':
               return sanitizeUrl(`https://www.facebook.com/${encoded}`);
             default:
-              return sanitizeUrl(`https://${handle}`);
+              return /^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(handle) ? sanitizeUrl(`https://${handle}`) : '';
           }
         }
 
@@ -1927,322 +1938,51 @@
         }
 
         function updateBodyScrollLock() {
-          const anyModalOpen = ['admin-modal', 'cert-preview-modal', 'ios-pwa-guide-modal'].some((id) => {
+          const anyModalOpen = [
+            'cert-preview-modal',
+            'ios-pwa-guide-modal',
+            'wa-confirm-modal',
+            'privacy-policy-modal',
+          ].some((id) => {
             const el = document.getElementById(id);
             return Boolean(el && !el.classList.contains('hidden'));
           });
           document.body.style.overflow = anyModalOpen ? 'hidden' : '';
         }
 
-        function readLocalState() {
-          try {
-            const raw = window.localStorage.getItem(STORAGE_KEY);
-            if (!raw) return null;
-            return normalizeClientState(JSON.parse(raw));
-          } catch {
-            return null;
-          }
+        // Purge legacy browser-local admin auth/content keys on startup for clean security hygiene
+        try {
+          window.localStorage.removeItem('noura_coach_lock_v1');
+          window.localStorage.removeItem('noura_coach_state_v2');
+        } catch {
+          // Ignore storage access errors
         }
 
-        function writeLocalState(state) {
-          try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            return true;
-          } catch {
-            return false;
-          }
-        }
-
-        function readLocalLock() {
-          try {
-            const raw = window.localStorage.getItem(AUTH_LOCAL_KEY);
-            if (!raw) return null;
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed.salt === 'string' && typeof parsed.hash === 'string') {
-              return parsed;
-            }
-            return null;
-          } catch {
-            return null;
-          }
-        }
-
-        function writeLocalLock(record) {
-          try {
-            window.localStorage.setItem(AUTH_LOCAL_KEY, JSON.stringify(record));
-            return true;
-          } catch {
-            return false;
-          }
-        }
-
-        function randomHex(byteCount = 16) {
-          if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
-            const bytes = new Uint8Array(byteCount);
-            window.crypto.getRandomValues(bytes);
-            return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-          }
-          let out = '';
-          for (let i = 0; i < byteCount; i++) {
-            out += Math.floor(Math.random() * 256)
-              .toString(16)
-              .padStart(2, '0');
-          }
-          return out;
-        }
-
-        async function hashClientPasscode(password, salt) {
-          const input = `${salt}:${password}`;
-          if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-            const data = new TextEncoder().encode(input);
-            const digest = await window.crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
-          }
-          // Deterministic non-subtle fallback for file:// contexts without Web Crypto subtle
-          let h1 = 0x811c9dc5;
-          let h2 = 0x9e3779b9;
-          for (let i = 0; i < input.length; i++) {
-            const ch = input.charCodeAt(i);
-            h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
-            h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b) >>> 0;
-          }
-          return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
-        }
-
-        // ---------- Safe Default Dataset (Strictly Life Coach / Family & Life Skills Mentor / Speaker) ----------
+        // ---------- Structural Empty State (Single Source of Truth: public/data/site-content.json) ----------
         function createDefaultState() {
           return {
             profile: {
               name: 'د. نورة النعيمي',
               brandTitle: 'د. نورة النعيمي - لايف كوتش',
-              tagline: 'لايف كوتش · مستشار أسري ومرشد مهارات حياتية · متحدثة تحفيزية',
-              heroHeadline: 'مساحة آمنة للوضوح، استعادة السكينة الداخلية، وصناعة توازنٍ يليق بحياتك',
-              heroSubheadline:
-                'أرافقكِ وأرافقك عبر جلسات كوتشينج فردية وورش عمل تفاعلية لاكتشاف البوصلة الذاتية، ترسيخ الثقة بالنفس، وبناء علاقات أسرية وحياتية أكثر وعيًا وهدوءًا عبر جلسات حضورية وأونلاين.',
-              bio: [
-                'أؤمن بأن لكل إنسان طاقته الهادئة وقدرته الفطرية على إعادة ترتيب أولوياته حين يجد مساحة صادقة للإصغاء والتوجيه الواعي. أعمل كمدربة حياة ومستشارة أسرية ومرشدة مهارات حياتية لمساعدة الأفراد والأسر على تجاوز التشتت اليومي وبناء حياة تنسجم مع قيمهم الحقيقية.',
-                'تجمع مسيرتي بين الاعتماد الأكاديمي والمهني الدولي في الإرشاد الأسري والصحة النفسية وتدريب المدربين، وبين الخبرة الميدانية في تقديم البرامج التطويرية للجهات والمؤسسات الحكومية؛ حيث حظيت بتكريمات وشهادات تقدير رسمية من جهات مرموقة مثل المكتب الخاص لسمو الشيخ عمر بن زايد آل نهيان، وحكومة الفجيرة (بلدية دبا)، والبورد الألماني للتدريب والاستشارات.',
-              ].join('\n\n'),
+              tagline: '',
+              heroHeadline: '',
+              heroSubheadline: '',
+              bio: '',
             },
             contact: {
-              whatsapp: '971501388878',
-              phone: '971501388878',
+              whatsapp: '',
+              phone: '',
               showPhonePublic: false,
-              showWhatsappBtn: true,
-              email: 'noura19999@gmail.com',
-              showEmailPublic: true,
+              showWhatsappBtn: false,
+              email: '',
+              showEmailPublic: false,
             },
-            socialLinks: [
-              {
-                id: 'soc_1',
-                platform: 'instagram',
-                label: '@noura_198024',
-                url: 'https://www.instagram.com/noura_198024',
-                visible: true,
-              },
-            ],
-            skills: [
-              'الاستماع العميق والحضور الإنساني',
-              'الإرشاد الأسري والحياتي المتوازن',
-              'الحوار البنّاء وتجاوز العادات السلبية',
-              'التخطيط الشخصي وترتيب الأولويات',
-              'تدريب وتطوير القدرات والكفاءات',
-              'الإلقاء التحفيزي وإدارة ورش العمل التفاعلية',
-            ],
-            specializations: [
-              {
-                id: 'spec_1',
-                title: 'التوازن الحياتي والأسري',
-                description:
-                  'بناء انسجام عملي بين الأدوار الأسرية والمسؤوليات اليومية والعناية بالذات، مع تطوير لغة حوار هادئة وداعمة داخل الأسرة.',
-                focus: 'العلاقات · الاستقرار الأسري · الوعي التربوي',
-              },
-              {
-                id: 'spec_2',
-                title: 'وضوح الرؤية واتخاذ القرار',
-                description:
-                  'تجاوز الحيرة والتردد عبر جلسات استكشاف منهجية تساعدك على تحديد ما تريده بصدق وصياغة قراراتك بثقة واتزان.',
-                focus: 'البوصلة الشخصية · الوضوح · الثقة بالقرار',
-              },
-              {
-                id: 'spec_3',
-                title: 'إدارة الذات وبناء العادات',
-                description:
-                  'استبدال العادات المستنزفة للوقت والطاقة بروتين يومي مرن ومستدام يعزز الانضباط الهادئ والإنتاجية دون إرهاق.',
-                focus: 'إدارة الوقت · العادات الواعية · المرونة النفسية',
-              },
-              {
-                id: 'spec_4',
-                title: 'الذكاء العاطفي والتواصل الفعال',
-                description:
-                  'فهم المشاعر وإدارتها بوعي، ووضع حدود صحية محترمة، والتعبير عن الذات بوضوح وهدوء في مختلف المواقف الحياتية.',
-                focus: 'الوعي العاطفي · الحدود الصحية · فن التواصل',
-              },
-            ],
-            certificates: [
-              {
-                id: 'cert_1',
-                title: 'الدبلومة المهنية: المستشار الأسري والتربوي',
-                issuer: 'المعهد العربي للدراسات (اتحاد المعلمين العرب) & IADS',
-                year: '2020',
-                imageUrl: '',
-                description:
-                  'تأهيل تخصصي متعمق في منهجيات الإرشاد الأسري والتربوي، تعزيز استقرار الأسرة، وإدارة الحوار الواعي بين أفرادها.',
-              },
-              {
-                id: 'cert_2',
-                title: 'الماجستير المصغّر في التدريب والتوجيه (Mini Master)',
-                issuer: 'المعهد العربي للدراسات (اتحاد المعلمين العرب) & IADS',
-                year: '2020',
-                imageUrl: '',
-                description:
-                  'اعتماد متقدم في قيادة رحلات التوجيه الشخصي (Mentoring)، وصياغة تجارب تدريبية ملهمة تصنع أثراً حقيقياً.',
-              },
-              {
-                id: 'cert_3',
-                title: 'دبلوم الصحة النفسية والتوازن الداخلي',
-                issuer: 'الأكاديمية العالمية لعلوم التنمية (IADS) & اتحاد المعلمين العرب',
-                year: '2020',
-                imageUrl: '',
-                description:
-                  'تأهيل تطبيقي في دعم السلامة النفسية، إدارة ضغوط الحياة بوعي، وتعزيز المرونة والصلابة النفسية للأفراد والأسر.',
-              },
-              {
-                id: 'cert_4',
-                title: 'مدرب دولي معتمد — البورد الألماني & Knowledge Hub',
-                issuer: 'البورد الألماني للاستشارات والتدريب · معهد Knowledge Hub',
-                year: '2025',
-                imageUrl: '',
-                description:
-                  'اعتماد وممثل دولي في تصميم الحقائب التدريبية وتيسير البرامج التطويرية والورش التفاعلية وفق معايير الجودة الدولية.',
-              },
-              {
-                id: 'cert_5',
-                title: 'إعداد وتأهيل المدرب الدولي المحترف',
-                issuer: 'مؤسسة رواد الأعمال (ACTVET) & الأكاديمية العالمية لعلوم التنمية',
-                year: '2020',
-                imageUrl: '',
-                description:
-                  'اعتماد مهني متكامل في فنون الإلقاء التحفيزي، قيادة المجموعات التفاعلية، وتصميم البرامج التدريبية عالية الأثر.',
-              },
-              {
-                id: 'cert_6',
-                title: 'التطوير المستمر في الذكاء العاطفي والدعم النفسي',
-                issuer: 'أكاديمية 3MIA · مركز ذات الدولي · الفاروق الدولية',
-                year: '2026',
-                imageUrl: '',
-                description:
-                  'مسار متجدد من المشاركات العلمية والتخصصية في الذكاء العاطفي، القيادة التربوية، الحوار الواعي، وبرامج التوعية النفسية.',
-              },
-            ],
-            courses: [
-              {
-                id: 'crs_1',
-                title: 'رحلة التوازن الأسري والحياتي',
-                type: 'كورس',
-                duration: 'برنامج تطبيقي · حضوري وأونلاين',
-                description:
-                  'برنامج متكامل لإعادة ترتيب أولويات الحياة، تخفيف العبء الذهني، وبناء لغة تفاهم دافئة ومستقرة داخل الأسرة.',
-                registrationUrl: '#booking',
-              },
-              {
-                id: 'crs_2',
-                title: 'هندسة العادات وبناء الانضباط الهادئ',
-                type: 'ورشة',
-                duration: 'ورشة تفاعلية مركّزة',
-                description:
-                  'ورشة عملية لاكتشاف العادات المستنزفة واستبدالها بخطوات يومية بسيطة قابلة للاستمرار في إدارة الوقت والذات.',
-                registrationUrl: '#booking',
-              },
-              {
-                id: 'crs_3',
-                title: 'الذكاء العاطفي وفن الحوار الواعي',
-                type: 'كورس',
-                duration: 'برنامج عملي · حضوري وأونلاين',
-                description:
-                  'تدريب تفاعلي على قراءة المشاعر، وضع الحدود الصحية بلطف وحزم، وإدارة المواقف الصعبة بثبات ووعي.',
-                registrationUrl: '#booking',
-              },
-              {
-                id: 'crs_4',
-                title: 'جلسة وضوح الرؤية واتخاذ القرار',
-                type: 'جلسة',
-                duration: 'جلسة كوتشينج فردية مخصّصة',
-                description:
-                  'مساحة خاصة لتفكيك التشتت أمام قرار مصيري أو مرحلة انتقالية وصياغة خطة عمل واضحة بخطوات واثقة.',
-                registrationUrl: '#booking',
-              },
-              {
-                id: 'crs_5',
-                title: 'صناعة التميز وتمكين الكفاءات',
-                type: 'برنامج',
-                duration: 'برنامج تطويري للمؤسسات والقيادات',
-                description:
-                  'برنامج احترافي مُقدَّم للجهات والمؤسسات لصناعة ثقافة التميز، رفع جاهزية الكفاءات، وتحفيز الأداء المستدام.',
-                registrationUrl: '#booking',
-              },
-              {
-                id: 'crs_6',
-                title: 'السعادة الوظيفية واستدامة الأعمال',
-                type: 'ورشة',
-                duration: 'ورشة مؤسسية · حضوري وعن بُعد',
-                description:
-                  'ورشة ملهمة تربط بين الرفاه النفسي وجودة الحياة المهنية وبين استدامة العطاء والإنتاجية داخل بيئات العمل.',
-                registrationUrl: '#booking',
-              },
-            ],
-            events: [
-              {
-                id: 'evt_1',
-                title: 'ورشة: استعادة السكينة وإدارة الأولويات',
-                type: 'ورشة',
-                date: '2026-11-30',
-                time: '5:30 مساءً - 8:00 مساءً',
-                mode: 'حضوري',
-                notes: 'ورشة تفاعلية تتضمن تمارين كتابية لترتيب دائرة الحياة وصناعة خطة شهرية هادئة.',
-                courseId: '',
-              },
-              {
-                id: 'evt_2',
-                title: 'كورس: لغة الحوار الأسري والذكاء العاطفي',
-                type: 'كورس',
-                date: '2026-12-05',
-                time: '6:00 مساءً - 8:00 مساءً',
-                mode: 'أونلاين',
-                notes: 'اللقاء الافتتاحي للدفعة الجديدة عبر بث تفاعلي مباشر مع تطبيقات أسبوعية.',
-                courseId: 'crs_3',
-              },
-              {
-                id: 'evt_3',
-                title: 'إيفنت: أمسية السكينة والوضوح الذاتي',
-                type: 'إيفنت',
-                date: '2026-12-12',
-                time: '7:00 مساءً - 9:00 مساءً',
-                mode: 'حضوري',
-                notes: 'لقاء ملهم مفتوح للحوار حول تجاوز الضغوط اليومية وبناء السلام الداخلي.',
-                courseId: '',
-              },
-              {
-                id: 'evt_4',
-                title: 'جلسة جماعية: تخطيط العام الجديد بوعي واتزان',
-                type: 'جلسة جماعية',
-                date: '2026-12-19',
-                time: '11:00 صباحاً - 1:00 ظهراً',
-                mode: 'أونلاين',
-                notes: 'مراجعة هادئة لإنجازات العام وصياغة أهداف متوازنة للعام المقبل بعيداً عن المثالية المرهقة.',
-                courseId: '',
-              },
-              {
-                id: 'evt_5',
-                title: 'ورشة: كسر العادات السلبية وبناء الروتين المرن',
-                type: 'ورشة',
-                date: '2026-12-26',
-                time: '5:00 مساءً - 7:30 مساءً',
-                mode: 'حضوري',
-                notes: 'تطبيق عملي على تقنيات تغيير العادات وبناء الالتزام الذاتي.',
-                courseId: 'crs_2',
-              },
-            ],
+            socialLinks: [],
+            skills: [],
+            specializations: [],
+            certificates: [],
+            courses: [],
+            events: [],
           };
         }
 
@@ -2399,69 +2139,31 @@
 
         let coachState = createDefaultState();
 
-        async function fetchServerContent() {
+        async function loadSiteContent() {
           try {
-            const res = await fetch('./api/content', { headers: { Accept: 'application/json' } });
-            const ct = res.headers.get('content-type') || '';
-            if (!res.ok || !ct.includes('application/json')) {
-              backendAvailable = false;
-              const localData = readLocalState();
-              if (localData) {
-                coachState = localData;
-                renderAllPublic();
-              }
-              return;
+            const res = await fetch('./data/site-content.json', {
+              headers: { Accept: 'application/json' },
+              cache: 'no-cache',
+            });
+            if (!res.ok) {
+              throw new Error(`HTTP ${res.status}`);
             }
             const data = await res.json();
-            backendAvailable = true;
             coachState = normalizeClientState(data);
+            if (coachState.events.length) {
+              const firstEvt = coachState.events[0];
+              uiState.selectedDate = firstEvt.date;
+              uiState.selectedEventId = firstEvt.id;
+              const [y, m] = firstEvt.date.split('-').map(Number);
+              if (Number.isFinite(y) && Number.isFinite(m)) {
+                uiState.calYear = y;
+                uiState.calMonth = m - 1;
+              }
+            }
+          } catch {
+            // Keep clean structural fallback without throwing uncaught rejections
+          } finally {
             renderAllPublic();
-          } catch {
-            backendAvailable = false;
-            const localData = readLocalState();
-            if (localData) {
-              coachState = localData;
-              renderAllPublic();
-            }
-          }
-        }
-
-        async function saveState() {
-          if (backendAvailable === false) {
-            if (!localStaticUnlocked) return false;
-            coachState = normalizeClientState(coachState);
-            const saved = writeLocalState(coachState);
-            if (!saved) {
-              showToast('تعذر الحفظ في المتصفح (تحقق من صلاحية localStorage)');
-            }
-            return saved;
-          }
-          if (!adminToken) return false;
-          try {
-            const res = await fetch('./api/content', {
-              method: 'PUT',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${adminToken}`,
-              },
-              body: JSON.stringify(coachState),
-            });
-            if (res.status === 401) {
-              adminToken = null;
-              showToast('انتهت صلاحية الجلسة، يرجى تسجيل الدخول مجدداً');
-              openAdminModal();
-              return false;
-            }
-            const ct = res.headers.get('content-type') || '';
-            if (!res.ok || !ct.includes('application/json')) {
-              showToast('تعذر حفظ التغييرات على الخادم');
-              return false;
-            }
-            coachState = normalizeClientState(await res.json());
-            return true;
-          } catch {
-            showToast('تعذر الاتصال بالخادم');
-            return false;
           }
         }
 
@@ -2475,13 +2177,6 @@
           bookingIntent: 'all',
           programsExpanded: false,
           certsExpanded: false,
-          adminOpen: false,
-          adminTab: 'profile',
-          editingCertId: null,
-          editingCourseId: null,
-          editingEventId: null,
-          editingSpecId: null,
-          editingSocialId: null,
         };
 
         const ARABIC_MONTHS = [
@@ -2544,7 +2239,7 @@
 
         function getActiveWhatsappNumber() {
           const configured = coachState?.contact?.whatsapp;
-          return typeof configured === 'string' ? configured.replace(/\D/g, '') : WHATSAPP_NUMBER;
+          return typeof configured === 'string' ? configured.replace(/\D/g, '') : '';
         }
 
         function isWhatsappPublicEnabled() {
@@ -2742,15 +2437,15 @@
           const bioContainer = document.getElementById('coach-bio-container');
           const skillsList = document.getElementById('skills-list');
 
-          if (headerBrand) headerBrand.textContent = p.brandTitle;
-          if (headerBrandMobile) headerBrandMobile.textContent = p.name;
-          if (heroTagline) heroTagline.textContent = p.tagline;
-          if (heroHeadline) heroHeadline.textContent = p.heroHeadline;
-          if (heroSub) heroSub.textContent = p.heroSubheadline;
-          if (heroPortraitName) heroPortraitName.textContent = p.name;
-          if (footerBrand) footerBrand.textContent = p.name;
+          if (headerBrand && p.brandTitle) headerBrand.textContent = p.brandTitle;
+          if (headerBrandMobile && p.name) headerBrandMobile.textContent = p.name;
+          if (heroTagline && p.tagline) heroTagline.textContent = p.tagline;
+          if (heroHeadline && p.heroHeadline) heroHeadline.textContent = p.heroHeadline;
+          if (heroSub && p.heroSubheadline) heroSub.textContent = p.heroSubheadline;
+          if (heroPortraitName && p.name) heroPortraitName.textContent = p.name;
+          if (footerBrand && p.name) footerBrand.textContent = p.name;
 
-          if (bioContainer) {
+          if (bioContainer && p.bio) {
             const paragraphs = p.bio.split(/\n+/).filter((line) => line.trim());
             bioContainer.innerHTML = paragraphs
               .map((para) => `<p>${escapeHtml(para)}</p>`)
@@ -3201,13 +2896,23 @@
                   ${
                     safeImg
                       ? `<div class="mt-4 pt-3 border-t border-charcoal/10">
-                          <button type="button" data-preview-cert="${escapeHtml(cert.id)}" class="cert-preview-btn min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-bronze hover:text-bronze-hover transition-colors">
-                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                              <circle cx="12" cy="12" r="3" />
-                            </svg>
-                            <span>معاينة الشهادة</span>
-                          </button>
+                          ${
+                            /\.pdf(\?|$)/i.test(safeImg)
+                              ? `<a href="${escapeHtml(safeImg)}" target="_blank" rel="noopener noreferrer" class="min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-bronze hover:text-bronze-hover transition-colors">
+                                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                  </svg>
+                                  <span>عرض ملف الشهادة (PDF)</span>
+                                </a>`
+                              : `<button type="button" data-preview-cert="${escapeHtml(cert.id)}" class="cert-preview-btn min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-bronze hover:text-bronze-hover transition-colors">
+                                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                  </svg>
+                                  <span>معاينة الشهادة</span>
+                                </button>`
+                          }
                         </div>`
                       : ''
                   }
@@ -3385,620 +3090,6 @@
           renderContactAndSocial();
         }
 
-        // ---------- Admin Dashboard Logic (Server-Authenticated + Static Host Fallback) ----------
-        function updateAdminModeLabels() {
-          const subtitle = document.getElementById('admin-mode-subtitle');
-          const staticNotice = document.getElementById('admin-static-notice');
-          if (backendAvailable === false) {
-            if (subtitle) {
-              subtitle.textContent = 'الوضع الثابت (متصفح محلي) — تُحفظ التعديلات في localStorage لهذا الجهاز فقط.';
-            }
-            if (staticNotice) staticNotice.classList.remove('hidden');
-          } else {
-            if (subtitle) {
-              subtitle.textContent = 'إدارة محمية — تُحفظ التعديلات على الخادم وتنعكس مباشرة لجميع الزوار.';
-            }
-            if (staticNotice) staticNotice.classList.add('hidden');
-          }
-        }
-
-        function showAdminWorkspaceView() {
-          updateAdminModeLabels();
-          document.getElementById('admin-auth-gate').classList.add('hidden');
-          document.getElementById('admin-workspace').classList.remove('hidden');
-          document.getElementById('admin-logout-btn').classList.remove('hidden');
-          document.getElementById('admin-reset-btn').classList.remove('hidden');
-          renderAdminTab();
-        }
-
-        function showAdminAuthGateView(mode) {
-          updateAdminModeLabels();
-          document.getElementById('admin-workspace').classList.add('hidden');
-          document.getElementById('admin-logout-btn').classList.add('hidden');
-          document.getElementById('admin-reset-btn').classList.add('hidden');
-          document.getElementById('admin-auth-gate').classList.remove('hidden');
-
-          const loadingEl = document.getElementById('admin-auth-loading');
-          const loginForm = document.getElementById('admin-login-form');
-          const setupForm = document.getElementById('admin-setup-form');
-
-          document.getElementById('admin-login-error').classList.add('hidden');
-          document.getElementById('admin-setup-error').classList.add('hidden');
-
-          if (mode === 'loading') {
-            loadingEl.classList.remove('hidden');
-            loginForm.classList.add('hidden');
-            setupForm.classList.add('hidden');
-          } else if (mode === 'setup') {
-            loadingEl.classList.add('hidden');
-            loginForm.classList.add('hidden');
-            setupForm.classList.remove('hidden');
-            document.getElementById('admin-setup-password').focus();
-          } else {
-            loadingEl.classList.add('hidden');
-            setupForm.classList.add('hidden');
-            loginForm.classList.remove('hidden');
-            document.getElementById('admin-login-password').focus();
-          }
-        }
-
-        async function openAdminModal() {
-          uiState.adminOpen = true;
-          const modal = document.getElementById('admin-modal');
-          modal.classList.remove('hidden');
-          updateBodyScrollLock();
-          showAdminAuthGateView('loading');
-
-          try {
-            const res = await fetch('./api/admin/status', {
-              headers: adminToken ? { Authorization: `Bearer ${adminToken}` } : {},
-            });
-            const ct = res.headers.get('content-type') || '';
-            if (!res.ok || !ct.includes('application/json')) {
-              throw new Error('NO_BACKEND');
-            }
-            backendAvailable = true;
-            const status = await res.json();
-            if (status.authenticated) {
-              showAdminWorkspaceView();
-            } else if (!status.configured) {
-              adminToken = null;
-              showAdminAuthGateView('setup');
-            } else {
-              adminToken = null;
-              showAdminAuthGateView('login');
-            }
-          } catch {
-            backendAvailable = false;
-            adminToken = null;
-            if (localStaticUnlocked) {
-              showAdminWorkspaceView();
-            } else if (!readLocalLock()) {
-              showAdminAuthGateView('setup');
-            } else {
-              showAdminAuthGateView('login');
-            }
-          }
-        }
-
-        function closeAdminModal() {
-          uiState.adminOpen = false;
-          document.getElementById('admin-modal').classList.add('hidden');
-          document.getElementById('admin-reset-confirm').classList.add('hidden');
-          document.getElementById('admin-login-form')?.reset();
-          document.getElementById('admin-setup-form')?.reset();
-          updateBodyScrollLock();
-        }
-
-        function renderAdminTab() {
-          document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-            const active = btn.getAttribute('data-admin-tab') === uiState.adminTab;
-            btn.className = active
-              ? 'admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors'
-              : 'admin-tab-btn min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-charcoal/80 hover:text-charcoal border border-charcoal/10 whitespace-nowrap shrink-0 transition-colors';
-          });
-
-          const container = document.getElementById('admin-tab-content');
-          if (!container) return;
-
-          if (uiState.adminTab === 'profile') {
-            renderAdminProfileTab(container);
-          } else if (uiState.adminTab === 'certificates') {
-            renderAdminCertificatesTab(container);
-          } else if (uiState.adminTab === 'courses') {
-            renderAdminCoursesTab(container);
-          } else if (uiState.adminTab === 'calendar') {
-            renderAdminCalendarTab(container);
-          } else if (uiState.adminTab === 'contact') {
-            renderAdminContactTab(container);
-          }
-        }
-
-        function renderAdminContactTab(container) {
-          const c = coachState.contact || {};
-          const socials = coachState.socialLinks || [];
-          const editingSocial = socials.find((s) => s.id === uiState.editingSocialId);
-          const platformOptions = Object.entries(SOCIAL_PLATFORM_META)
-            .map(
-              ([key, meta]) =>
-                `<option value="${key}" ${editingSocial?.platform === key ? 'selected' : ''}>${escapeHtml(meta.label)}</option>`
-            )
-            .join('');
-
-          container.innerHTML = `
-            <!-- Contact Numbers & Visibility Settings -->
-            <form id="admin-contact-form" class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-charcoal/10">
-                <div>
-                  <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">أرقام التواصل وإعدادات الإظهار</h3>
-                  <p class="text-xs text-charcoal/65 mt-0.5">حدّث رقم الواتساب أو الهاتف مع التحكم الكامل في إظهار الرقم نصياً أو الاكتفاء بالربط المباشر.</p>
-                </div>
-                <button type="submit" class="px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
-                  حفظ إعدادات التواصل
-                </button>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label for="adm-cnt-whatsapp" class="block text-xs font-semibold text-charcoal mb-1">رقم الواتساب (مع رمز الدولة بدون +)</label>
-                  <input id="adm-cnt-whatsapp" type="tel" inputmode="tel" dir="ltr" value="${escapeHtml(c.whatsapp || '')}" placeholder="971501388878" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left tabular-nums focus:outline-none focus:border-bronze" />
-                </div>
-                <div>
-                  <label for="adm-cnt-phone" class="block text-xs font-semibold text-charcoal mb-1">رقم الهاتف للاتصال المباشر</label>
-                  <input id="adm-cnt-phone" type="tel" inputmode="tel" dir="ltr" value="${escapeHtml(c.phone || '')}" placeholder="971501388878" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left tabular-nums focus:outline-none focus:border-bronze" />
-                </div>
-                <div>
-                  <label for="adm-cnt-email" class="block text-xs font-semibold text-charcoal mb-1">البريد الإلكتروني الرسمي</label>
-                  <input id="adm-cnt-email" type="email" inputmode="email" dir="ltr" value="${escapeHtml(c.email || '')}" placeholder="noura19999@gmail.com" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left focus:outline-none focus:border-bronze" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
-                  <input id="adm-cnt-show-phone" type="checkbox" ${c.showPhonePublic ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
-                  <span class="text-xs text-charcoal leading-relaxed">
-                    <strong class="block font-semibold">إظهار رقم الهاتف للزوار</strong>
-                    عند عدم التحديد يظل الرقم مخفياً ولا يظهر نصياً في الصفحة.
-                  </span>
-                </label>
-
-                <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
-                  <input id="adm-cnt-show-wa" type="checkbox" ${c.showWhatsappBtn !== false ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
-                  <span class="text-xs text-charcoal leading-relaxed">
-                    <strong class="block font-semibold">إظهار أزرار واتساب المباشرة</strong>
-                    ربط مباشر برقم الواتساب دون عرض الأرقام نصياً.
-                  </span>
-                </label>
-
-                <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10 cursor-pointer">
-                  <input id="adm-cnt-show-email" type="checkbox" ${c.showEmailPublic !== false ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
-                  <span class="text-xs text-charcoal leading-relaxed">
-                    <strong class="block font-semibold">إظهار البريد الإلكتروني</strong>
-                    عرض أو إخفاء البريد الإلكتروني في تذييل الموقع.
-                  </span>
-                </label>
-              </div>
-            </form>
-
-            <!-- Social Media Icons Management -->
-            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-5">
-              <div class="pb-3 border-b border-charcoal/10">
-                <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">
-                  ${editingSocial ? 'تعديل حساب تواصل اجتماعي' : 'إضافة وإدارة أيقونات التواصل الاجتماعي'}
-                </h3>
-                <p class="text-xs text-charcoal/65 mt-0.5">تظهر الحسابات المُفعّلة كأيقونات أنيقة تحوّل الزائر مباشرة إلى الحساب في التطبيق.</p>
-              </div>
-
-              <form id="admin-social-form" class="bg-sand rounded-xl p-4 border border-charcoal/10 space-y-3.5">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div>
-                    <label for="adm-soc-platform" class="block text-xs font-semibold text-charcoal mb-1">المنصة</label>
-                    <select id="adm-soc-platform" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm">
-                      ${platformOptions}
-                    </select>
-                  </div>
-                  <div>
-                    <label for="adm-soc-url" class="block text-xs font-semibold text-charcoal mb-1">اسم المستخدم (@) أو الرابط المباشر</label>
-                    <input id="adm-soc-url" type="text" dir="ltr" required value="${escapeHtml(editingSocial ? editingSocial.url : '')}" placeholder="@noura_198024 أو https://..." class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm text-left" />
-                  </div>
-                  <div>
-                    <label for="adm-soc-label" class="block text-xs font-semibold text-charcoal mb-1">اسم تعريفي عند التمرير (اختياري)</label>
-                    <input id="adm-soc-label" type="text" value="${escapeHtml(editingSocial ? editingSocial.label : '')}" placeholder="مثال: @noura_198024" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm" />
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <label class="inline-flex items-center gap-2 text-xs font-medium text-charcoal cursor-pointer min-h-[40px]">
-                    <input id="adm-soc-visible" type="checkbox" ${editingSocial ? (editingSocial.visible !== false ? 'checked' : '') : 'checked'} class="w-4 h-4 rounded border-charcoal/30 text-bronze focus:ring-bronze" />
-                    <span>إظهار الأيقونة للزوار (أزل التحديد لعدم إظهارها)</span>
-                  </label>
-
-                  <div class="flex items-center gap-2">
-                    <button type="submit" class="min-h-[42px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors">
-                      ${editingSocial ? 'حفظ التعديلات' : 'إضافة الحساب'}
-                    </button>
-                    ${editingSocial ? `<button type="button" id="adm-soc-cancel" class="min-h-[42px] px-3.5 py-2 rounded-lg border border-charcoal/20 bg-white text-xs font-semibold">إلغاء</button>` : ''}
-                  </div>
-                </div>
-              </form>
-
-              <div class="space-y-2.5">
-                ${
-                  socials.length
-                    ? socials
-                        .map((soc) => {
-                          const meta = SOCIAL_PLATFORM_META[soc.platform] || SOCIAL_PLATFORM_META.website;
-                          const isVisible = soc.visible !== false;
-                          return `
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10">
-                              <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-10 h-10 rounded-xl bg-white border border-charcoal/10 ${meta.colorClass} flex items-center justify-center shrink-0">
-                                  ${meta.svg}
-                                </span>
-                                <div class="min-w-0">
-                                  <div class="flex items-center gap-2">
-                                    <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(meta.label)}</p>
-                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isVisible ? 'bg-botanical/10 text-botanical' : 'bg-charcoal/10 text-charcoal/65'}">
-                                      ${isVisible ? 'ظاهر' : 'مخفي'}
-                                    </span>
-                                  </div>
-                                  <p class="text-xs text-charcoal/70 truncate mt-0.5" dir="ltr">${escapeHtml(soc.label || soc.url)} · ${escapeHtml(soc.url)}</p>
-                                </div>
-                              </div>
-                              <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                <button type="button" data-toggle-soc="${escapeHtml(soc.id)}" class="adm-toggle-soc-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold ${isVisible ? 'text-charcoal/80 hover:text-charcoal' : 'text-botanical'}">
-                                  ${isVisible ? 'عدم إظهار' : 'إظهار'}
-                                </button>
-                                <button type="button" data-edit-soc="${escapeHtml(soc.id)}" class="adm-edit-soc-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
-                                <button type="button" data-del-soc="${escapeHtml(soc.id)}" class="adm-del-soc-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
-                              </div>
-                            </div>
-                          `;
-                        })
-                        .join('')
-                    : `<p class="text-xs text-charcoal/65 py-2">لا توجد حسابات تواصل مضافة حالياً.</p>`
-                }
-              </div>
-            </div>
-          `;
-        }
-
-        function renderAdminProfileTab(container) {
-          const p = coachState.profile;
-          const editingSpec = coachState.specializations.find((s) => s.id === uiState.editingSpecId);
-
-          container.innerHTML = `
-            <!-- Profile Form -->
-            <form id="admin-profile-form" class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-charcoal/10">
-                <h3 class="font-display font-bold text-base sm:text-lg text-charcoal">الهوية والنبذة التعريفية</h3>
-                <button type="submit" class="min-h-[42px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors">
-                  حفظ البيانات الأساسية
-                </button>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold text-charcoal mb-1">اسم الكوتش</label>
-                  <input id="adm-prof-name" type="text" value="${escapeHtml(p.name)}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-charcoal mb-1">عنوان الشعار في الرأس</label>
-                  <input id="adm-prof-brand" type="text" value="${escapeHtml(p.brandTitle)}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-charcoal mb-1">الوصف المهني (Tagline)</label>
-                <input id="adm-prof-tagline" type="text" value="${escapeHtml(p.tagline)}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-charcoal mb-1">العنوان الرئيسي في الواجهة (Hero Headline)</label>
-                <input id="adm-prof-headline" type="text" value="${escapeHtml(p.heroHeadline)}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-charcoal mb-1">النص التمهيدي (Hero Subheadline)</label>
-                <textarea id="adm-prof-sub" rows="2" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze">${escapeHtml(p.heroSubheadline)}</textarea>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-charcoal mb-1">النبذة والسيرة الإرشادية (افصل الفقرات بسطر فارغ)</label>
-                <textarea id="adm-prof-bio" rows="4" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze">${escapeHtml(p.bio)}</textarea>
-              </div>
-            </form>
-
-            <!-- Skills Management -->
-            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-4">
-              <h3 class="font-display font-bold text-base sm:text-lg text-charcoal pb-3 border-b border-charcoal/10">المهارات والكفاءات</h3>
-              <form id="admin-add-skill-form" class="flex flex-wrap gap-2">
-                <input id="adm-new-skill" type="text" placeholder="أضف مهارة جديدة..." class="flex-1 min-w-[200px] min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm focus:outline-none focus:border-bronze" />
-                <button type="submit" class="min-h-[44px] px-4 py-2 rounded-lg bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-navy/90 transition-colors whitespace-nowrap">
-                  إضافة مهارة
-                </button>
-              </form>
-              <div class="space-y-2">
-                ${coachState.skills
-                  .map(
-                    (sk, idx) => `
-                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-sand border border-charcoal/10">
-                        <input type="text" data-skill-idx="${idx}" value="${escapeHtml(sk)}" class="adm-skill-input flex-1 min-h-[38px] bg-transparent text-base sm:text-sm font-medium text-charcoal focus:outline-none" />
-                        <div class="flex items-center gap-2 shrink-0">
-                          <button type="button" data-save-skill="${idx}" class="adm-save-skill-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-botanical/30 text-xs font-semibold text-botanical hover:bg-sage/10">حفظ</button>
-                          <button type="button" data-del-skill="${idx}" class="adm-del-skill-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
-                        </div>
-                      </div>
-                    `
-                  )
-                  .join('')}
-              </div>
-            </div>
-
-            <!-- Specializations Management -->
-            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-5">
-              <h3 class="font-display font-bold text-base sm:text-lg text-charcoal pb-3 border-b border-charcoal/10">محاور الكوتشينج والتخصصات</h3>
-              <form id="admin-spec-form" class="bg-sand rounded-xl p-4 border border-charcoal/10 space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">اسم المحور</label>
-                    <input id="adm-spec-title" type="text" required value="${escapeHtml(editingSpec ? editingSpec.title : '')}" placeholder="مثال: التوازن الحياتي والأسري" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">نقاط التركيز</label>
-                    <input id="adm-spec-focus" type="text" value="${escapeHtml(editingSpec ? editingSpec.focus : '')}" placeholder="مثال: العلاقات · الوعي · الاتزان" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-charcoal mb-1">وصف المحور</label>
-                  <textarea id="adm-spec-desc" rows="2" required placeholder="وصف مختصر لما يقدمه هذا المحور..." class="w-full px-3 py-2 rounded-lg border border-charcoal/20 bg-white text-base sm:text-sm">${escapeHtml(editingSpec ? editingSpec.description : '')}</textarea>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="submit" class="min-h-[42px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
-                    ${editingSpec ? 'تحديث المحور' : 'إضافة محور جديد'}
-                  </button>
-                  ${editingSpec ? `<button type="button" id="adm-spec-cancel" class="min-h-[42px] px-3.5 py-2 rounded-lg border border-charcoal/20 bg-white text-xs sm:text-sm font-semibold">إلغاء التعديل</button>` : ''}
-                </div>
-              </form>
-
-              <div class="space-y-2.5">
-                ${coachState.specializations
-                  .map(
-                    (sp) => `
-                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-sand/70 border border-charcoal/10">
-                        <div>
-                          <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(sp.title)}</p>
-                          <p class="text-xs text-charcoal/70 mt-0.5">${escapeHtml(sp.focus)}</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                          <button type="button" data-edit-spec="${escapeHtml(sp.id)}" class="adm-edit-spec-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
-                          <button type="button" data-del-spec="${escapeHtml(sp.id)}" class="adm-del-spec-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
-                        </div>
-                      </div>
-                    `
-                  )
-                  .join('')}
-              </div>
-            </div>
-          `;
-        }
-
-        function renderAdminCertificatesTab(container) {
-          const editing = coachState.certificates.find((c) => c.id === uiState.editingCertId);
-          container.innerHTML = `
-            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-5">
-              <h3 class="font-display font-bold text-base sm:text-lg text-charcoal pb-3 border-b border-charcoal/10">
-                ${editing ? 'تعديل شهادة' : 'إضافة شهادة أو اعتماد جديد'}
-              </h3>
-              <form id="admin-cert-form" class="space-y-3.5">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">مسمى الشهادة</label>
-                    <input id="adm-cert-title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="مثال: مدرب دولي معتمد" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">الجهة المانحة</label>
-                    <input id="adm-cert-issuer" type="text" required value="${escapeHtml(editing ? editing.issuer : '')}" placeholder="مثال: البورد الألماني للتدريب والاستشارات" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
-                  </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">سنة الاعتماد</label>
-                    <input id="adm-cert-year" type="text" inputmode="numeric" required value="${escapeHtml(editing ? editing.year : '2024')}" placeholder="2024" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm tabular-nums" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">رابط صورة الشهادة (اختياري)</label>
-                    <input id="adm-cert-url" type="url" inputmode="url" dir="ltr" value="${escapeHtml(editing ? editing.imageUrl : '')}" placeholder="https://..." class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-charcoal mb-1">نبذة عن الشهادة</label>
-                  <textarea id="adm-cert-desc" rows="2" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm">${escapeHtml(editing ? editing.description : '')}</textarea>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="submit" class="min-h-[42px] px-5 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
-                    ${editing ? 'حفظ التعديلات' : 'إضافة الشهادة'}
-                  </button>
-                  ${editing ? `<button type="button" id="adm-cert-cancel" class="min-h-[42px] px-4 py-2 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-semibold">إلغاء</button>` : ''}
-                </div>
-              </form>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-3">
-              <h4 class="font-display font-bold text-base text-charcoal pb-2 border-b border-charcoal/10">الشهادات المسجلة (${coachState.certificates.length})</h4>
-              ${coachState.certificates
-                .map(
-                  (c) => `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-sand border border-charcoal/10">
-                      <div>
-                        <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(c.title)}</p>
-                        <p class="text-xs text-charcoal/70 mt-0.5">${escapeHtml(c.issuer)} · <span class="tabular-nums">${escapeHtml(c.year)}</span></p>
-                      </div>
-                      <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <button type="button" data-edit-cert="${escapeHtml(c.id)}" class="adm-edit-cert-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
-                        <button type="button" data-del-cert="${escapeHtml(c.id)}" class="adm-del-cert-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
-                      </div>
-                    </div>
-                  `
-                )
-                .join('')}
-            </div>
-          `;
-        }
-
-        function renderAdminCoursesTab(container) {
-          const editing = coachState.courses.find((c) => c.id === uiState.editingCourseId);
-          container.innerHTML = `
-            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-5">
-              <h3 class="font-display font-bold text-base sm:text-lg text-charcoal pb-3 border-b border-charcoal/10">
-                ${editing ? 'تعديل برنامج أو ورشة' : 'إضافة كورس أو ورشة جديدة'}
-              </h3>
-              <form id="admin-course-form" class="space-y-3.5">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                  <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-charcoal mb-1">عنوان الكورس / الورشة</label>
-                    <input id="adm-crs-title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="مثال: صناعة التوازن الأسري" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">النوع</label>
-                    <select id="adm-crs-type" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm bg-white">
-                      <option value="كورس" ${editing?.type === 'كورس' ? 'selected' : ''}>كورس</option>
-                      <option value="ورشة" ${editing?.type === 'ورشة' ? 'selected' : ''}>ورشة</option>
-                      <option value="برنامج" ${editing?.type === 'برنامج' ? 'selected' : ''}>برنامج</option>
-                      <option value="جلسة" ${editing?.type === 'جلسة' ? 'selected' : ''}>جلسة</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">المدة / وصف التنفيذ</label>
-                    <input id="adm-crs-duration" type="text" required value="${escapeHtml(editing ? editing.duration : '')}" placeholder="مثال: برنامج تطبيقي · حضوري وأونلاين" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">رابط التسجيل (اختياري، اتركه #booking للحجز الداخلي)</label>
-                    <input id="adm-crs-url" type="text" inputmode="url" dir="ltr" value="${escapeHtml(editing ? editing.registrationUrl : '#booking')}" placeholder="#booking" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm text-left" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-charcoal mb-1">وصف البرنامج</label>
-                  <textarea id="adm-crs-desc" rows="2" required class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm">${escapeHtml(editing ? editing.description : '')}</textarea>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="submit" class="min-h-[42px] px-5 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
-                    ${editing ? 'حفظ التعديلات' : 'إضافة البرنامج'}
-                  </button>
-                  ${editing ? `<button type="button" id="adm-crs-cancel" class="min-h-[42px] px-4 py-2 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-semibold">إلغاء</button>` : ''}
-                </div>
-              </form>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-3">
-              <h4 class="font-display font-bold text-base text-charcoal pb-2 border-b border-charcoal/10">البرامج والورش النشطة (${coachState.courses.length})</h4>
-              ${coachState.courses
-                .map((c) => {
-                  const linkedEv = findEventForCourse(c);
-                  return `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-sand border border-charcoal/10">
-                      <div>
-                        <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(c.title)}</p>
-                        <p class="text-xs text-charcoal/70 mt-0.5">${escapeHtml(c.type)} · ${escapeHtml(c.duration)}</p>
-                        ${linkedEv ? `<p class="text-[11px] text-botanical font-medium mt-1 tabular-nums">مرتبط بموعد في التقويم: ${escapeHtml(formatArabicDate(linkedEv.date))} (${escapeHtml(linkedEv.mode)})</p>` : ''}
-                      </div>
-                      <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <button type="button" data-edit-crs="${escapeHtml(c.id)}" class="adm-edit-crs-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
-                        <button type="button" data-del-crs="${escapeHtml(c.id)}" class="adm-del-crs-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
-                      </div>
-                    </div>
-                  `;
-                })
-                .join('')}
-            </div>
-          `;
-        }
-
-        function renderAdminCalendarTab(container) {
-          const editing = coachState.events.find((e) => e.id === uiState.editingEventId);
-          const sortedEvents = [...coachState.events].sort((a, b) => a.date.localeCompare(b.date));
-
-          container.innerHTML = `
-            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-5">
-              <h3 class="font-display font-bold text-base sm:text-lg text-charcoal pb-3 border-b border-charcoal/10">
-                ${editing ? 'تعديل موعد في التقويم' : 'إضافة موعد أو فعالية جديدة للتقويم'}
-              </h3>
-              <form id="admin-event-form" class="space-y-3.5">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                  <div class="sm:col-span-2">
-                    <label class="block text-xs font-semibold text-charcoal mb-1">عنوان الفعالية</label>
-                    <input id="adm-evt-title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="مثال: ورشة الذكاء العاطفي" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">التصنيف</label>
-                    <select id="adm-evt-type" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm bg-white">
-                      <option value="كورس" ${editing?.type === 'كورس' ? 'selected' : ''}>كورس</option>
-                      <option value="ورشة" ${editing?.type === 'ورشة' ? 'selected' : ''}>ورشة</option>
-                      <option value="إيفنت" ${editing?.type === 'إيفنت' ? 'selected' : ''}>إيفنت</option>
-                      <option value="جلسة جماعية" ${editing?.type === 'جلسة جماعية' ? 'selected' : ''}>جلسة جماعية</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">التاريخ (YYYY-MM-DD)</label>
-                    <input id="adm-evt-date" type="date" required value="${escapeHtml(editing ? editing.date : '2026-12-15')}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm tabular-nums" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">الوقت</label>
-                    <input id="adm-evt-time" type="text" required value="${escapeHtml(editing ? editing.time : '6:00 مساءً - 8:00 مساءً')}" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1">المكان / النمط</label>
-                    <select id="adm-evt-mode" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm bg-white">
-                      <option value="أونلاين" ${editing?.mode === 'أونلاين' ? 'selected' : ''}>أونلاين</option>
-                      <option value="حضوري" ${editing?.mode === 'حضوري' ? 'selected' : ''}>حضوري</option>
-                    </select>
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-charcoal mb-1">ربط بكورس أو ورشة (اختياري — يُظهر الموعد في بطاقة البرنامج)</label>
-                  <select id="adm-evt-course" class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm bg-white">
-                    <option value="">بدون ربط ببرنامج محدد</option>
-                    ${coachState.courses
-                      .map((c) => `<option value="${escapeHtml(c.id)}" ${editing?.courseId === c.id ? 'selected' : ''}>${escapeHtml(c.type)}: ${escapeHtml(c.title)}</option>`)
-                      .join('')}
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-charcoal mb-1">ملاحظات وتفاصيل الفعالية</label>
-                  <textarea id="adm-evt-notes" rows="2" class="w-full px-3 py-2 rounded-lg border border-charcoal/20 text-base sm:text-sm">${escapeHtml(editing ? editing.notes : '')}</textarea>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="submit" class="min-h-[42px] px-5 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold">
-                    ${editing ? 'حفظ التعديلات' : 'إضافة إلى التقويم'}
-                  </button>
-                  ${editing ? `<button type="button" id="adm-evt-cancel" class="min-h-[42px] px-4 py-2 rounded-lg border border-charcoal/20 text-xs sm:text-sm font-semibold">إلغاء</button>` : ''}
-                </div>
-              </form>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-charcoal/10 p-5 sm:p-6 space-y-3">
-              <h4 class="font-display font-bold text-base text-charcoal pb-2 border-b border-charcoal/10">المواعيد المجدولة (${sortedEvents.length})</h4>
-              ${sortedEvents
-                .map((ev) => {
-                  const linkedCourse = ev.courseId ? coachState.courses.find((c) => c.id === ev.courseId) : null;
-                  return `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-sand border border-charcoal/10">
-                      <div>
-                        <p class="font-display font-bold text-sm text-charcoal">${escapeHtml(ev.title)}</p>
-                        <p class="text-xs text-charcoal/70 mt-0.5 tabular-nums">${escapeHtml(ev.type)} · ${escapeHtml(ev.date)} · ${escapeHtml(ev.time)} · ${escapeHtml(ev.mode)}</p>
-                        ${linkedCourse ? `<p class="text-[11px] text-botanical font-medium mt-1">مرتبط بالبرنامج: ${escapeHtml(linkedCourse.title)}</p>` : ''}
-                      </div>
-                      <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <button type="button" data-edit-evt="${escapeHtml(ev.id)}" class="adm-edit-evt-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-xs font-semibold text-bronze hover:border-bronze">تعديل</button>
-                        <button type="button" data-del-evt="${escapeHtml(ev.id)}" class="adm-del-evt-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50">حذف</button>
-                      </div>
-                    </div>
-                  `;
-                })
-                .join('')}
-            </div>
-          `;
-        }
-
         // ---------- Booking Helper ----------
         function updateBookingPrefillHint(dateStr, timeStr) {
           const hintEl = document.getElementById('booking-prefill-hint');
@@ -4106,32 +3197,6 @@
             });
           }
 
-          // Hidden 5-click trigger on the brand logo (zero visible admin UI)
-          let logoTapCount = 0;
-          let logoTapTimer = null;
-          document.getElementById('header-brand-link')?.addEventListener('click', (e) => {
-            logoTapCount += 1;
-            clearTimeout(logoTapTimer);
-            if (logoTapCount >= 2) {
-              e.preventDefault();
-            }
-            if (logoTapCount >= 5) {
-              logoTapCount = 0;
-              openAdminModal();
-              return;
-            }
-            logoTapTimer = setTimeout(() => {
-              logoTapCount = 0;
-            }, 2000);
-          });
-
-          // Close Admin
-          document.getElementById('admin-close-btn')?.addEventListener('click', closeAdminModal);
-
-          document.getElementById('admin-modal')?.addEventListener('click', (e) => {
-            if (e.target.id === 'admin-modal') closeAdminModal();
-          });
-
           // Global capture-phase image error fallback (CSP-safe, no inline onerror)
           function applyImgFallback(img) {
             const mode = img.getAttribute('data-img-fallback');
@@ -4195,11 +3260,10 @@
             }
           });
 
-          // ESC key closes modals, share menu, and mobile drawer
+          // ESC key closes share menu and mobile drawer
           document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
               closeFloatingShareMenu();
-              if (uiState.adminOpen) closeAdminModal();
               if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
                 mobileMenu.classList.add('hidden');
                 mobileToggle?.setAttribute('aria-expanded', 'false');
@@ -4403,14 +3467,112 @@
             }
           });
 
-          // Booking Form & Bi-directional Schedule Sync
+          // Booking Form, WhatsApp Confirmation Modal & Privacy Modal
           const bookingForm = document.getElementById('booking-form');
           const bookingErr = document.getElementById('booking-error');
           const bookingConfirm = document.getElementById('booking-confirmation');
           const bookingTypeSelect = document.getElementById('booking-type');
           const bookingDateEl = document.getElementById('booking-date');
           const bookingTimeEl = document.getElementById('booking-time');
+          const waConfirmModal = document.getElementById('wa-confirm-modal');
+          const waConfirmPreview = document.getElementById('wa-confirm-preview');
+          const waConfirmRefBadge = document.getElementById('wa-confirm-ref-badge');
+          const waConfirmSendLink = document.getElementById('wa-confirm-send-link');
+          const waConfirmDisabledNote = document.getElementById('wa-confirm-disabled-note');
+          const privacyModal = document.getElementById('privacy-policy-modal');
+
           let lastBookingSummaryText = '';
+          let lastBookingRefCode = '';
+
+          function buildBookingWhatsAppMessage({ coachName, refCode, name, phoneDisplay, sessionType, eventMode, date, timeLabel, notes }) {
+            const lines = [
+              `السلام عليكم ${coachName}،`,
+              `أرغب بتأكيد طلب حجز موعد عبر الموقع الرسمي:`,
+              '',
+              `• رقم الطلب: ${refCode}`,
+              `• الاسم الكامل: ${name}`,
+              `• رقم التواصل: ${phoneDisplay}`,
+              `• البرنامج / الجلسة: ${sessionType}`,
+            ];
+            if (eventMode) {
+              lines.push(`• آلية الحضور: ${eventMode}`);
+            }
+            lines.push(`• التاريخ المفضل: ${formatArabicDate(date)}`);
+            lines.push(`• الفترة / الوقت المفضل: ${timeLabel}`);
+            if (notes) {
+              lines.push(`• الهدف والملاحظات: ${notes}`);
+            }
+            lines.push('', 'آمل التكرم بتأكيد الموعد المناسب، ولكم جزيل الشكر والتقدير.');
+            return lines.join('\n');
+          }
+
+          function openWaConfirmModal() {
+            if (!waConfirmModal || !lastBookingSummaryText) return;
+            if (waConfirmPreview) waConfirmPreview.textContent = lastBookingSummaryText;
+            if (waConfirmRefBadge) waConfirmRefBadge.textContent = lastBookingRefCode ? `طلب ${lastBookingRefCode}` : '';
+            const showWa = isWhatsappPublicEnabled();
+            if (waConfirmSendLink) {
+              waConfirmSendLink.classList.toggle('hidden', !showWa);
+              if (showWa) {
+                waConfirmSendLink.setAttribute('href', buildWhatsAppUrl(lastBookingSummaryText));
+              }
+            }
+            if (waConfirmDisabledNote) {
+              waConfirmDisabledNote.classList.toggle('hidden', showWa);
+            }
+            waConfirmModal.classList.remove('hidden');
+            updateBodyScrollLock();
+          }
+
+          function closeWaConfirmModal() {
+            if (!waConfirmModal) return;
+            waConfirmModal.classList.add('hidden');
+            updateBodyScrollLock();
+          }
+
+          function openPrivacyModal() {
+            if (!privacyModal) return;
+            privacyModal.classList.remove('hidden');
+            updateBodyScrollLock();
+          }
+
+          function closePrivacyModal() {
+            if (!privacyModal) return;
+            privacyModal.classList.add('hidden');
+            updateBodyScrollLock();
+          }
+
+          document.getElementById('wa-confirm-close-btn')?.addEventListener('click', closeWaConfirmModal);
+          document.getElementById('wa-confirm-cancel-btn')?.addEventListener('click', closeWaConfirmModal);
+          waConfirmModal?.addEventListener('click', (e) => {
+            if (e.target === waConfirmModal) closeWaConfirmModal();
+          });
+          document.getElementById('wa-confirm-copy-btn')?.addEventListener('click', async () => {
+            if (!lastBookingSummaryText) return;
+            const copied = await copyTextWithFallback(lastBookingSummaryText);
+            showToast(copied ? 'تم نسخ نص رسالة الحجز بنجاح' : 'تعذر النسخ التلقائي من المتصفح');
+          });
+          waConfirmSendLink?.addEventListener('click', () => {
+            window.setTimeout(closeWaConfirmModal, 250);
+          });
+
+          document.querySelectorAll('[data-open-privacy="true"]').forEach((btn) => {
+            btn.addEventListener('click', openPrivacyModal);
+          });
+          document.getElementById('privacy-policy-close-btn')?.addEventListener('click', closePrivacyModal);
+          document.getElementById('privacy-policy-done-btn')?.addEventListener('click', closePrivacyModal);
+          privacyModal?.addEventListener('click', (e) => {
+            if (e.target === privacyModal) closePrivacyModal();
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (waConfirmModal && !waConfirmModal.classList.contains('hidden')) {
+              closeWaConfirmModal();
+            } else if (privacyModal && !privacyModal.classList.contains('hidden')) {
+              closePrivacyModal();
+            }
+          });
 
           bookingTypeSelect?.addEventListener('change', () => {
             const opt = bookingTypeSelect.selectedOptions?.[0];
@@ -4431,93 +3593,85 @@
 
           bookingForm?.addEventListener('submit', (e) => {
             e.preventDefault();
+            const honeypotVal = document.getElementById('booking-website-hp')?.value || '';
+            if (honeypotVal.trim()) {
+              return;
+            }
+
             const nameInput = document.getElementById('booking-name');
             const phoneInput = document.getElementById('booking-phone');
-            const name = sanitizeText(nameInput?.value || '', 100);
-            const phone = sanitizeText(phoneInput?.value || '', 40);
-            const sessionType = sanitizeText(bookingTypeSelect?.value || '', 160);
+            const name = sanitizeWhatsAppInput(nameInput?.value || '', 100);
+            const rawPhone = sanitizeText(phoneInput?.value || '', 40);
+            const parsedPhone = normalizeBookingPhone(rawPhone);
+            const sessionType = sanitizeWhatsAppInput(bookingTypeSelect?.value || '', 160);
             const date = bookingDateEl?.value || '';
-            const time = sanitizeText(bookingTimeEl?.value || '', 100);
-            const notes = sanitizeText(document.getElementById('booking-notes')?.value || '', 400);
+            const time = sanitizeWhatsAppInput(bookingTimeEl?.value || '', 100);
+            const notes = sanitizeWhatsAppInput(document.getElementById('booking-notes')?.value || '', 400);
 
-            if (!name || !phone || !sessionType || !date) {
-              bookingErr.textContent = 'يرجى تعبئة الاسم، رقم الجوال/واتساب، نوع الجلسة، والتاريخ المفضل.';
+            if (!name || name.length < 2) {
+              bookingErr.textContent = 'يرجى كتابة الاسم الكامل بشكل صحيح (دون روابط أو رموز غير صالحة).';
               bookingErr.classList.remove('hidden');
-              if (!name) nameInput?.focus();
-              else if (!phone) phoneInput?.focus();
-              else if (!date) bookingDateEl?.focus();
+              nameInput?.focus();
               return;
             }
 
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-              bookingErr.textContent = 'يرجى اختيار تاريخ صحيح للحجز.';
-              bookingErr.classList.remove('hidden');
-              bookingDateEl?.focus();
-              return;
-            }
-
-            const digitsOnly = phone.replace(/\D/g, '');
-            if (digitsOnly.length < 7 || digitsOnly.length > 18) {
-              bookingErr.textContent = 'يرجى إدخال رقم جوال أو واتساب صحيح للتواصل.';
+            if (!parsedPhone) {
+              bookingErr.textContent = 'يرجى إدخال رقم جوال أو واتساب صحيح (أرقام فقط من 7 إلى 15 رقماً، مثال: 971501234567+).';
               bookingErr.classList.remove('hidden');
               phoneInput?.focus();
+              return;
+            }
+
+            if (!sessionType || !isValidIsoDate(date)) {
+              bookingErr.textContent = 'يرجى اختيار نوع الجلسة وتاريخ صحيح من التقويم.';
+              bookingErr.classList.remove('hidden');
+              bookingDateEl?.focus();
               return;
             }
 
             bookingErr.classList.add('hidden');
             const refCode = 'NR-' + Math.floor(1000 + Math.random() * 9000);
             const selectedOpt = bookingTypeSelect?.selectedOptions?.[0];
-            const eventMode = sanitizeText(selectedOpt?.dataset?.eventMode || '', 40);
-            const eventScheduledTime = sanitizeText(selectedOpt?.dataset?.eventTime || '', 80);
-            const coachName = coachState.profile?.name || 'د. نورة النعيمي';
+            const eventMode = sanitizeWhatsAppInput(selectedOpt?.dataset?.eventMode || '', 40);
+            const eventScheduledTime = sanitizeWhatsAppInput(selectedOpt?.dataset?.eventTime || '', 80);
+            const coachName = sanitizeWhatsAppInput(coachState.profile?.name || 'د. نورة النعيمي', 100) || 'د. نورة النعيمي';
+            const timeLabel = eventScheduledTime || time;
 
             document.getElementById('confirm-ref').textContent = `رقم الطلب: ${refCode}`;
             document.getElementById('confirm-details').innerHTML = `
               <p><strong>الاسم:</strong> ${escapeHtml(name)}</p>
-              <p><strong>رقم التواصل:</strong> <span dir="ltr" class="inline-block tabular-nums">${escapeHtml(phone)}</span></p>
+              <p><strong>رقم التواصل:</strong> <span dir="ltr" class="inline-block tabular-nums">${escapeHtml(parsedPhone.display)}</span></p>
               <p><strong>البرنامج / الجلسة:</strong> ${escapeHtml(sessionType)}</p>
               ${eventMode ? `<p><strong>آلية الحضور:</strong> ${escapeHtml(eventMode)}</p>` : ''}
-              <p><strong>الموعد المقترح:</strong> <span class="tabular-nums">${escapeHtml(formatArabicDate(date))}</span> — ${escapeHtml(eventScheduledTime || time)}</p>
+              <p><strong>الموعد المقترح:</strong> <span class="tabular-nums">${escapeHtml(formatArabicDate(date))}</span> — ${escapeHtml(timeLabel)}</p>
               ${notes ? `<p><strong>ملاحظات:</strong> ${escapeHtml(notes)}</p>` : ''}
             `;
 
-            const waMessage = [
-              `مرحباً ${coachName}، أرغب بتأكيد طلب حجز (${refCode}):`,
-              `الاسم: ${name}`,
-              `رقم التواصل: ${phone}`,
-              `النوع: ${sessionType}`,
-              eventMode ? `آلية الحضور: ${eventMode}` : '',
-              `التاريخ المفضل: ${formatArabicDate(date)}`,
-              `الوقت المفضل: ${eventScheduledTime || time}`,
-              notes ? `ملاحظات: ${notes}` : '',
-            ]
-              .filter(Boolean)
-              .join('\n');
-
-            lastBookingSummaryText = waMessage;
-
-            const confirmWaLink = document.getElementById('confirm-whatsapp-link');
-            if (confirmWaLink) {
-              const showWa = isWhatsappPublicEnabled();
-              confirmWaLink.classList.toggle('hidden', !showWa);
-              if (showWa) {
-                confirmWaLink.setAttribute('href', buildWhatsAppUrl(waMessage));
-              }
-            }
+            lastBookingRefCode = refCode;
+            lastBookingSummaryText = buildBookingWhatsAppMessage({
+              coachName,
+              refCode,
+              name,
+              phoneDisplay: parsedPhone.display,
+              sessionType,
+              eventMode,
+              date,
+              timeLabel,
+              notes,
+            });
 
             bookingConfirm.classList.remove('hidden');
-            bookingConfirm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            showToast('تم تجهيز ملخص طلب الحجز بنجاح');
+            openWaConfirmModal();
+          });
+
+          document.getElementById('confirm-whatsapp-btn')?.addEventListener('click', () => {
+            openWaConfirmModal();
           });
 
           document.getElementById('confirm-copy-btn')?.addEventListener('click', async () => {
             if (!lastBookingSummaryText) return;
             const copied = await copyTextWithFallback(lastBookingSummaryText);
-            if (copied) {
-              showToast('تم نسخ ملخص الحجز بنجاح');
-            } else {
-              showToast('تعذر النسخ التلقائي من المتصفح');
-            }
+            showToast(copied ? 'تم نسخ ملخص الحجز بنجاح' : 'تعذر النسخ التلقائي من المتصفح');
           });
 
           document.getElementById('booking-reset-btn')?.addEventListener('click', () => {
@@ -4525,638 +3679,13 @@
             bookingForm.reset();
             if (bookingDateEl) bookingDateEl.value = getDefaultBookingDate();
             lastBookingSummaryText = '';
+            lastBookingRefCode = '';
             bookingConfirm.classList.add('hidden');
             bookingErr.classList.add('hidden');
             updateBookingPrefillHint('', '');
             document.getElementById('booking-name')?.focus();
           });
 
-          // Admin Login Form (Server-verified with Static Host Web Crypto Fallback)
-          document.getElementById('admin-login-form')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const input = document.getElementById('admin-login-password');
-            const errEl = document.getElementById('admin-login-error');
-            const submitBtn = document.getElementById('admin-login-submit');
-            const password = input.value;
-
-            errEl.classList.add('hidden');
-            submitBtn.disabled = true;
-
-            try {
-              if (backendAvailable === false) {
-                const lock = readLocalLock();
-                if (!lock) {
-                  showAdminAuthGateView('setup');
-                  return;
-                }
-                const candidateHash = await hashClientPasscode(password, lock.salt);
-                if (candidateHash !== lock.hash) {
-                  errEl.textContent = 'كلمة المرور غير صحيحة.';
-                  errEl.classList.remove('hidden');
-                  input.value = '';
-                  input.focus();
-                  return;
-                }
-                localStaticUnlocked = true;
-                input.value = '';
-                showAdminWorkspaceView();
-                showToast('تم فتح لوحة الإدارة في الوضع المحلي');
-                return;
-              }
-
-              const res = await fetch('./api/admin/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ password }),
-              });
-              const ct = res.headers.get('content-type') || '';
-              if (!ct.includes('application/json')) {
-                errEl.textContent = 'تعذر التحقق من الخادم في هذه البيئة.';
-                errEl.classList.remove('hidden');
-                return;
-              }
-              const data = await res.json();
-              if (!res.ok || !data.token) {
-                errEl.textContent = data.error || 'كلمة المرور غير صحيحة.';
-                errEl.classList.remove('hidden');
-                input.value = '';
-                input.focus();
-                return;
-              }
-              adminToken = data.token;
-              input.value = '';
-              showAdminWorkspaceView();
-              showToast('تم تسجيل الدخول بنجاح');
-            } catch {
-              errEl.textContent = 'تعذر الاتصال بالخادم. يرجى المحاولة مجدداً.';
-              errEl.classList.remove('hidden');
-            } finally {
-              submitBtn.disabled = false;
-            }
-          });
-
-          // First-Run Admin Setup Form (Server-side scrypt or Static Host salted SHA-256 UI lock)
-          document.getElementById('admin-setup-form')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const passInput = document.getElementById('admin-setup-password');
-            const confInput = document.getElementById('admin-setup-confirm');
-            const errEl = document.getElementById('admin-setup-error');
-            const submitBtn = document.getElementById('admin-setup-submit');
-
-            const password = passInput.value;
-            const confirm = confInput.value;
-
-            if (password.length < 8) {
-              errEl.textContent = 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.';
-              errEl.classList.remove('hidden');
-              return;
-            }
-            if (password !== confirm) {
-              errEl.textContent = 'كلمتا المرور غير متطابقتين.';
-              errEl.classList.remove('hidden');
-              return;
-            }
-
-            errEl.classList.add('hidden');
-            submitBtn.disabled = true;
-
-            try {
-              if (backendAvailable === false) {
-                const salt = randomHex(16);
-                const hash = await hashClientPasscode(password, salt);
-                writeLocalLock({ salt, hash, createdAt: new Date().toISOString() });
-                localStaticUnlocked = true;
-                passInput.value = '';
-                confInput.value = '';
-                showAdminWorkspaceView();
-                showToast('تم إعداد رمز القفل المحلي والدخول');
-                return;
-              }
-
-              const res = await fetch('./api/admin/setup', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ password }),
-              });
-              const ct = res.headers.get('content-type') || '';
-              if (!ct.includes('application/json')) {
-                errEl.textContent = 'تعذر حفظ كلمة المرور على الخادم.';
-                errEl.classList.remove('hidden');
-                return;
-              }
-              const data = await res.json();
-              if (!res.ok || !data.token) {
-                errEl.textContent = data.error || 'تعذر حفظ كلمة المرور.';
-                errEl.classList.remove('hidden');
-                return;
-              }
-              adminToken = data.token;
-              passInput.value = '';
-              confInput.value = '';
-              showAdminWorkspaceView();
-              showToast('تم إعداد كلمة المرور وتأمين لوحة التحكم');
-            } catch {
-              errEl.textContent = 'تعذر الاتصال بالخادم.';
-              errEl.classList.remove('hidden');
-            } finally {
-              submitBtn.disabled = false;
-            }
-          });
-
-          // Admin Logout
-          document.getElementById('admin-logout-btn')?.addEventListener('click', async () => {
-            const currentToken = adminToken;
-            adminToken = null;
-            localStaticUnlocked = false;
-            if (currentToken && backendAvailable !== false) {
-              fetch('./api/admin/logout', {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${currentToken}` },
-              }).catch(() => {});
-            }
-            showAdminAuthGateView('login');
-            showToast('تم تسجيل الخروج وتأمين لوحة التحكم');
-          });
-
-          // Restore Default Data (with inline confirm & server/local persistence)
-          document.getElementById('admin-reset-btn')?.addEventListener('click', () => {
-            document.getElementById('admin-reset-confirm').classList.remove('hidden');
-          });
-          document.getElementById('admin-reset-confirm-no')?.addEventListener('click', () => {
-            document.getElementById('admin-reset-confirm').classList.add('hidden');
-          });
-          document.getElementById('admin-reset-confirm-yes')?.addEventListener('click', async () => {
-            if (backendAvailable === false) {
-              if (!localStaticUnlocked) return;
-              coachState = createDefaultState();
-              writeLocalState(coachState);
-              uiState.editingCertId = null;
-              uiState.editingCourseId = null;
-              uiState.editingEventId = null;
-              uiState.editingSpecId = null;
-              uiState.editingSocialId = null;
-              uiState.selectedDate = '2026-11-30';
-              uiState.selectedEventId = 'evt_1';
-              document.getElementById('admin-reset-confirm').classList.add('hidden');
-              renderAllPublic();
-              renderAdminTab();
-              showToast('تمت استعادة البيانات الافتراضية بنجاح');
-              return;
-            }
-            if (!adminToken) return;
-            try {
-              const res = await fetch('./api/content/reset', {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${adminToken}` },
-              });
-              if (!res.ok) {
-                showToast('تعذر استعادة البيانات على الخادم');
-                return;
-              }
-              coachState = normalizeClientState(await res.json());
-              uiState.editingCertId = null;
-              uiState.editingCourseId = null;
-              uiState.editingEventId = null;
-              uiState.editingSpecId = null;
-              uiState.editingSocialId = null;
-              uiState.selectedDate = '2026-11-30';
-              uiState.selectedEventId = 'evt_1';
-              document.getElementById('admin-reset-confirm').classList.add('hidden');
-              renderAllPublic();
-              renderAdminTab();
-              showToast('تمت استعادة البيانات الافتراضية بنجاح');
-            } catch {
-              showToast('تعذر الاتصال بالخادم');
-            }
-          });
-
-          // Admin Tabs Switch
-          document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              uiState.adminTab = btn.getAttribute('data-admin-tab');
-              renderAdminTab();
-            });
-          });
-
-          // Admin Content Delegated Actions & Forms
-          const adminContent = document.getElementById('admin-tab-content');
-          adminContent?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            // 1. Profile Form
-            if (e.target.id === 'admin-profile-form') {
-              coachState.profile.name = sanitizeText(document.getElementById('adm-prof-name').value, 100) || coachState.profile.name;
-              coachState.profile.brandTitle = sanitizeText(document.getElementById('adm-prof-brand').value, 120) || coachState.profile.brandTitle;
-              coachState.profile.tagline = sanitizeText(document.getElementById('adm-prof-tagline').value, 200);
-              coachState.profile.heroHeadline = sanitizeText(document.getElementById('adm-prof-headline').value, 250);
-              coachState.profile.heroSubheadline = sanitizeText(document.getElementById('adm-prof-sub').value, 500);
-              coachState.profile.bio = sanitizeText(document.getElementById('adm-prof-bio').value, 2500);
-              if (await saveState()) {
-                renderAllPublic();
-                showToast('تم تحديث البيانات والنبذة بنجاح');
-              }
-            }
-
-            // 2. Add Skill Form
-            if (e.target.id === 'admin-add-skill-form') {
-              const input = document.getElementById('adm-new-skill');
-              const val = sanitizeText(input.value, 140);
-              if (val) {
-                coachState.skills.push(val);
-                if (await saveState()) {
-                  renderProfileAndHero();
-                  renderAdminTab();
-                  showToast('تمت إضافة المهارة');
-                }
-              }
-            }
-
-            // 3. Specialization Form
-            if (e.target.id === 'admin-spec-form') {
-              const title = sanitizeText(document.getElementById('adm-spec-title').value, 120);
-              const focus = sanitizeText(document.getElementById('adm-spec-focus').value, 140);
-              const description = sanitizeText(document.getElementById('adm-spec-desc').value, 450);
-              if (!title || !description) return;
-
-              if (uiState.editingSpecId) {
-                const idx = coachState.specializations.findIndex((s) => s.id === uiState.editingSpecId);
-                if (idx !== -1) {
-                  coachState.specializations[idx] = { id: uiState.editingSpecId, title, focus, description };
-                }
-                uiState.editingSpecId = null;
-              } else {
-                coachState.specializations.push({ id: generateId('spec'), title, focus, description });
-              }
-              if (await saveState()) {
-                renderAllPublic();
-                renderAdminTab();
-                showToast('تم حفظ محور الكوتشينج');
-              }
-            }
-
-            // 4. Certificate Form
-            if (e.target.id === 'admin-cert-form') {
-              const title = sanitizeText(document.getElementById('adm-cert-title').value, 160);
-              const issuer = sanitizeText(document.getElementById('adm-cert-issuer').value, 160);
-              const year = sanitizeText(document.getElementById('adm-cert-year').value, 20);
-              const rawImageUrl = document.getElementById('adm-cert-url').value.trim();
-              const imageUrl = sanitizeUrl(rawImageUrl);
-              if (rawImageUrl && !imageUrl) {
-                showToast('يرجى إدخال رابط صورة صالح يبدأ بـ https:// أو http://');
-                return;
-              }
-              const description = sanitizeText(document.getElementById('adm-cert-desc').value, 450);
-              if (!title || !issuer) return;
-
-              if (uiState.editingCertId) {
-                const idx = coachState.certificates.findIndex((c) => c.id === uiState.editingCertId);
-                if (idx !== -1) {
-                  coachState.certificates[idx] = { id: uiState.editingCertId, title, issuer, year, imageUrl, description };
-                }
-                uiState.editingCertId = null;
-              } else {
-                coachState.certificates.push({ id: generateId('cert'), title, issuer, year, imageUrl, description });
-              }
-              if (await saveState()) {
-                renderCertificates();
-                renderAdminTab();
-                showToast('تم حفظ الشهادة بنجاح');
-              }
-            }
-
-            // 5. Course Form
-            if (e.target.id === 'admin-course-form') {
-              const title = sanitizeText(document.getElementById('adm-crs-title').value, 160);
-              const type = sanitizeText(document.getElementById('adm-crs-type').value, 40);
-              const duration = sanitizeText(document.getElementById('adm-crs-duration').value, 100);
-              const rawRegUrl = document.getElementById('adm-crs-url').value.trim();
-              const sanitizedRegUrl = sanitizeUrl(rawRegUrl);
-              if (rawRegUrl && !sanitizedRegUrl) {
-                showToast('رابط التسجيل غير صالح؛ استخدم #booking أو رابط https:// صحيح');
-                return;
-              }
-              const registrationUrl = sanitizedRegUrl || '#booking';
-              const description = sanitizeText(document.getElementById('adm-crs-desc').value, 450);
-              if (!title || !description) return;
-
-              if (uiState.editingCourseId) {
-                const idx = coachState.courses.findIndex((c) => c.id === uiState.editingCourseId);
-                if (idx !== -1) {
-                  coachState.courses[idx] = { id: uiState.editingCourseId, title, type, duration, registrationUrl, description };
-                }
-                uiState.editingCourseId = null;
-              } else {
-                coachState.courses.push({ id: generateId('crs'), title, type, duration, registrationUrl, description });
-              }
-              if (await saveState()) {
-                renderPrograms();
-                renderCalendar();
-                renderBookingSelectOptions();
-                renderAdminTab();
-                showToast('تم حفظ الكورس / الورشة');
-              }
-            }
-
-            // 6. Calendar Event Form
-            if (e.target.id === 'admin-event-form') {
-              const title = sanitizeText(document.getElementById('adm-evt-title').value, 160);
-              const type = sanitizeText(document.getElementById('adm-evt-type').value, 40);
-              const date = document.getElementById('adm-evt-date').value;
-              const time = sanitizeText(document.getElementById('adm-evt-time').value, 80);
-              const mode = sanitizeText(document.getElementById('adm-evt-mode').value, 80);
-              const rawCourseId = sanitizeText(document.getElementById('adm-evt-course')?.value || '', 40);
-              const courseId = rawCourseId && coachState.courses.some((c) => c.id === rawCourseId) ? rawCourseId : '';
-              const notes = sanitizeText(document.getElementById('adm-evt-notes').value, 450);
-              if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
-
-              let activeId = uiState.editingEventId;
-              if (uiState.editingEventId) {
-                const idx = coachState.events.findIndex((ev) => ev.id === uiState.editingEventId);
-                if (idx !== -1) {
-                  coachState.events[idx] = { id: uiState.editingEventId, title, type, date, time, mode, notes, courseId };
-                }
-                uiState.editingEventId = null;
-              } else {
-                activeId = generateId('evt');
-                coachState.events.push({ id: activeId, title, type, date, time, mode, notes, courseId });
-              }
-
-              const [y, m] = date.split('-').map(Number);
-              uiState.calYear = y;
-              uiState.calMonth = m - 1;
-              uiState.selectedDate = date;
-              uiState.selectedEventId = activeId;
-
-              if (await saveState()) {
-                renderPrograms();
-                renderCalendar();
-                renderBookingSelectOptions();
-                renderAdminTab();
-                showToast('تم حفظ الموعد في التقويم');
-              }
-            }
-
-            // 7. Contact Numbers & Visibility Form
-            if (e.target.id === 'admin-contact-form') {
-              const rawWa = document.getElementById('adm-cnt-whatsapp').value.trim();
-              const rawPhone = document.getElementById('adm-cnt-phone').value.trim();
-              const rawEmail = document.getElementById('adm-cnt-email').value.trim();
-
-              const whatsapp = rawWa ? normalizePhoneDigits(rawWa, '') : '';
-              if (rawWa && !whatsapp) {
-                showToast('يرجى إدخال رقم واتساب صحيح (أرقام فقط مع رمز الدولة)');
-                return;
-              }
-              const phone = rawPhone ? normalizePhoneDigits(rawPhone, '') : '';
-              if (rawPhone && !phone) {
-                showToast('يرجى إدخال رقم هاتف صحيح');
-                return;
-              }
-              const email = rawEmail ? normalizeEmailValue(rawEmail, '') : '';
-              if (rawEmail && !email) {
-                showToast('يرجى إدخال بريد إلكتروني صحيح');
-                return;
-              }
-
-              coachState.contact = {
-                whatsapp,
-                phone,
-                showPhonePublic: Boolean(document.getElementById('adm-cnt-show-phone')?.checked),
-                showWhatsappBtn: Boolean(document.getElementById('adm-cnt-show-wa')?.checked),
-                email,
-                showEmailPublic: Boolean(document.getElementById('adm-cnt-show-email')?.checked),
-              };
-              if (await saveState()) {
-                renderAllPublic();
-                renderAdminTab();
-                showToast('تم حفظ أرقام التواصل وإعدادات الإظهار');
-              }
-            }
-
-            // 8. Social Media Account Form
-            if (e.target.id === 'admin-social-form') {
-              const platform = document.getElementById('adm-soc-platform').value;
-              const rawInput = document.getElementById('adm-soc-url').value.trim();
-              const rawLabel = sanitizeText(document.getElementById('adm-soc-label').value, 80);
-              const visible = Boolean(document.getElementById('adm-soc-visible')?.checked);
-
-              const normalizedUrl = normalizeSocialUrl(platform, rawInput);
-              if (!normalizedUrl) {
-                showToast('يرجى إدخال اسم حساب أو رابط https:// صحيح');
-                return;
-              }
-
-              const autoLabel =
-                rawLabel ||
-                (rawInput.startsWith('http')
-                  ? (SOCIAL_PLATFORM_META[platform]?.label || normalizedUrl)
-                  : rawInput.startsWith('@')
-                  ? rawInput
-                  : `@${rawInput.replace(/^\/+/, '')}`);
-
-              if (!Array.isArray(coachState.socialLinks)) coachState.socialLinks = [];
-              if (uiState.editingSocialId) {
-                const idx = coachState.socialLinks.findIndex((s) => s.id === uiState.editingSocialId);
-                if (idx !== -1) {
-                  coachState.socialLinks[idx] = {
-                    id: uiState.editingSocialId,
-                    platform,
-                    label: autoLabel,
-                    url: normalizedUrl,
-                    visible,
-                  };
-                }
-                uiState.editingSocialId = null;
-              } else {
-                coachState.socialLinks.push({
-                  id: generateId('soc'),
-                  platform,
-                  label: autoLabel,
-                  url: normalizedUrl,
-                  visible,
-                });
-              }
-
-              if (await saveState()) {
-                renderContactAndSocial();
-                renderAdminTab();
-                showToast('تم حفظ حساب التواصل الاجتماعي بنجاح');
-              }
-            }
-          });
-
-          // Admin Delegated Button Clicks
-          adminContent?.addEventListener('click', async (e) => {
-            // Skills save/delete
-            const saveSkillBtn = e.target.closest('.adm-save-skill-btn');
-            if (saveSkillBtn) {
-              const idx = Number(saveSkillBtn.getAttribute('data-save-skill'));
-              const input = adminContent.querySelector(`.adm-skill-input[data-skill-idx="${idx}"]`);
-              const val = sanitizeText(input?.value || '', 140);
-              if (val) {
-                coachState.skills[idx] = val;
-                if (await saveState()) {
-                  renderProfileAndHero();
-                  showToast('تم تحديث المهارة');
-                }
-              }
-              return;
-            }
-
-            const delSkillBtn = e.target.closest('.adm-del-skill-btn');
-            if (delSkillBtn) {
-              const idx = Number(delSkillBtn.getAttribute('data-del-skill'));
-              coachState.skills.splice(idx, 1);
-              if (await saveState()) {
-                renderProfileAndHero();
-                renderAdminTab();
-                showToast('تم حذف المهارة');
-              }
-              return;
-            }
-
-            // Specializations edit/delete/cancel
-            const editSpec = e.target.closest('.adm-edit-spec-btn');
-            if (editSpec) {
-              uiState.editingSpecId = editSpec.getAttribute('data-edit-spec');
-              renderAdminTab();
-              return;
-            }
-            if (e.target.id === 'adm-spec-cancel') {
-              uiState.editingSpecId = null;
-              renderAdminTab();
-              return;
-            }
-            const delSpec = e.target.closest('.adm-del-spec-btn');
-            if (delSpec) {
-              const id = delSpec.getAttribute('data-del-spec');
-              coachState.specializations = coachState.specializations.filter((s) => s.id !== id);
-              if (await saveState()) {
-                renderAllPublic();
-                renderAdminTab();
-                showToast('تم حذف المحور');
-              }
-              return;
-            }
-
-            // Certificates edit/delete/cancel
-            const editCert = e.target.closest('.adm-edit-cert-btn');
-            if (editCert) {
-              uiState.editingCertId = editCert.getAttribute('data-edit-cert');
-              renderAdminTab();
-              return;
-            }
-            if (e.target.id === 'adm-cert-cancel') {
-              uiState.editingCertId = null;
-              renderAdminTab();
-              return;
-            }
-            const delCert = e.target.closest('.adm-del-cert-btn');
-            if (delCert) {
-              const id = delCert.getAttribute('data-del-cert');
-              coachState.certificates = coachState.certificates.filter((c) => c.id !== id);
-              if (await saveState()) {
-                renderCertificates();
-                renderAdminTab();
-                showToast('تم حذف الشهادة');
-              }
-              return;
-            }
-
-            // Courses edit/delete/cancel
-            const editCrs = e.target.closest('.adm-edit-crs-btn');
-            if (editCrs) {
-              uiState.editingCourseId = editCrs.getAttribute('data-edit-crs');
-              renderAdminTab();
-              return;
-            }
-            if (e.target.id === 'adm-crs-cancel') {
-              uiState.editingCourseId = null;
-              renderAdminTab();
-              return;
-            }
-            const delCrs = e.target.closest('.adm-del-crs-btn');
-            if (delCrs) {
-              const id = delCrs.getAttribute('data-del-crs');
-              coachState.courses = coachState.courses.filter((c) => c.id !== id);
-              coachState.events.forEach((ev) => {
-                if (ev.courseId === id) ev.courseId = '';
-              });
-              if (await saveState()) {
-                renderPrograms();
-                renderCalendar();
-                renderBookingSelectOptions();
-                renderAdminTab();
-                showToast('تم حذف البرنامج');
-              }
-              return;
-            }
-
-            // Calendar Events edit/delete/cancel
-            const editEvt = e.target.closest('.adm-edit-evt-btn');
-            if (editEvt) {
-              uiState.editingEventId = editEvt.getAttribute('data-edit-evt');
-              renderAdminTab();
-              return;
-            }
-            if (e.target.id === 'adm-evt-cancel') {
-              uiState.editingEventId = null;
-              renderAdminTab();
-              return;
-            }
-            const delEvt = e.target.closest('.adm-del-evt-btn');
-            if (delEvt) {
-              const id = delEvt.getAttribute('data-del-evt');
-              coachState.events = coachState.events.filter((ev) => ev.id !== id);
-              if (uiState.selectedEventId === id) uiState.selectedEventId = null;
-              if (await saveState()) {
-                renderPrograms();
-                renderCalendar();
-                renderBookingSelectOptions();
-                renderAdminTab();
-                showToast('تم حذف الموعد من التقويم');
-              }
-              return;
-            }
-
-            // Social Media toggle/edit/delete/cancel
-            const toggleSoc = e.target.closest('.adm-toggle-soc-btn');
-            if (toggleSoc) {
-              const id = toggleSoc.getAttribute('data-toggle-soc');
-              const item = (coachState.socialLinks || []).find((s) => s.id === id);
-              if (item) {
-                item.visible = item.visible === false;
-                if (await saveState()) {
-                  renderContactAndSocial();
-                  renderAdminTab();
-                  showToast(item.visible ? 'تم إظهار أيقونة الحساب للزوار' : 'تم إخفاء أيقونة الحساب عن الزوار');
-                }
-              }
-              return;
-            }
-            const editSoc = e.target.closest('.adm-edit-soc-btn');
-            if (editSoc) {
-              uiState.editingSocialId = editSoc.getAttribute('data-edit-soc');
-              renderAdminTab();
-              return;
-            }
-            if (e.target.id === 'adm-soc-cancel') {
-              uiState.editingSocialId = null;
-              renderAdminTab();
-              return;
-            }
-            const delSoc = e.target.closest('.adm-del-soc-btn');
-            if (delSoc) {
-              const id = delSoc.getAttribute('data-del-soc');
-              coachState.socialLinks = (coachState.socialLinks || []).filter((s) => s.id !== id);
-              if (uiState.editingSocialId === id) uiState.editingSocialId = null;
-              if (await saveState()) {
-                renderContactAndSocial();
-                renderAdminTab();
-                showToast('تم حذف حساب التواصل');
-              }
-            }
-          });
         }
 
         // ---------- Scroll Fade-In Reveal (Sections & Cards) ----------
@@ -5736,7 +4265,6 @@
           const bookingDateInput = document.getElementById('booking-date');
           if (bookingDateInput) bookingDateInput.value = getDefaultBookingDate();
 
-          renderAllPublic();
           bindEvents();
           initFaqAccordion();
           initReadingComfortToggle();
@@ -5744,7 +4272,7 @@
           initScrollReveal();
           initScrollProgress();
           initPWAInstallAndOffline();
-          fetchServerContent();
+          loadSiteContent();
         });
       })();
     </script>

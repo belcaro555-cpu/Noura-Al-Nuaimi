@@ -17,6 +17,7 @@ export default defineConfig(() => {
           'favicon.ico',
           'favicon-32x32.png',
           'apple-touch-icon.png',
+          'data/site-content.json',
           'assets/aistudio/logo_7527b24b.webp',
           'assets/aistudio/logo_7527b24b.jpeg',
           'assets/aistudio/noura_pic_profile_616a1ba1.webp',
@@ -56,14 +57,14 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,webp,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,webp,svg,woff,woff2,json}'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           runtimeCaching: [
             {
-              urlPattern: /\/api\/content$/i,
+              urlPattern: /\/data\/site-content\.json$/i,
               handler: 'NetworkFirst',
               options: {
-                cacheName: 'api-content-cache',
+                cacheName: 'site-content-cache',
                 networkTimeoutSeconds: 3,
                 expiration: {
                   maxEntries: 5,
