@@ -50,7 +50,7 @@
     <!-- ==================== 1. STICKY HEADER ==================== -->
     <header
       id="site-header"
-      class="sticky top-0 z-40 bg-sand/95 backdrop-blur-md border-b border-charcoal/10"
+      class="sticky top-0 z-50 bg-sand/95 backdrop-blur-md border-b border-charcoal/10"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
         <!-- Zone 1 (RTL Right): Official Brand Wordmark (Clean, Un-truncated) -->
@@ -154,6 +154,7 @@
             id="mobile-menu-toggle"
             aria-label="فتح القائمة"
             aria-expanded="false"
+            aria-controls="mobile-menu"
             class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-charcoal/15 bg-white text-charcoal hover:border-bronze transition-colors shrink-0"
           >
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -164,7 +165,7 @@
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-charcoal/10 bg-sand px-4 py-3 space-y-1.5 max-h-[75vh] overflow-y-auto">
+      <div id="mobile-menu" class="hidden lg:hidden relative z-50 border-t border-charcoal/10 bg-sand px-4 pt-3 pb-[calc(2rem+env(safe-area-inset-bottom))] space-y-1.5 max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain shadow-xl">
         <a href="#specializations" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">التخصصات</a>
         <a href="#about" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">نبذة والمهارات</a>
         <a href="#programs" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">الكورسات والورش</a>
@@ -172,7 +173,7 @@
         <a href="#calendar" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">التقويم التفاعلي</a>
         <a href="#certificates" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">الشهادات والاعتمادات</a>
         <a href="#booking" class="mobile-nav-link min-h-[44px] flex items-center px-3.5 rounded-xl text-sm font-semibold text-bronze hover:bg-cream">حجز جلسة أو برنامج</a>
-        <div class="pt-2.5 mt-2 border-t border-charcoal/10 space-y-2">
+        <div class="pt-2.5 mt-2 pb-2 border-t border-charcoal/10 space-y-2">
           <button
             type="button"
             id="mobile-evening-mode-toggle"
@@ -241,6 +242,7 @@
         </div>
       </div>
     </header>
+    <div id="mobile-menu-backdrop" aria-hidden="true" class="hidden lg:hidden fixed inset-0 z-40 bg-navy/45 backdrop-blur-[2px]"></div>
 
     <main id="top">
       <!-- ==================== 2. HERO SECTION ==================== -->
@@ -537,26 +539,26 @@
                 role="group"
                 aria-label="تصفية الأسئلة الشائعة"
                 id="faq-filter-bar"
-                class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar max-w-full gap-2 pt-1 pb-1"
+                class="flex flex-nowrap items-center overflow-x-auto no-scrollbar max-w-full gap-2 pt-1 pb-1"
               >
                 <button
                   type="button"
                   data-faq-filter="الكل"
-                  class="faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white transition-colors whitespace-nowrap shrink-0"
+                  class="faq-filter-btn min-h-[42px] px-3 py-2 rounded-lg text-xs font-semibold bg-navy text-white transition-colors whitespace-nowrap shrink-0"
                 >
                   جميع الأسئلة
                 </button>
                 <button
                   type="button"
                   data-faq-filter="حجز الجلسات"
-                  class="faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0"
+                  class="faq-filter-btn min-h-[42px] px-3 py-2 rounded-lg text-xs font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0"
                 >
                   حجز الجلسات
                 </button>
                 <button
                   type="button"
                   data-faq-filter="البرامج التدريبية"
-                  class="faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0"
+                  class="faq-filter-btn min-h-[42px] px-3 py-2 rounded-lg text-xs font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0"
                 >
                   البرامج التدريبية
                 </button>
@@ -989,7 +991,7 @@
       </div>
 
       <!-- ==================== 8. PRIVATE SESSION BOOKING & WHATSAPP (DEEP NAVY) ==================== -->
-      <section id="booking" class="py-12 sm:py-16 lg:py-20 bg-navy text-sand">
+      <section id="booking" class="pt-12 pb-24 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-24 bg-navy text-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <!-- 3-Step Session Journey Strip -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-9 sm:mb-12">
@@ -1072,7 +1074,7 @@
 
             <!-- Right/End Booking Form Card -->
             <div class="lg:col-span-7">
-              <div class="bg-white text-charcoal rounded-2xl p-5 sm:p-8 border border-white/10">
+              <div class="bg-white text-charcoal rounded-2xl p-5 pb-7 sm:p-8 sm:pb-9 border border-white/10">
                 <h3 class="font-display font-bold text-xl text-charcoal mb-1.5">نموذج طلب حجز جلسة أو برنامج</h3>
                 <p class="text-sm text-charcoal/70 mb-5 sm:mb-6">
                   أكمل البيانات التالية وسيظهر لك ملخص التأكيد الفوري مع خيار إرساله مباشرة عبر واتساب.
@@ -1084,8 +1086,8 @@
                     <label for="booking-website-hp">الموقع الإلكتروني</label>
                     <input id="booking-website-hp" name="website" type="text" tabindex="-1" autocomplete="off" />
                   </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
+                  <div dir="rtl" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="order-1">
                       <label for="booking-name" class="block text-xs font-semibold text-charcoal mb-1.5">
                         الاسم الكامل <span class="text-bronze">*</span>
                       </label>
@@ -1099,7 +1101,7 @@
                         class="w-full min-h-[46px] px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors"
                       />
                     </div>
-                    <div>
+                    <div class="order-2">
                       <label for="booking-phone" class="block text-xs font-semibold text-charcoal mb-1.5">
                         رقم الجوال / واتساب <span class="text-bronze">*</span>
                       </label>
@@ -1185,7 +1187,7 @@
                       id="booking-notes"
                       name="notes"
                       rows="3"
-                      placeholder="شاركني باختصار ما ترغب بالعمل عليه أو إذا كنت تفضل الحضور الفعلي أو أونلاين..."
+                      placeholder="شاركينا باختصار ما ترغبين بالعمل عليه أو إذا كنتِ تفضلين الحضور الفعلي أو أونلاين..."
                       class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/20 bg-sand/50 text-charcoal text-base sm:text-sm focus:outline-none focus:border-bronze focus:bg-white transition-colors resize-none"
                     ></textarea>
                   </div>
@@ -1264,7 +1266,7 @@
     </main>
 
     <!-- ==================== 9. FOOTER ==================== -->
-    <footer class="bg-sand border-t border-charcoal/10 pt-12 pb-24 md:py-12">
+    <footer class="bg-sand border-t border-charcoal/10 pt-12 pb-[calc(9rem+env(safe-area-inset-bottom))] md:pt-12 md:pb-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-charcoal/10">
           <div class="md:col-span-5 space-y-3">
@@ -1481,7 +1483,7 @@
       id="offline-indicator"
       role="status"
       aria-live="polite"
-      class="hidden fixed bottom-20 right-4 left-4 md:left-auto md:bottom-5 md:right-5 z-40 flex items-center justify-center md:justify-start gap-2 rounded-xl bg-navy text-sand px-3.5 py-2.5 text-xs font-semibold shadow-lg border border-white/10"
+      class="hidden fixed bottom-20 right-4 left-4 md:left-auto md:bottom-5 md:right-5 z-30 flex items-center justify-center md:justify-start gap-2 rounded-xl bg-navy text-sand px-3.5 py-2.5 text-xs font-semibold shadow-lg border border-white/10"
     >
       <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
       <span>وضع التصفح بدون إنترنت — يتم عرض المحتوى المحفوظ</span>
@@ -1493,7 +1495,7 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="ios-pwa-guide-title"
-      class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+      class="hidden fixed inset-0 z-[70] bg-navy/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
     >
       <div class="w-full max-w-sm rounded-2xl bg-white border border-charcoal/10 p-6 shadow-2xl space-y-4">
         <div class="flex items-center gap-3">
@@ -1525,7 +1527,7 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="cert-preview-title"
-      class="hidden fixed inset-0 z-50 bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4"
+      class="hidden fixed inset-0 z-[70] bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4"
     >
       <div class="w-full max-w-2xl rounded-2xl bg-white border border-charcoal/10 overflow-hidden shadow-2xl">
         <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-charcoal/10">
@@ -1559,7 +1561,7 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="wa-confirm-title"
-      class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+      class="hidden fixed inset-0 z-[70] bg-navy/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
     >
       <div class="w-full max-w-lg rounded-2xl bg-white border border-charcoal/10 shadow-2xl overflow-hidden">
         <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-charcoal/10 bg-cream/70">
@@ -1646,7 +1648,7 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="privacy-policy-title"
-      class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+      class="hidden fixed inset-0 z-[70] bg-navy/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
     >
       <div class="w-full max-w-xl rounded-2xl bg-white border border-charcoal/10 shadow-2xl overflow-hidden">
         <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-charcoal/10 bg-cream/70">
@@ -1703,7 +1705,7 @@
       id="toast-banner"
       role="status"
       aria-live="polite"
-      class="hidden fixed bottom-20 right-4 left-4 md:left-auto md:bottom-5 md:right-5 max-w-md z-[60] bg-navy/95 backdrop-blur-md text-sand px-4 py-3 rounded-2xl shadow-xl border border-bronze/30 text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0"
+      class="hidden fixed bottom-20 right-4 left-4 md:left-auto md:bottom-5 md:right-5 max-w-md z-[80] bg-navy/95 backdrop-blur-md text-sand px-4 py-3 rounded-2xl shadow-xl border border-bronze/30 text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0"
     >
       <span class="w-6 h-6 rounded-full bg-bronze/20 text-bronze flex items-center justify-center shrink-0" aria-hidden="true">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1947,7 +1949,20 @@
             const el = document.getElementById(id);
             return Boolean(el && !el.classList.contains('hidden'));
           });
-          document.body.style.overflow = anyModalOpen ? 'hidden' : '';
+          const mobileMenu = document.getElementById('mobile-menu');
+          const menuOpen = Boolean(mobileMenu && !mobileMenu.classList.contains('hidden'));
+          const shouldHideBottomOverlays = anyModalOpen || menuOpen;
+
+          document.body.style.overflow = shouldHideBottomOverlays ? 'hidden' : '';
+
+          const mobileThumbNav = document.getElementById('mobile-thumb-nav');
+          const floatingActionDock = document.getElementById('floating-action-dock');
+          if (mobileThumbNav) {
+            mobileThumbNav.classList.toggle('hidden', shouldHideBottomOverlays);
+          }
+          if (floatingActionDock) {
+            floatingActionDock.classList.toggle('hidden', shouldHideBottomOverlays);
+          }
         }
 
         // Purge legacy browser-local admin auth/content keys on startup for clean security hygiene
@@ -2599,8 +2614,8 @@
               const waHref = buildWhatsAppUrl(waMsg);
               const isExternal = course.registrationUrl && course.registrationUrl !== '#booking';
               return `
-                <article class="${cardWidthCls} bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-colors hover:border-bronze/50">
-                  <div>
+                <article class="${cardWidthCls} bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col transition-colors hover:border-bronze/50">
+                  <div class="flex-1 flex flex-col">
                     <div class="flex items-center gap-2 text-xs text-botanical font-medium mb-3">
                       <span>${escapeHtml(course.type)}</span>
                       <span aria-hidden="true">·</span>
@@ -2609,54 +2624,68 @@
                     <h3 class="font-display font-bold text-lg sm:text-xl text-charcoal mb-2.5 text-balance">
                       ${escapeHtml(course.title)}
                     </h3>
-                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                    <p class="text-sm text-charcoal/75 leading-relaxed mb-4">
                       ${escapeHtml(course.description)}
                     </p>
-                    ${
-                      linkedEvent
-                        ? `
-                      <div class="mt-4 p-3 rounded-xl bg-cream/85 border border-bronze/25 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                          <span class="block text-[11px] font-semibold text-botanical">موعد قادم في التقويم</span>
-                          <span class="block text-xs font-bold text-charcoal tabular-nums truncate">${escapeHtml(formatArabicDate(linkedEvent.date))} · ${escapeHtml(linkedEvent.mode)}</span>
-                        </div>
-                        <button
-                          type="button"
-                          data-jump-event="${escapeHtml(linkedEvent.id)}"
-                          class="jump-to-calendar-btn min-h-[40px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-[11px] font-semibold text-navy hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0"
-                        >
-                          عرض في التقويم
-                        </button>
-                      </div>
-                    `
-                        : ''
-                    }
-                  </div>
-
-                  <div class="mt-6 pt-4 border-t border-charcoal/10 flex flex-wrap items-center justify-between gap-2.5">
-                    ${
-                      isExternal
-                        ? `<a href="${escapeHtml(course.registrationUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">سجل الآن</a>`
-                        : `<button type="button" data-book-subject="${escapeHtml(bookingSubject)}" ${linkedEvent ? `data-book-date="${escapeHtml(linkedEvent.date)}" data-book-time="${escapeHtml(linkedEvent.time)}"` : ''} class="prefill-booking-btn flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">طلب تسجيل</button>`
-                    }
-                    ${
-                      showWa
-                        ? `<a
-                            href="${escapeHtml(waHref)}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs sm:text-sm font-semibold text-charcoal hover:border-botanical hover:text-botanical transition-colors whitespace-nowrap"
+                    <div class="mt-auto pt-1">
+                      ${
+                        linkedEvent
+                          ? `
+                        <div class="p-3 rounded-xl bg-cream/85 border border-bronze/25 flex items-center justify-between gap-2">
+                          <div class="min-w-0">
+                            <span class="block text-[11px] font-semibold text-botanical">موعد قادم في التقويم</span>
+                            <span class="block text-xs font-bold text-charcoal tabular-nums truncate">${escapeHtml(formatArabicDate(linkedEvent.date))} · ${escapeHtml(linkedEvent.mode)}</span>
+                          </div>
+                          <button
+                            type="button"
+                            data-jump-event="${escapeHtml(linkedEvent.id)}"
+                            class="jump-to-calendar-btn min-h-[40px] px-3 py-1.5 rounded-lg bg-white border border-charcoal/15 text-[11px] font-semibold text-navy hover:border-bronze hover:text-bronze transition-colors whitespace-nowrap shrink-0"
                           >
-                            استفسار واتساب
-                          </a>`
-                        : ''
-                    }
+                            عرض في التقويم
+                          </button>
+                        </div>
+                      `
+                          : `
+                        <div class="p-3 rounded-xl bg-sand/80 border border-charcoal/10 flex items-center justify-between gap-2">
+                          <div class="min-w-0">
+                            <span class="block text-[11px] font-semibold text-botanical">حالة التسجيل</span>
+                            <span class="block text-xs font-bold text-charcoal">التسجيل مفتوح · يُحدّد الموعد بالتنسيق</span>
+                          </div>
+                          <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-white border border-charcoal/10 text-[11px] font-semibold text-botanical whitespace-nowrap shrink-0">
+                            مرن
+                          </span>
+                        </div>
+                      `
+                      }
+                    </div>
                   </div>
 
-                  <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between gap-2">
-                    <span class="text-xs text-charcoal/60">مشاركة:</span>
-                    <div class="flex items-center gap-2">
-                      ${renderShareIconsHtml(course, true)}
+                  <div class="mt-5 pt-4 border-t border-charcoal/10">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                      ${
+                        isExternal
+                          ? `<a href="${escapeHtml(course.registrationUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">سجل الآن</a>`
+                          : `<button type="button" data-book-subject="${escapeHtml(bookingSubject)}" ${linkedEvent ? `data-book-date="${escapeHtml(linkedEvent.date)}" data-book-time="${escapeHtml(linkedEvent.time)}"` : ''} class="prefill-booking-btn flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-bronze hover:bg-bronze-hover text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">طلب تسجيل</button>`
+                      }
+                      ${
+                        showWa
+                          ? `<a
+                              href="${escapeHtml(waHref)}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs sm:text-sm font-semibold text-charcoal hover:border-botanical hover:text-botanical transition-colors whitespace-nowrap"
+                            >
+                              استفسار واتساب
+                            </a>`
+                          : ''
+                      }
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-charcoal/10 flex items-center justify-between gap-2">
+                      <span class="text-xs text-charcoal/60">مشاركة:</span>
+                      <div class="flex items-center gap-2">
+                        ${renderShareIconsHtml(course, true)}
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -2877,14 +2906,14 @@
               return `
                 <article class="reveal-card is-entering ${cardWidthCls} bg-white rounded-2xl p-6 border border-charcoal/10 flex flex-col justify-between transition-all duration-300 hover:border-bronze/55 hover:-translate-y-1 hover:shadow-md" style="--card-delay: ${delayMs}ms;">
                   <div>
-                    <div class="flex items-center justify-between gap-2.5 text-xs text-botanical font-medium mb-3">
-                      <span class="inline-flex items-center gap-1.5 min-w-0">
-                        <svg class="w-3.5 h-3.5 text-bronze shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <div class="flex items-start justify-between gap-2.5 text-[11px] sm:text-xs text-botanical font-medium mb-3">
+                      <span class="inline-flex items-start gap-1.5 min-w-0 leading-relaxed">
+                        <svg class="w-3.5 h-3.5 text-bronze shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                           <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
                         </svg>
-                        <span class="truncate">${escapeHtml(cert.issuer)}</span>
+                        <span class="break-words">${escapeHtml(cert.issuer)}</span>
                       </span>
-                      <span class="tabular-nums text-charcoal/60 shrink-0">${escapeHtml(cert.year)}</span>
+                      <span class="tabular-nums text-[11px] text-charcoal/70 bg-sand px-2 py-0.5 rounded-md border border-charcoal/10 shrink-0">${escapeHtml(cert.year)}</span>
                     </div>
                     <h3 class="font-display font-bold text-lg text-charcoal mb-2 leading-snug">
                       ${escapeHtml(cert.title)}
@@ -3181,21 +3210,10 @@
 
         // ---------- Global Event Delegation & Bindings ----------
         function bindEvents() {
-          // Mobile Menu Toggle
+          // Mobile Menu Drawer + Backdrop + Floating Overlay Coordination
           const mobileToggle = document.getElementById('mobile-menu-toggle');
           const mobileMenu = document.getElementById('mobile-menu');
-          if (mobileToggle && mobileMenu) {
-            mobileToggle.addEventListener('click', () => {
-              const hidden = mobileMenu.classList.toggle('hidden');
-              mobileToggle.setAttribute('aria-expanded', String(!hidden));
-            });
-            mobileMenu.querySelectorAll('a, button').forEach((item) => {
-              item.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileToggle.setAttribute('aria-expanded', 'false');
-              });
-            });
-          }
+          const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
 
           // Global capture-phase image error fallback (CSP-safe, no inline onerror)
           function applyImgFallback(img) {
@@ -3238,6 +3256,39 @@
               setFloatingShareMenuOpen(false);
             }
           }
+          function setMobileMenuOpen(isMenuOpen) {
+            if (!mobileMenu || !mobileToggle) return;
+            mobileMenu.classList.toggle('hidden', !isMenuOpen);
+            if (mobileMenuBackdrop) {
+              mobileMenuBackdrop.classList.toggle('hidden', !isMenuOpen);
+            }
+            mobileToggle.setAttribute('aria-expanded', String(isMenuOpen));
+            mobileToggle.setAttribute('aria-label', isMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة');
+            if (isMenuOpen) {
+              closeFloatingShareMenu();
+              mobileMenu.scrollTop = 0;
+            }
+            updateBodyScrollLock();
+          }
+          if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => {
+              const willOpen = mobileMenu.classList.contains('hidden');
+              setMobileMenuOpen(willOpen);
+            });
+            mobileMenuBackdrop?.addEventListener('click', () => {
+              setMobileMenuOpen(false);
+            });
+            mobileMenu.querySelectorAll('a').forEach((item) => {
+              item.addEventListener('click', () => {
+                setMobileMenuOpen(false);
+              });
+            });
+            window.addEventListener('resize', () => {
+              if (window.innerWidth >= 1024 && !mobileMenu.classList.contains('hidden')) {
+                setMobileMenuOpen(false);
+              }
+            });
+          }
           shareBtn?.addEventListener('click', (e) => {
             e.stopPropagation();
             updateSiteShareLinks();
@@ -3265,8 +3316,7 @@
             if (e.key === 'Escape') {
               closeFloatingShareMenu();
               if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                mobileMenu.classList.add('hidden');
-                mobileToggle?.setAttribute('aria-expanded', 'false');
+                setMobileMenuOpen(false);
               }
             }
           });
@@ -4064,8 +4114,8 @@
               filterBtns.forEach((b) => {
                 const active = b === btn;
                 b.className = active
-                  ? 'faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white transition-colors whitespace-nowrap shrink-0'
-                  : 'faq-filter-btn min-h-[42px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0';
+                  ? 'faq-filter-btn min-h-[42px] px-3 py-2 rounded-lg text-xs font-semibold bg-navy text-white transition-colors whitespace-nowrap shrink-0'
+                  : 'faq-filter-btn min-h-[42px] px-3 py-2 rounded-lg text-xs font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0';
               });
 
               let firstVisible = null;
