@@ -1,5 +1,4 @@
 import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
@@ -19,14 +18,14 @@ function normalizeBaseUrl(rawUrl: string): string {
   if (/^https?:\/\/[a-z0-9.-]+(:\d+)?(\/.*)?$/i.test(trimmed)) {
     return trimmed;
   }
-  return 'https://noura-alnuaimi.ae';
+  return 'https://nouraalnuaimi.netlify.app';
 }
 
 function readSeoContext(rootDir: string): {siteUrl: string; lastmod: string; coachName: string} {
   const contentPath = path.resolve(rootDir, 'public/data/site-content.json');
   const indexPath = path.resolve(rootDir, 'index.html');
   let siteUrlFromJson = '';
-  let coachName = 'د. نورة النعيمي';
+  let coachName = 'المدربة نورة النعيمي';
   let latestMtimeMs = Date.now();
 
   try {
@@ -46,13 +45,21 @@ function readSeoContext(rootDir: string): {siteUrl: string; lastmod: string; coa
       siteUrlFromJson = parsed.seo.siteUrl;
     }
     if (typeof parsed?.profile?.name === 'string' && parsed.profile.name.trim()) {
-      coachName = parsed.profile.name.trim();
+      coachName = parsed.profile.name
+        .trim()
+        .replace(/الدكتورة\s+نورة/g, 'المدربة نورة')
+        .replace(/د\.\s*نورة/g, 'المدربة نورة');
     }
   } catch {
     // Fallback cleanly if site-content.json cannot be parsed
   }
 
-  const envUrl = process.env.SITE_URL || process.env.URL || process.env.DEPLOY_PRIME_URL || '';
+  const envUrl =
+    process.env.VITE_SITE_URL ||
+    process.env.SITE_URL ||
+    process.env.URL ||
+    process.env.DEPLOY_PRIME_URL ||
+    '';
   const resolvedUrl = normalizeBaseUrl(envUrl || siteUrlFromJson);
   const lastmod = new Date(latestMtimeMs).toISOString().slice(0, 10);
 
@@ -121,23 +128,77 @@ Sitemap: ${cleanBase}/sitemap.xml
 
 function dynamicSitemapPlugin(): Plugin {
   const rootDir = import.meta.dirname;
-  const writePublicSeoFiles = () => {
-    const publicDir = path.resolve(rootDir, 'public');
-    if (!fs.existsSync(publicDir)) return;
-    const {siteUrl, lastmod, coachName} = readSeoContext(rootDir);
-    fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), buildSitemapXml(siteUrl, lastmod, coachName), 'utf8');
-    fs.writeFileSync(path.join(publicDir, 'robots.txt'), buildRobotsTxt(siteUrl), 'utf8');
-  };
 
   return {
     name: 'dynamic-sitemap-generator',
-    buildStart() {
-      writePublicSeoFiles();
+    generateBundle() {
+      const {siteUrl, lastmod, coachName} = readSeoContext(rootDir);
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: buildSitemapXml(siteUrl, lastmod, coachName),
+      });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: buildRobotsTxt(siteUrl),
+      });
     },
     configureServer(server) {
-      writePublicSeoFiles();
       server.middlewares.use((req, res, next) => {
-        const reqPath = (req.url || '').split('?')[0];
+        const rawUrl = req.url || '';
+        const reqPath = rawUrl.split('?')[0];
+
+        if (rawUrl.includes('html-proxy&index=')) {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-store');
+          res.end(
+            `(async () => {
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+    }
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+  } catch {}
+  try {
+    if (!sessionStorage.getItem('vite_proxy_reloaded')) {
+      sessionStorage.setItem('vite_proxy_reloaded', '1');
+      window.location.reload();
+    }
+  } catch {}
+})();\n`
+          );
+          return;
+        }
+
+        if (reqPath === '/dev-sw.js' || reqPath === '/sw.js') {
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-store');
+          res.end(
+            `self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+      await self.registration.unregister();
+      const clients = await self.clients.matchAll({ type: 'window' });
+      for (const client of clients) {
+        client.navigate(client.url);
+      }
+    } catch {}
+  })());
+});\n`
+          );
+          return;
+        }
+
         if (reqPath !== '/sitemap.xml' && reqPath !== '/robots.txt') {
           return next();
         }
@@ -184,7 +245,7 @@ function dynamicSitemapPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    base: './',
+    base: '/',
     build: {
       rollupOptions: {
         input: {
@@ -195,7 +256,6 @@ export default defineConfig(() => {
     },
     plugins: [
       dynamicSitemapPlugin(),
-      react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
@@ -210,10 +270,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'د. نورة النعيمي | لايف كوتش ومستشارة أسرية',
-          short_name: 'د. نورة',
+          name: 'المدربة نورة النعيمي - لايف كوتش ومستشارة أسرية - مدرب دولي معتمد',
+          short_name: 'المدربة نورة',
           description:
-            'الموقع الرسمي للدكتورة نورة النعيمي — لايف كوتش، مستشارة أسرية ومرشدة مهارات حياتية، ومتحدثة تحفيزية.',
+            'الموقع الرسمي للمدربة نورة النعيمي - لايف كوتش ومستشارة أسرية - مدرب دولي معتمد.',
           lang: 'ar',
           dir: 'rtl',
           theme_color: '#FAF7F2',
@@ -266,38 +326,10 @@ export default defineConfig(() => {
                 },
               },
             },
-            {
-              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'google-fonts-cache',
-                expiration: {
-                  maxEntries: 10,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            {
-              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'gstatic-fonts-cache',
-                expiration: {
-                  maxEntries: 10,
-                  maxAgeSeconds: 60 * 60 * 24 * 365,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
           ],
         },
         devOptions: {
-          enabled: true,
+          enabled: false,
           type: 'module',
         },
       }),
