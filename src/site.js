@@ -483,10 +483,9 @@
       const jsonData = await res.json();
       coachState = normalizeClientState(jsonData);
 
-      if (coachState.events.length) {
-        const today = todayIso();
-        const sorted = [...coachState.events].sort((a, b) => a.date.localeCompare(b.date));
-        const target = sorted.find((ev) => ev.date >= today) || sorted[sorted.length - 1];
+      const upcomingEvents = getUpcomingEvents();
+      if (upcomingEvents.length) {
+        const target = upcomingEvents[0];
         uiState.selectedDate = target.date;
         uiState.selectedEventId = target.id;
         const [y, m] = target.date.split('-').map(Number);
@@ -494,11 +493,15 @@
           uiState.calYear = y;
           uiState.calMonth = m - 1;
         }
+      } else {
+        uiState.selectedDate = todayIso();
+        uiState.selectedEventId = null;
       }
     } catch {
       loadFailed = true;
     } finally {
       renderAllPublic();
+      applyHashViewState(window.location.hash, false);
     }
   }
 
@@ -511,6 +514,9 @@
     selectedDate: todayIso(),
     selectedEventId: null,
     bookingIntent: 'all',
+    programsTab: 'courses',
+    aboutTab: 'bio',
+    aboutMobileOpen: false,
     programsExpanded: false,
     certsExpanded: false,
   };
@@ -558,7 +564,120 @@
     }, 2900);
   }
 
-  // ---------- Helpers for Event Filter Mapping ----------
+  // ---------- Helpers for Event Filter Mapping & Section Tabs ----------
+  function getUpcomingEvents() {
+    const today = todayIso();
+    return (coachState.events || [])
+      .filter((ev) => ev && ev.date >= today)
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  function setProgramsTab(tab) {
+    const hasUpcoming = getUpcomingEvents().length > 0;
+    const targetTab = tab === 'calendar' && hasUpcoming ? 'calendar' : 'courses';
+    uiState.programsTab = targetTab;
+
+    const programsPanel = document.getElementById('programs-tab-panel');
+    const calendarPanel = document.getElementById('calendar');
+    if (programsPanel) programsPanel.classList.toggle('hidden', targetTab !== 'courses');
+    if (calendarPanel) calendarPanel.classList.toggle('hidden', targetTab !== 'calendar' || !hasUpcoming);
+
+    document.querySelectorAll('.programs-tab-btn').forEach((btn) => {
+      const btnTab = btn.getAttribute('data-programs-tab') || 'courses';
+      const isActive = btnTab === targetTab;
+      btn.setAttribute('aria-selected', String(isActive));
+      const baseCls =
+        'programs-tab-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap inline-flex items-center gap-1.5';
+      const stateCls = isActive ? 'bg-navy text-white' : 'text-charcoal/75 hover:text-charcoal';
+      const hiddenCls = btn.id === 'tab-btn-calendar' && !hasUpcoming ? ' hidden' : '';
+      btn.className = `${baseCls} ${stateCls}${hiddenCls}`;
+    });
+  }
+
+  function revealAboutCertCards() {
+    const certsPanel = document.getElementById('about-certs-panel');
+    if (!certsPanel) return;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        checkVisibleCardsInViewport();
+        certsPanel.querySelectorAll('.reveal-card:not(.is-visible)').forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          if (rect.top <= window.innerHeight + 120) {
+            revealSingleCard(card);
+          }
+        });
+      });
+    });
+  }
+
+  function setAboutTab(tab) {
+    const targetTab = tab === 'certs' ? 'certs' : 'bio';
+    uiState.aboutTab = targetTab;
+
+    const bioPanel = document.getElementById('about-bio-panel');
+    const certsPanel = document.getElementById('about-certs-panel');
+    if (bioPanel) bioPanel.classList.toggle('hidden', targetTab !== 'bio');
+    if (certsPanel) certsPanel.classList.toggle('hidden', targetTab !== 'certs');
+
+    document.querySelectorAll('.about-tab-btn').forEach((btn) => {
+      const btnTab = btn.getAttribute('data-about-tab') || 'bio';
+      const isActive = btnTab === targetTab;
+      btn.setAttribute('aria-selected', String(isActive));
+      btn.className = isActive
+        ? 'about-tab-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap bg-navy text-white'
+        : 'about-tab-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap text-charcoal/75 hover:text-charcoal';
+    });
+
+    if (targetTab === 'certs') {
+      revealAboutCertCards();
+    }
+  }
+
+  function setAboutMobileOpen(open) {
+    const isOpen = Boolean(open);
+    uiState.aboutMobileOpen = isOpen;
+    const detailsPanel = document.getElementById('about-details-panel');
+    const toggleBtn = document.getElementById('about-details-toggle');
+    const toggleLabel = document.getElementById('about-details-toggle-label');
+    if (detailsPanel) {
+      detailsPanel.setAttribute('data-mobile-open', isOpen ? 'true' : 'false');
+    }
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+    if (toggleLabel) {
+      toggleLabel.textContent = isOpen
+        ? 'إخفاء تفاصيل السيرة والشهادات'
+        : 'عرض تفاصيل السيرة والمهارات والشهادات';
+    }
+    if (isOpen && uiState.aboutTab === 'certs') {
+      revealAboutCertCards();
+    }
+  }
+
+  function applyHashViewState(rawHash, shouldScroll = false) {
+    const hash = String(rawHash || '').trim();
+    if (hash === '#calendar') {
+      if (getUpcomingEvents().length > 0) {
+        setProgramsTab('calendar');
+        if (shouldScroll) {
+          document.getElementById('programs')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        setProgramsTab('courses');
+        if (shouldScroll) {
+          document.getElementById('programs')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    } else if (hash === '#certificates') {
+      setAboutMobileOpen(true);
+      setAboutTab('certs');
+      if (shouldScroll) {
+        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }
+
   function matchesCalendarFilter(eventType, filter) {
     if (filter === 'الكل') return true;
     if (filter === 'كورسات') return eventType === 'كورس';
@@ -628,8 +747,9 @@
   }
 
   function findEventForCourse(course) {
-    if (!course || !Array.isArray(coachState.events)) return null;
-    const sorted = [...coachState.events].sort((a, b) => a.date.localeCompare(b.date));
+    if (!course) return null;
+    const sorted = getUpcomingEvents();
+    if (!sorted.length) return null;
     const direct = sorted.find((ev) => ev.courseId && ev.courseId === course.id);
     if (direct) return direct;
 
@@ -814,6 +934,11 @@
           `
         )
         .join('');
+    }
+
+    const bioTabBtn = document.getElementById('tab-btn-bio');
+    if (bioTabBtn) {
+      bioTabBtn.textContent = `السيرة والمهارات (${coachState.skills.length})`;
     }
 
     updateSiteShareLinks();
@@ -1039,6 +1164,28 @@
     const eventsList = document.getElementById('calendar-events-list');
     const eventsCount = document.getElementById('calendar-events-count');
     const detailPanel = document.getElementById('calendar-detail-panel');
+    const calendarTabBtn = document.getElementById('tab-btn-calendar');
+    const upcomingBadge = document.getElementById('upcoming-events-badge');
+
+    const upcomingAll = getUpcomingEvents();
+    const hasUpcoming = upcomingAll.length > 0;
+
+    if (upcomingBadge) {
+      upcomingBadge.textContent = hasUpcoming ? `(${upcomingAll.length})` : '';
+    }
+    if (calendarTabBtn) {
+      calendarTabBtn.classList.toggle('hidden', !hasUpcoming);
+    }
+
+    if (!hasUpcoming) {
+      setProgramsTab('courses');
+      if (eventsCount) eventsCount.textContent = '';
+      if (eventsList) eventsList.innerHTML = '';
+      if (detailPanel) detailPanel.innerHTML = '';
+      return;
+    }
+
+    setProgramsTab(uiState.programsTab);
 
     if (!monthLabel || !daysGrid || !eventsList || !detailPanel) return;
 
@@ -1054,9 +1201,7 @@
         : 'calendar-filter-btn min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-charcoal/75 hover:text-charcoal';
     });
 
-    const filteredEvents = coachState.events
-      .filter((ev) => matchesCalendarFilter(ev.type, uiState.calFilter))
-      .sort((a, b) => a.date.localeCompare(b.date));
+    const filteredEvents = upcomingAll.filter((ev) => matchesCalendarFilter(ev.type, uiState.calFilter));
 
     const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0 = Sunday
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -1099,9 +1244,9 @@
     }
     daysGrid.innerHTML = cellsHtml;
 
-    // Upcoming / Filtered Events List
+    // Upcoming / Filtered Events List (Never show "0 فعاليات")
     if (eventsCount) {
-      eventsCount.textContent = `${filteredEvents.length} فعاليات`;
+      eventsCount.textContent = filteredEvents.length ? `${filteredEvents.length} فعاليات` : '';
     }
 
     if (!filteredEvents.length) {
@@ -1161,7 +1306,7 @@
             linkedCourse
               ? `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-cream/85 border border-bronze/25 px-3.5 py-2.5 text-xs">
                   <span class="text-charcoal/80">مرتبط بالبرنامج: <strong class="text-charcoal">${escapeHtml(linkedCourse.title)}</strong></span>
-                  <a href="#programs" class="font-semibold text-bronze hover:underline whitespace-nowrap">عرض في الكورسات</a>
+                  <a href="#programs" class="jump-to-courses-btn font-semibold text-bronze hover:underline whitespace-nowrap">عرض في الكورسات</a>
                 </div>`
               : ''
           }
@@ -1226,6 +1371,10 @@
 
   function renderCertificates() {
     const grid = document.getElementById('certificates-grid');
+    const certsTabBtn = document.getElementById('tab-btn-certs');
+    if (certsTabBtn) {
+      certsTabBtn.textContent = `الشهادات والاعتمادات (${coachState.certificates.length})`;
+    }
     if (!grid) return;
 
     if (!coachState.certificates.length) {
@@ -1270,8 +1419,17 @@
   }
 
   function syncBookingIntentTabsUI() {
+    const hasUpcoming = getUpcomingEvents().length > 0;
+    if (!hasUpcoming && uiState.bookingIntent === 'events') {
+      uiState.bookingIntent = 'all';
+    }
     document.querySelectorAll('.booking-intent-btn').forEach((btn) => {
-      const active = (btn.getAttribute('data-booking-intent') || 'all') === uiState.bookingIntent;
+      const intentKey = btn.getAttribute('data-booking-intent') || 'all';
+      if (intentKey === 'events') {
+        btn.classList.toggle('hidden', !hasUpcoming);
+        if (!hasUpcoming) return;
+      }
+      const active = intentKey === uiState.bookingIntent;
       btn.className = active
         ? 'booking-intent-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white whitespace-nowrap shrink-0 transition-colors'
         : 'booking-intent-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 whitespace-nowrap shrink-0 transition-colors';
@@ -1282,8 +1440,8 @@
     const select = document.getElementById('booking-type');
     if (!select) return;
     const prevVal = select.value;
-    const intent = uiState.bookingIntent || 'all';
     syncBookingIntentTabsUI();
+    const intent = uiState.bookingIntent || 'all';
 
     const individualOptions = [
       'جلسة كوتشينج فردية (توازن ووضوح)',
@@ -1291,7 +1449,7 @@
       'تنسيق ورشة عمل أو محاضرة تحفيزية',
     ];
 
-    const sortedEvents = [...(coachState.events || [])].sort((a, b) => a.date.localeCompare(b.date));
+    const sortedEvents = getUpcomingEvents();
     const htmlParts = [];
 
     if (intent === 'all' || intent === 'individual') {
@@ -1356,9 +1514,6 @@
     document.querySelectorAll('a[data-wa-direct="true"]').forEach((anchor) => {
       anchor.setAttribute('href', waDirectHref);
     });
-
-    const faqWa = document.getElementById('faq-whatsapp-cta');
-    if (faqWa) faqWa.classList.toggle('hidden', !showWa);
 
     const bookingWa = document.getElementById('booking-whatsapp-cta');
     if (bookingWa) bookingWa.classList.toggle('hidden', !showWa);
@@ -1637,6 +1792,29 @@
       }
     });
 
+    // Unified Programs & About Tabs + Mobile About Accordion
+    document.getElementById('programs-section-tabs')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.programs-tab-btn');
+      if (!btn) return;
+      const tab = btn.getAttribute('data-programs-tab') || 'courses';
+      setProgramsTab(tab);
+    });
+
+    document.getElementById('about-section-tabs')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.about-tab-btn');
+      if (!btn) return;
+      const tab = btn.getAttribute('data-about-tab') || 'bio';
+      setAboutTab(tab);
+    });
+
+    document.getElementById('about-details-toggle')?.addEventListener('click', () => {
+      setAboutMobileOpen(!uiState.aboutMobileOpen);
+    });
+
+    window.addEventListener('hashchange', () => {
+      applyHashViewState(window.location.hash, false);
+    });
+
     // Calendar Navigation
     document.getElementById('cal-prev-month')?.addEventListener('click', () => {
       uiState.calMonth -= 1;
@@ -1664,7 +1842,7 @@
       uiState.calYear = y;
       uiState.calMonth = m;
       uiState.selectedDate = todayStr;
-      const todayEvent = coachState.events.find(
+      const todayEvent = getUpcomingEvents().find(
         (ev) => ev.date === todayStr && matchesCalendarFilter(ev.type, uiState.calFilter)
       );
       uiState.selectedEventId = todayEvent ? todayEvent.id : null;
@@ -1701,7 +1879,7 @@
       if (dayBtn) {
         const dateStr = dayBtn.getAttribute('data-cal-date');
         uiState.selectedDate = dateStr;
-        const match = coachState.events.find(
+        const match = getUpcomingEvents().find(
           (ev) => ev.date === dateStr && matchesCalendarFilter(ev.type, uiState.calFilter)
         );
         uiState.selectedEventId = match ? match.id : null;
@@ -1713,7 +1891,7 @@
       const eventItem = e.target.closest('.cal-event-item');
       if (eventItem) {
         const evtId = eventItem.getAttribute('data-select-event');
-        const ev = coachState.events.find((item) => item.id === evtId);
+        const ev = getUpcomingEvents().find((item) => item.id === evtId);
         if (ev) {
           uiState.selectedEventId = ev.id;
           uiState.selectedDate = ev.date;
@@ -1729,7 +1907,7 @@
       const jumpBtn = e.target.closest('.jump-to-calendar-btn');
       if (jumpBtn) {
         const evtId = jumpBtn.getAttribute('data-jump-event');
-        const ev = coachState.events.find((item) => item.id === evtId);
+        const ev = getUpcomingEvents().find((item) => item.id === evtId);
         if (ev) {
           if (uiState.calFilter !== 'الكل' && !matchesCalendarFilter(ev.type, uiState.calFilter)) {
             uiState.calFilter = 'الكل';
@@ -1739,10 +1917,24 @@
           const [y, m] = ev.date.split('-').map(Number);
           uiState.calYear = y;
           uiState.calMonth = m - 1;
+          setProgramsTab('calendar');
           renderCalendar();
           document.getElementById('calendar')?.scrollIntoView({ behavior: 'smooth' });
           showToast('تم تحديد موعد البرنامج في التقويم التفاعلي');
         }
+        return;
+      }
+
+      const jumpCoursesBtn = e.target.closest('.jump-to-courses-btn');
+      if (jumpCoursesBtn) {
+        setProgramsTab('courses');
+        return;
+      }
+
+      const hashAnchor = e.target.closest('a[href="#calendar"], a[href="#certificates"]');
+      if (hashAnchor) {
+        const href = hashAnchor.getAttribute('href') || '';
+        applyHashViewState(href, true);
         return;
       }
 
@@ -2152,6 +2344,7 @@
     const triggerBottom = window.innerHeight - 16;
     document.querySelectorAll('.reveal-card:not(.is-visible)').forEach((card) => {
       const rect = card.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) return;
       if (rect.top <= triggerBottom) {
         revealSingleCard(card);
       }
@@ -2181,7 +2374,10 @@
       cardRevealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            if (
+              entry.isIntersecting ||
+              (entry.boundingClientRect.height > 0 && entry.boundingClientRect.top < window.innerHeight)
+            ) {
               revealSingleCard(entry.target);
             }
           });
@@ -2320,13 +2516,11 @@
     if (!bar || !track) return;
 
     const sectionTargets = [
-      { id: 'booking', label: 'حجز الجلسات', el: document.getElementById('booking') },
-      { id: 'certificates', label: 'الشهادات والاعتمادات', el: document.getElementById('certificates') },
-      { id: 'calendar', label: 'التقويم التفاعلي', el: document.getElementById('calendar') },
       { id: 'faq', label: 'الأسئلة الشائعة', el: document.getElementById('faq') },
-      { id: 'programs', label: 'الكورسات والورش', el: document.getElementById('programs') },
-      { id: 'about', label: 'السيرة والمهارات', el: document.getElementById('about') },
-      { id: 'specializations', label: 'التخصصات', el: document.getElementById('specializations') },
+      { id: 'about', label: 'النبذة والاعتمادات', el: document.getElementById('about') },
+      { id: 'programs', label: 'البرامج والمواعيد', el: document.getElementById('programs') },
+      { id: 'booking', label: 'احجز جلسة', el: document.getElementById('booking') },
+      { id: 'specializations', label: 'المحاور الأساسية', el: document.getElementById('specializations') },
     ].filter((item) => item.el);
 
     const thumbLinks = Array.from(document.querySelectorAll('#mobile-thumb-nav .thumb-nav-link')).map((link) => ({
@@ -2397,7 +2591,15 @@
         pctEl.textContent = nextLabelText;
       }
 
-      const nextThumbKey = pct >= 96 ? 'booking' : activeSectionId;
+      let nextThumbKey = 'top';
+      if (activeSectionId === 'booking') {
+        nextThumbKey = 'booking';
+      } else if (activeSectionId === 'programs') {
+        nextThumbKey = 'programs';
+      } else if (activeSectionId === 'about' || activeSectionId === 'faq') {
+        nextThumbKey = '';
+      }
+
       if (nextThumbKey !== lastActiveThumbKey) {
         lastActiveThumbKey = nextThumbKey;
         thumbLinks.forEach(({ link, target }) => {
@@ -2511,15 +2713,12 @@
             : 'faq-filter-btn min-h-[42px] px-3 py-2 rounded-lg text-xs font-semibold bg-sand text-charcoal/80 border border-charcoal/10 hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0';
         });
 
-        let firstVisible = null;
         items.forEach((item) => {
           const cat = item.getAttribute('data-faq-category');
           const matches = selected === 'الكل' || cat === selected;
           item.classList.toggle('hidden', !matches);
-          if (matches && !firstVisible) firstVisible = item;
           setItemOpen(item, false);
         });
-        if (firstVisible) setItemOpen(firstVisible, true);
       });
     }
   }

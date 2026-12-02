@@ -107,6 +107,15 @@ html.reveal-ready .reveal-card.is-entering {
 .faq-item[data-open="true"] .faq-chevron {
   transform: rotate(180deg);
 }
+/* Mobile Accordion Collapse for About/Bio & Credentials Details */
+@media (max-width: 767px) {
+  #about-details-panel[data-mobile-open="false"] {
+    display: none;
+  }
+}
+#about-details-toggle[aria-expanded="true"] #about-details-chevron {
+  transform: rotate(180deg);
+}
 /* Lucide Specialization Icon Micro-Animations */
 .spec-icon-svg {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
